@@ -3563,7 +3563,7 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <part name="U$2" library="barker" deviceset="5V" device=""/>
 <part name="GND2" library="barker" deviceset="GND" device=""/>
 <part name="GND3" library="barker" deviceset="GND" device=""/>
-<part name="FB1" library="barker" deviceset="FB" device="-0805" value="FB-0805"/>
+<part name="FB1" library="barker" deviceset="FB" device="-0805" value=""/>
 <part name="C1" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
 <attribute name="LCSC" value="C14663"/>
 </part>
@@ -3583,7 +3583,6 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <part name="GND6" library="barker" deviceset="GND" device=""/>
 <part name="GND7" library="barker" deviceset="GND" device=""/>
 <part name="GND8" library="barker" deviceset="GND" device=""/>
-<part name="P+2" library="barker" deviceset="3.3V" device=""/>
 <part name="C5" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
 <attribute name="LCSC" value="C14663"/>
 </part>
@@ -3648,6 +3647,11 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <part name="R12" library="barker" deviceset="RESISTOR" device="0603-RES" value="470R">
 <attribute name="LCSC" value="C4190"/>
 </part>
+<part name="FB2" library="barker" deviceset="FB" device="-0805" value=""/>
+<part name="C12" library="barker" deviceset="CAP" device="0603-CAP" value="10u">
+<attribute name="LCSC" value="C96446"/>
+</part>
+<part name="GND13" library="barker" deviceset="GND" device=""/>
 </parts>
 <sheets>
 <sheet>
@@ -3658,7 +3662,7 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <instance part="JP1" gate="A" x="2.54" y="-73.66"/>
 <instance part="U1" gate="G$1" x="127" y="-12.7"/>
 <instance part="U2" gate="A" x="190.5" y="-7.62" rot="MR180"/>
-<instance part="U2" gate="P" x="195.58" y="58.42"/>
+<instance part="U2" gate="P" x="185.42" y="38.1"/>
 <instance part="U2" gate="B" x="246.38" y="-5.08" rot="MR180"/>
 <instance part="U3" gate="G$1" x="17.78" y="-124.46"/>
 <instance part="LASER1" gate="G$1" x="0" y="-10.16"/>
@@ -3678,10 +3682,9 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <instance part="GND5" gate="1" x="-2.54" y="-152.4"/>
 <instance part="GND6" gate="1" x="40.64" y="-137.16"/>
 <instance part="GND7" gate="1" x="40.64" y="-152.4"/>
-<instance part="GND8" gate="1" x="195.58" y="45.72"/>
-<instance part="P+2" gate="G$1" x="195.58" y="71.12"/>
-<instance part="C5" gate="G$1" x="205.74" y="68.58" rot="R90"/>
-<instance part="GND9" gate="1" x="210.82" y="63.5"/>
+<instance part="GND8" gate="1" x="185.42" y="25.4"/>
+<instance part="C5" gate="G$1" x="195.58" y="48.26" rot="R90"/>
+<instance part="GND9" gate="1" x="200.66" y="43.18"/>
 <instance part="R1" gate="G$1" x="149.86" y="-15.24" rot="R90"/>
 <instance part="C6" gate="G$1" x="165.1" y="-5.08" rot="R90"/>
 <instance part="R2" gate="G$1" x="172.72" y="5.08" rot="R90"/>
@@ -3698,7 +3701,7 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <instance part="R7" gate="G$1" x="157.48" y="40.64" rot="R90"/>
 <instance part="R8" gate="G$1" x="157.48" y="22.86" rot="R90"/>
 <instance part="GND12" gate="1" x="157.48" y="10.16"/>
-<instance part="P+3" gate="G$1" x="157.48" y="48.26"/>
+<instance part="P+3" gate="G$1" x="114.3" y="50.8"/>
 <instance part="C11" gate="G$1" x="144.78" y="27.94"/>
 <instance part="Q1" gate="G$1" x="63.5" y="-5.08" rot="MR90"/>
 <instance part="R9" gate="G$1" x="55.88" y="-15.24" rot="R180"/>
@@ -3706,6 +3709,9 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <instance part="Q2" gate="G$1" x="17.78" y="40.64" rot="MR0"/>
 <instance part="R11" gate="G$1" x="27.94" y="30.48" rot="R270"/>
 <instance part="R12" gate="G$1" x="35.56" y="40.64" rot="R180"/>
+<instance part="FB2" gate="G$1" x="124.46" y="48.26"/>
+<instance part="C12" gate="G$1" x="132.08" y="40.64"/>
+<instance part="GND13" gate="1" x="132.08" y="33.02"/>
 </instances>
 <busses>
 </busses>
@@ -3804,13 +3810,13 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <segment>
 <pinref part="GND8" gate="1" pin="GND"/>
 <pinref part="U2" gate="P" pin="V-"/>
-<wire x1="195.58" y1="48.26" x2="195.58" y2="50.8" width="0.1524" layer="91"/>
+<wire x1="185.42" y1="27.94" x2="185.42" y2="30.48" width="0.1524" layer="91"/>
 </segment>
 <segment>
 <pinref part="C5" gate="G$1" pin="2"/>
 <pinref part="GND9" gate="1" pin="GND"/>
-<wire x1="208.28" y1="68.58" x2="210.82" y2="68.58" width="0.1524" layer="91"/>
-<wire x1="210.82" y1="68.58" x2="210.82" y2="66.04" width="0.1524" layer="91"/>
+<wire x1="198.12" y1="48.26" x2="200.66" y2="48.26" width="0.1524" layer="91"/>
+<wire x1="200.66" y1="48.26" x2="200.66" y2="45.72" width="0.1524" layer="91"/>
 </segment>
 <segment>
 <pinref part="R1" gate="G$1" pin="1"/>
@@ -3841,6 +3847,11 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <wire x1="27.94" y1="25.4" x2="27.94" y2="22.86" width="0.1524" layer="91"/>
 <wire x1="27.94" y1="22.86" x2="17.78" y2="22.86" width="0.1524" layer="91"/>
 <junction x="17.78" y="22.86"/>
+</segment>
+<segment>
+<pinref part="C12" gate="G$1" pin="2"/>
+<pinref part="GND13" gate="1" pin="GND"/>
+<wire x1="132.08" y1="38.1" x2="132.08" y2="35.56" width="0.1524" layer="91"/>
 </segment>
 </net>
 <net name="GPIO35_ADC" class="0">
@@ -3953,18 +3964,10 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <label x="38.1" y="-129.54" size="1.27" layer="95" xref="yes"/>
 </segment>
 <segment>
-<pinref part="U2" gate="P" pin="V+"/>
-<pinref part="P+2" gate="G$1" pin="3.3V"/>
-<wire x1="195.58" y1="66.04" x2="195.58" y2="68.58" width="0.1524" layer="91"/>
-<pinref part="C5" gate="G$1" pin="1"/>
-<wire x1="195.58" y1="68.58" x2="195.58" y2="71.12" width="0.1524" layer="91"/>
-<wire x1="195.58" y1="68.58" x2="200.66" y2="68.58" width="0.1524" layer="91"/>
-<junction x="195.58" y="68.58"/>
-</segment>
-<segment>
 <pinref part="P+3" gate="G$1" pin="3.3V"/>
-<pinref part="R7" gate="G$1" pin="2"/>
-<wire x1="157.48" y1="48.26" x2="157.48" y2="45.72" width="0.1524" layer="91"/>
+<wire x1="114.3" y1="50.8" x2="114.3" y2="48.26" width="0.1524" layer="91"/>
+<pinref part="FB2" gate="G$1" pin="P$2"/>
+<wire x1="114.3" y1="48.26" x2="119.38" y2="48.26" width="0.1524" layer="91"/>
 </segment>
 </net>
 <net name="GPIO3_RXD0" class="0">
@@ -4288,6 +4291,25 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <pinref part="R12" gate="G$1" pin="2"/>
 <wire x1="27.94" y1="40.64" x2="30.48" y2="40.64" width="0.1524" layer="91"/>
 <junction x="27.94" y="40.64"/>
+</segment>
+</net>
+<net name="N$15" class="0">
+<segment>
+<pinref part="FB2" gate="G$1" pin="P$1"/>
+<pinref part="R7" gate="G$1" pin="2"/>
+<wire x1="129.54" y1="48.26" x2="132.08" y2="48.26" width="0.1524" layer="91"/>
+<wire x1="132.08" y1="48.26" x2="157.48" y2="48.26" width="0.1524" layer="91"/>
+<wire x1="157.48" y1="48.26" x2="157.48" y2="45.72" width="0.1524" layer="91"/>
+<pinref part="U2" gate="P" pin="V+"/>
+<wire x1="185.42" y1="45.72" x2="185.42" y2="48.26" width="0.1524" layer="91"/>
+<pinref part="C5" gate="G$1" pin="1"/>
+<wire x1="185.42" y1="48.26" x2="190.5" y2="48.26" width="0.1524" layer="91"/>
+<wire x1="157.48" y1="48.26" x2="185.42" y2="48.26" width="0.1524" layer="91"/>
+<junction x="185.42" y="48.26"/>
+<junction x="157.48" y="48.26"/>
+<pinref part="C12" gate="G$1" pin="1"/>
+<wire x1="132.08" y1="45.72" x2="132.08" y2="48.26" width="0.1524" layer="91"/>
+<junction x="132.08" y="48.26"/>
 </segment>
 </net>
 </nets>
