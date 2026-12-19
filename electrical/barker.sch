@@ -124,9 +124,9 @@
 <wire x1="0" y1="5" x2="5" y2="0" width="0.01" layer="20" curve="90"/>
 <wire x1="49" y1="0" x2="54" y2="5" width="0.01" layer="20" curve="90"/>
 <wire x1="54" y1="5" x2="54" y2="49" width="0.01" layer="20"/>
-<wire x1="54" y1="49" x2="49" y2="54" width="0.01" layer="20" curve="90"/>
-<wire x1="49" y1="54" x2="5" y2="54" width="0.01" layer="20"/>
-<wire x1="5" y1="54" x2="0" y2="49" width="0.01" layer="20" curve="90"/>
+<wire x1="54" y1="49" x2="49" y2="54" width="0.01" layer="21" curve="90"/>
+<wire x1="49" y1="54" x2="5" y2="54" width="0.01" layer="21"/>
+<wire x1="5" y1="54" x2="0" y2="49" width="0.01" layer="21" curve="90"/>
 <hole x="5" y="5" drill="3"/>
 <hole x="49" y="5" drill="3"/>
 <hole x="49" y="49" drill="3"/>
@@ -135,6 +135,31 @@
 <wire x1="45.9" y1="28" x2="45.9" y2="26" width="0.01" layer="49"/>
 <wire x1="34" y1="0" x2="34" y2="1" width="0.01" layer="49"/>
 <wire x1="37" y1="53" x2="37" y2="54" width="0.01" layer="49"/>
+<wire x1="5" y1="0" x2="49" y2="0" width="0.01" layer="20"/>
+<circle x="5" y="5" radius="3.162275" width="0" layer="40"/>
+<circle x="49" y="5" radius="3.162275" width="0" layer="40"/>
+<circle x="49" y="49" radius="3.162275" width="0" layer="40"/>
+<circle x="5" y="49" radius="3.162275" width="0" layer="40"/>
+<circle x="5" y="49" radius="3.162275" width="0" layer="39"/>
+<circle x="49" y="49" radius="3.162275" width="0" layer="39"/>
+<circle x="49" y="5" radius="3.162275" width="0" layer="39"/>
+<circle x="5" y="5" radius="3.162275" width="0" layer="39"/>
+<wire x1="0.7" y1="5" x2="0.7" y2="49" width="1.4" layer="39"/>
+<wire x1="0.7" y1="49" x2="5" y2="53.3" width="1.4" layer="39" curve="-90"/>
+<wire x1="5" y1="53.3" x2="49" y2="53.3" width="1.4" layer="39"/>
+<wire x1="49" y1="53.3" x2="53.3" y2="49" width="1.4" layer="39" curve="-90"/>
+<wire x1="53.3" y1="49" x2="53.3" y2="5" width="1.4" layer="39"/>
+<wire x1="53.3" y1="5" x2="49" y2="0.7" width="1.4" layer="39" curve="-90"/>
+<wire x1="49" y1="0.7" x2="5" y2="0.7" width="1.4" layer="39"/>
+<wire x1="5" y1="0.7" x2="0.7" y2="5" width="1.4" layer="39" curve="-90"/>
+<circle x="5" y="49" radius="3.162275" width="0" layer="41"/>
+<circle x="49" y="49" radius="3.162275" width="0" layer="41"/>
+<circle x="49" y="5" radius="3.162275" width="0" layer="41"/>
+<circle x="5" y="5" radius="3.162275" width="0" layer="41"/>
+<circle x="5" y="5" radius="3.162275" width="0" layer="42"/>
+<circle x="49" y="5" radius="3.162275" width="0" layer="42"/>
+<circle x="49" y="49" radius="3.162275" width="0" layer="42"/>
+<circle x="5" y="49" radius="3.162275" width="0" layer="42"/>
 </package>
 <package name="2X15">
 <description>&lt;b&gt;PIN HEADER&lt;/b&gt;</description>
@@ -1768,6 +1793,246 @@ Commonly used for small ceramic capacitors. Like our 0.1uF (http://www.sparkfun.
 <text x="-2.54" y="1.381" size="0.4064" layer="25">&gt;NAME</text>
 <text x="0.408" y="1.332" size="0.4064" layer="27">&gt;VALUE</text>
 </package>
+<package name="SOT23-3">
+<wire x1="1.4224" y1="0.6604" x2="1.4224" y2="-0.6604" width="0.1524" layer="51"/>
+<wire x1="1.4224" y1="-0.6604" x2="-1.4224" y2="-0.6604" width="0.1524" layer="51"/>
+<wire x1="-1.4224" y1="-0.6604" x2="-1.4224" y2="0.6604" width="0.1524" layer="51"/>
+<wire x1="-1.4224" y1="0.6604" x2="1.4224" y2="0.6604" width="0.1524" layer="51"/>
+<wire x1="-0.8" y1="0.7" x2="-1.4" y2="0.7" width="0.2032" layer="21"/>
+<wire x1="-1.4" y1="0.7" x2="-1.4" y2="-0.1" width="0.2032" layer="21"/>
+<wire x1="0.8" y1="0.7" x2="1.4" y2="0.7" width="0.2032" layer="21"/>
+<wire x1="1.4" y1="0.7" x2="1.4" y2="-0.1" width="0.2032" layer="21"/>
+<smd name="3" x="0" y="1.1" dx="0.8" dy="0.9" layer="1"/>
+<smd name="2" x="0.95" y="-1" dx="0.8" dy="0.9" layer="1"/>
+<smd name="1" x="-0.95" y="-1" dx="0.8" dy="0.9" layer="1"/>
+<text x="-0.8255" y="1.778" size="0.4064" layer="25">&gt;NAME</text>
+<text x="-1.016" y="-0.1905" size="0.4064" layer="27">&gt;VALUE</text>
+</package>
+<package name="TO-92">
+<description>&lt;b&gt;TO 92&lt;/b&gt;</description>
+<wire x1="-2.0946" y1="-1.651" x2="-0.7863" y2="2.5485" width="0.2032" layer="21" curve="-111.098957" cap="flat"/>
+<wire x1="0.7863" y1="2.5484" x2="2.0945" y2="-1.651" width="0.2032" layer="21" curve="-111.09954" cap="flat"/>
+<wire x1="-2.0945" y1="-1.651" x2="2.0945" y2="-1.651" width="0.2032" layer="21"/>
+<wire x1="-2.6549" y1="-0.254" x2="-2.2537" y2="-0.254" width="0.2032" layer="21"/>
+<wire x1="-0.2863" y1="-0.254" x2="0.2863" y2="-0.254" width="0.2032" layer="21"/>
+<wire x1="2.2537" y1="-0.254" x2="2.6549" y2="-0.254" width="0.2032" layer="21"/>
+<pad name="3" x="1.27" y="0" drill="0.8128" diameter="1.8796"/>
+<pad name="2" x="0" y="1.905" drill="0.8128" diameter="1.8796"/>
+<pad name="1" x="-1.27" y="0" drill="0.8128" diameter="1.8796"/>
+<text x="3.175" y="0.635" size="0.4064" layer="25" ratio="10">&gt;NAME</text>
+<text x="3.175" y="-1.27" size="0.4064" layer="27" ratio="10">&gt;VALUE</text>
+</package>
+<package name="DPAK">
+<wire x1="3.2766" y1="2.4654" x2="3.277" y2="-3.729" width="0.2032" layer="21"/>
+<wire x1="3.277" y1="-3.729" x2="-3.277" y2="-3.729" width="0.2032" layer="21"/>
+<wire x1="-3.277" y1="-3.729" x2="-3.2766" y2="2.4654" width="0.2032" layer="21"/>
+<wire x1="-3.277" y1="2.465" x2="3.2774" y2="2.4646" width="0.2032" layer="51"/>
+<wire x1="-2.5654" y1="2.567" x2="-2.5654" y2="3.2782" width="0.2032" layer="51"/>
+<wire x1="-2.5654" y1="3.2782" x2="-2.1082" y2="3.7354" width="0.2032" layer="51"/>
+<wire x1="-2.1082" y1="3.7354" x2="2.1082" y2="3.7354" width="0.2032" layer="51"/>
+<wire x1="2.1082" y1="3.7354" x2="2.5654" y2="3.2782" width="0.2032" layer="51"/>
+<wire x1="2.5654" y1="3.2782" x2="2.5654" y2="2.567" width="0.2032" layer="51"/>
+<wire x1="2.5654" y1="2.567" x2="-2.5654" y2="2.567" width="0.2032" layer="51"/>
+<smd name="1" x="-2.28" y="-5.31" dx="1.6" dy="3" layer="1"/>
+<smd name="3" x="2.28" y="-5.31" dx="1.6" dy="3" layer="1"/>
+<smd name="4" x="0" y="1.588" dx="4.826" dy="5.715" layer="1"/>
+<text x="-3.683" y="-3.702" size="0.4064" layer="25" rot="R90">&gt;NAME</text>
+<text x="3.937" y="-3.702" size="0.4064" layer="27" rot="R90">&gt;VALUE</text>
+<rectangle x1="-2.7178" y1="-6.7262" x2="-1.8542" y2="-3.8306" layer="51"/>
+<rectangle x1="1.8542" y1="-6.7262" x2="2.7178" y2="-3.8306" layer="51"/>
+<rectangle x1="-0.4318" y1="-4.5926" x2="0.4318" y2="-3.8306" layer="21"/>
+<polygon width="0.1998" layer="51">
+<vertex x="-2.5654" y="2.567"/>
+<vertex x="-2.5654" y="3.2782"/>
+<vertex x="-2.1082" y="3.7354"/>
+<vertex x="2.1082" y="3.7354"/>
+<vertex x="2.5654" y="3.2782"/>
+<vertex x="2.5654" y="2.567"/>
+</polygon>
+</package>
+<package name="TO220V">
+<description>&lt;b&gt;TO 220 Vertical&lt;/b&gt; Package works with various parts including N-Channel MOSFET SparkFun SKU: COM-10213</description>
+<wire x1="-5.08" y1="2.032" x2="-5.08" y2="-0.381" width="0.2032" layer="21"/>
+<wire x1="5.08" y1="2.032" x2="5.08" y2="-0.381" width="0.2032" layer="21"/>
+<wire x1="5.08" y1="2.032" x2="-5.08" y2="2.032" width="0.2032" layer="21"/>
+<wire x1="-5.08" y1="2.032" x2="-5.08" y2="3.048" width="0.2032" layer="21"/>
+<wire x1="-5.08" y1="3.048" x2="5.08" y2="3.048" width="0.2032" layer="21"/>
+<wire x1="5.08" y1="3.048" x2="5.08" y2="2.032" width="0.2032" layer="21"/>
+<wire x1="-5.08" y1="-0.381" x2="-4.191" y2="-1.27" width="0.2032" layer="21" curve="92.798868"/>
+<wire x1="5.08" y1="-0.381" x2="4.191" y2="-1.27" width="0.2032" layer="21" curve="-92.798868"/>
+<wire x1="-4.191" y1="-1.27" x2="-3.81" y2="-1.27" width="0.2032" layer="21"/>
+<wire x1="4.191" y1="-1.27" x2="3.81" y2="-1.27" width="0.2032" layer="21"/>
+<pad name="1" x="-2.54" y="0" drill="1" shape="long" rot="R90"/>
+<pad name="2" x="0" y="0" drill="1" shape="long" rot="R90"/>
+<pad name="3" x="2.54" y="0" drill="1" shape="long" rot="R90"/>
+<text x="-2.794" y="3.429" size="1.27" layer="25" ratio="10">&gt;NAME</text>
+<text x="-3.302" y="-3.302" size="1.27" layer="27" ratio="10">&gt;VALUE</text>
+<rectangle x1="-5.08" y1="2.032" x2="5.08" y2="3.048" layer="21"/>
+</package>
+<package name="TO220V-REAR">
+<description>&lt;b&gt;TO 220 Vertical&lt;/b&gt; Package works with various parts including N-Channel MOSFET SparkFun SKU: COM-10213</description>
+<wire x1="-5.08" y1="2.032" x2="-5.08" y2="-0.381" width="0.2032" layer="21"/>
+<wire x1="5.08" y1="2.032" x2="5.08" y2="-0.381" width="0.2032" layer="21"/>
+<wire x1="5.08" y1="2.032" x2="-5.08" y2="2.032" width="0.2032" layer="21"/>
+<wire x1="-5.08" y1="2.032" x2="-5.08" y2="3.048" width="0.2032" layer="21"/>
+<wire x1="-5.08" y1="3.048" x2="5.08" y2="3.048" width="0.2032" layer="21"/>
+<wire x1="5.08" y1="3.048" x2="5.08" y2="2.032" width="0.2032" layer="21"/>
+<wire x1="-5.08" y1="-0.381" x2="-4.191" y2="-1.27" width="0.2032" layer="21" curve="92.798868"/>
+<wire x1="5.08" y1="-0.381" x2="4.191" y2="-1.27" width="0.2032" layer="21" curve="-92.798868"/>
+<wire x1="-4.191" y1="-1.27" x2="-3.81" y2="-1.27" width="0.2032" layer="21"/>
+<wire x1="4.191" y1="-1.27" x2="3.81" y2="-1.27" width="0.2032" layer="21"/>
+<pad name="1" x="-2.54" y="0" drill="1" shape="offset" rot="R270"/>
+<pad name="2" x="0" y="0" drill="1" shape="offset" rot="R270"/>
+<pad name="3" x="2.54" y="0" drill="1" shape="offset" rot="R270"/>
+<text x="-2.794" y="3.429" size="1.27" layer="25" ratio="10">&gt;NAME</text>
+<text x="-3.302" y="-3.302" size="1.27" layer="27" ratio="10">&gt;VALUE</text>
+<rectangle x1="-5.08" y1="2.032" x2="5.08" y2="3.048" layer="21"/>
+</package>
+<package name="TO220-BUCK-12V">
+<description>&lt;b&gt;TO 220 Vertical&lt;/b&gt; Package works with various parts including N-Channel MOSFET SparkFun SKU: COM-10213</description>
+<pad name="1" x="-2.54" y="0" drill="1" shape="long" rot="R90"/>
+<pad name="2" x="0" y="0" drill="1" shape="long" rot="R90"/>
+<pad name="3" x="2.54" y="0" drill="1" shape="long" rot="R90"/>
+<text x="-2.794" y="3.429" size="1.27" layer="25" ratio="10">&gt;NAME</text>
+<text x="-3.302" y="-3.302" size="1.27" layer="27" ratio="10">&gt;VALUE</text>
+<wire x1="-5.7" y1="1.2" x2="5.7" y2="1.2" width="0.127" layer="21"/>
+<wire x1="5.7" y1="1.2" x2="5.7" y2="-7.3" width="0.127" layer="21"/>
+<wire x1="5.7" y1="-7.3" x2="-5.7" y2="-7.3" width="0.127" layer="21"/>
+<wire x1="-5.7" y1="-7.3" x2="-5.7" y2="1.2" width="0.127" layer="21"/>
+</package>
+<package name="TO220-BUCK-3.3V">
+<description>&lt;b&gt;TO 220 Vertical&lt;/b&gt; Package works with various parts including N-Channel MOSFET SparkFun SKU: COM-10213</description>
+<pad name="1" x="-2.54" y="0" drill="1" shape="octagon" rot="R90"/>
+<pad name="2" x="0" y="0" drill="1" shape="octagon" rot="R90"/>
+<pad name="3" x="2.54" y="0" drill="1" shape="octagon" rot="R90"/>
+<text x="-2.794" y="3.429" size="1.27" layer="25" ratio="10">&gt;NAME</text>
+<text x="-3.302" y="-3.302" size="1.27" layer="27" ratio="10">&gt;VALUE</text>
+<wire x1="-5.7" y1="5.6" x2="5.7" y2="5.6" width="0.127" layer="21"/>
+<wire x1="5.7" y1="5.6" x2="5.7" y2="-2" width="0.127" layer="21"/>
+<wire x1="5.7" y1="-2" x2="-5.7" y2="-2" width="0.127" layer="21"/>
+<wire x1="-5.7" y1="-2" x2="-5.7" y2="5.6" width="0.127" layer="21"/>
+</package>
+<package name="INF-PG-TO247-3">
+<description>&lt;b&gt;Original name INF-PG-TO247-3&lt;/b&gt;&lt;p&gt;
+Max Component Height - 25.57mm</description>
+<pad name="1" x="0" y="5.44" drill="1.5" diameter="2.4" shape="square"/>
+<pad name="2" x="0" y="0" drill="1.5" diameter="2.4"/>
+<pad name="3" x="0" y="-5.44" drill="1.5" diameter="2.4"/>
+<wire x1="-2.287" y1="-7.957" x2="-2.287" y2="7.957" width="0.1" layer="51"/>
+<wire x1="-2.287" y1="-7.957" x2="2.333" y2="-7.957" width="0.1" layer="51"/>
+<wire x1="2.333" y1="-7.957" x2="2.733" y2="-7.957" width="0.1" layer="51"/>
+<wire x1="2.733" y1="-7.957" x2="2.733" y2="7.957" width="0.1" layer="51"/>
+<wire x1="-2.287" y1="7.957" x2="2.333" y2="7.957" width="0.1" layer="51"/>
+<wire x1="2.333" y1="7.957" x2="2.733" y2="7.957" width="0.1" layer="51"/>
+<wire x1="-2.79" y1="-8.46" x2="-2.79" y2="8.46" width="0.1" layer="39"/>
+<wire x1="-2.79" y1="-8.46" x2="3.24" y2="-8.46" width="0.1" layer="39"/>
+<wire x1="0" y1="-0.5" x2="0" y2="0.5" width="0.1" layer="23"/>
+<wire x1="-0.5" y1="0" x2="0.5" y2="0" width="0.1" layer="23"/>
+<wire x1="3.24" y1="-8.46" x2="3.24" y2="8.46" width="0.1" layer="39"/>
+<wire x1="-2.79" y1="8.46" x2="3.24" y2="8.46" width="0.1" layer="39"/>
+<circle x="0" y="8.7" radius="0.15" width="0.3" layer="21"/>
+<wire x1="-2.29" y1="-7.96" x2="-2.29" y2="7.96" width="0.2" layer="21"/>
+<wire x1="-2.29" y1="-7.96" x2="2.34" y2="-7.96" width="0.2" layer="21"/>
+<wire x1="2.34" y1="-7.96" x2="2.74" y2="-7.96" width="0.2" layer="21"/>
+<wire x1="2.74" y1="-7.96" x2="2.74" y2="7.96" width="0.2" layer="21"/>
+<wire x1="-2.29" y1="7.96" x2="2.34" y2="7.96" width="0.2" layer="21"/>
+<text x="-2.84" y="9.254" size="2.032" layer="25" font="vector" ratio="13" rot="SR0">&gt;NAME</text>
+<text x="-2.84" y="-10.812" size="2.032" layer="27" font="vector" ratio="13" rot="SR0">&gt;VALUE</text>
+<wire x1="2.34" y1="7.96" x2="2.74" y2="7.96" width="0.2" layer="21"/>
+<wire x1="2.34" y1="-7.96" x2="2.34" y2="7.96" width="0.2" layer="21"/>
+<wire x1="2.333" y1="-7.957" x2="2.333" y2="7.957" width="0.1" layer="51"/>
+</package>
+<package name="TO247-COMBO">
+<description>&lt;b&gt;Original name INF-PG-TO247-3&lt;/b&gt;&lt;p&gt;
+Max Component Height - 25.57mm</description>
+<pad name="1" x="0" y="5.44" drill="1.5" diameter="2.6" shape="square"/>
+<pad name="2" x="0" y="0" drill="1.5" diameter="2"/>
+<pad name="3" x="0" y="-5.44" drill="1.5" diameter="2.6" shape="octagon"/>
+<wire x1="-2.287" y1="-7.957" x2="-2.287" y2="7.957" width="0.1" layer="51"/>
+<wire x1="-2.287" y1="-7.957" x2="2.333" y2="-7.957" width="0.1" layer="51"/>
+<wire x1="2.333" y1="-7.957" x2="2.733" y2="-7.957" width="0.1" layer="51"/>
+<wire x1="2.733" y1="-7.957" x2="2.733" y2="7.957" width="0.1" layer="51"/>
+<wire x1="-2.287" y1="7.957" x2="2.333" y2="7.957" width="0.1" layer="51"/>
+<wire x1="2.333" y1="7.957" x2="2.733" y2="7.957" width="0.1" layer="51"/>
+<wire x1="-2.79" y1="-8.46" x2="-2.79" y2="8.46" width="0.1" layer="39"/>
+<wire x1="-2.79" y1="-8.46" x2="3.24" y2="-8.46" width="0.1" layer="39"/>
+<wire x1="0" y1="-0.5" x2="0" y2="0.5" width="0.1" layer="23"/>
+<wire x1="-0.5" y1="0" x2="0.5" y2="0" width="0.1" layer="23"/>
+<wire x1="3.24" y1="-8.46" x2="3.24" y2="8.46" width="0.1" layer="39"/>
+<wire x1="-2.79" y1="8.46" x2="3.24" y2="8.46" width="0.1" layer="39"/>
+<circle x="0" y="8.7" radius="0.15" width="0.3" layer="21"/>
+<wire x1="-2.29" y1="-7.96" x2="-2.29" y2="7.96" width="0.2" layer="21"/>
+<wire x1="-2.29" y1="-7.96" x2="2.34" y2="-7.96" width="0.2" layer="21"/>
+<wire x1="2.34" y1="-7.96" x2="2.74" y2="-7.96" width="0.2" layer="21"/>
+<wire x1="2.74" y1="-7.96" x2="2.74" y2="7.96" width="0.2" layer="21"/>
+<wire x1="-2.29" y1="7.96" x2="2.34" y2="7.96" width="0.2" layer="21"/>
+<text x="-2.84" y="9.254" size="2.032" layer="25" font="vector" ratio="13" rot="SR0">&gt;NAME</text>
+<text x="-2.84" y="-10.812" size="2.032" layer="27" font="vector" ratio="13" rot="SR0">&gt;VALUE</text>
+<wire x1="2.34" y1="7.96" x2="2.74" y2="7.96" width="0.2" layer="21"/>
+<wire x1="2.34" y1="-7.96" x2="2.34" y2="7.96" width="0.2" layer="21"/>
+<wire x1="2.333" y1="-7.957" x2="2.333" y2="7.957" width="0.1" layer="51"/>
+<pad name="1B" x="0" y="3.2" drill="1" diameter="2" shape="square"/>
+<pad name="3B" x="0" y="-3.2" drill="1" diameter="2" shape="octagon"/>
+</package>
+<package name="POWERPAK-SO8-X1">
+<wire x1="-3.075" y1="2.575" x2="3.075" y2="2.575" width="0.127" layer="51"/>
+<wire x1="3.075" y1="2.575" x2="3.075" y2="-2.575" width="0.127" layer="51"/>
+<wire x1="3.075" y1="-2.575" x2="-3.075" y2="-2.575" width="0.127" layer="51"/>
+<wire x1="-3.075" y1="-2.575" x2="-3.075" y2="2.575" width="0.127" layer="51"/>
+<wire x1="-3.075" y1="2.575" x2="3.075" y2="2.575" width="0.127" layer="21"/>
+<wire x1="3.075" y1="-2.575" x2="-3.075" y2="-2.575" width="0.127" layer="21"/>
+<wire x1="-3.075" y1="2.575" x2="-3.075" y2="2.46" width="0.127" layer="21"/>
+<wire x1="3.075" y1="2.575" x2="3.075" y2="2.46" width="0.127" layer="21"/>
+<wire x1="-3.075" y1="-2.575" x2="-3.075" y2="-2.46" width="0.127" layer="21"/>
+<wire x1="3.075" y1="-2.575" x2="3.075" y2="-2.46" width="0.127" layer="21"/>
+<circle x="-4" y="1.905" radius="0.1" width="0.2" layer="21"/>
+<circle x="-2.5" y="1.905" radius="0.1" width="0.2" layer="51"/>
+<wire x1="-3.555" y1="2.88" x2="3.555" y2="2.88" width="0.05" layer="39"/>
+<wire x1="3.555" y1="2.88" x2="3.555" y2="-2.88" width="0.05" layer="39"/>
+<wire x1="3.555" y1="-2.88" x2="-3.555" y2="-2.88" width="0.05" layer="39"/>
+<wire x1="-3.555" y1="-2.88" x2="-3.555" y2="2.88" width="0.05" layer="39"/>
+<text x="-3.5054" y="3.00463125" size="1.271959375" layer="25">&gt;NAME</text>
+<text x="-3.503690625" y="-4.25446875" size="1.271340625" layer="27">&gt;VALUE</text>
+<smd name="1" x="-2.67" y="1.905" dx="1.27" dy="0.61" layer="1"/>
+<smd name="2" x="-2.67" y="0.635" dx="1.27" dy="0.61" layer="1"/>
+<smd name="3" x="-2.67" y="-0.635" dx="1.27" dy="0.61" layer="1"/>
+<smd name="4" x="-2.67" y="-1.905" dx="1.27" dy="0.61" layer="1"/>
+<smd name="5" x="2.795" y="-1.905" dx="1.02" dy="0.61" layer="1"/>
+<smd name="6" x="2.795" y="-0.635" dx="1.02" dy="0.61" layer="1"/>
+<smd name="7" x="2.795" y="0.635" dx="1.02" dy="0.61" layer="1"/>
+<smd name="8" x="2.795" y="1.905" dx="1.02" dy="0.61" layer="1"/>
+<smd name="9" x="0.69" y="0" dx="3.81" dy="3.91" layer="1"/>
+<wire x1="-1.6" y1="2.4" x2="-1.6" y2="-2.4" width="0.3" layer="21"/>
+</package>
+<package name="POWERPAK-1212-8">
+<description>&lt;b&gt;SI7315DN-T1-GE3-1&lt;/b&gt;&lt;br&gt;
+</description>
+<text x="0" y="0" size="1.27" layer="25" align="center">&gt;NAME</text>
+<text x="0" y="0" size="1.27" layer="27" align="center">&gt;VALUE</text>
+<wire x1="-1.525" y1="-1.525" x2="1.525" y2="-1.525" width="0.1" layer="51"/>
+<wire x1="1.525" y1="-1.525" x2="1.525" y2="1.525" width="0.1" layer="51"/>
+<wire x1="1.525" y1="1.525" x2="-1.525" y2="1.525" width="0.1" layer="51"/>
+<wire x1="-1.525" y1="1.525" x2="-1.525" y2="-1.525" width="0.1" layer="51"/>
+<wire x1="0.8" y1="1.525" x2="-0.7" y2="1.525" width="0.2" layer="21"/>
+<wire x1="0.8" y1="-1.525" x2="-0.7" y2="-1.525" width="0.2" layer="21"/>
+<wire x1="-2.93" y1="2.525" x2="2.93" y2="2.525" width="0.1" layer="51"/>
+<wire x1="2.93" y1="2.525" x2="2.93" y2="-2.525" width="0.1" layer="51"/>
+<wire x1="2.93" y1="-2.525" x2="-2.93" y2="-2.525" width="0.1" layer="51"/>
+<wire x1="-2.93" y1="-2.525" x2="-2.93" y2="2.525" width="0.1" layer="51"/>
+<wire x1="-2.742" y1="1" x2="-2.542" y2="1" width="0.2" layer="21" curve="180"/>
+<wire x1="-2.542" y1="1" x2="-2.742" y2="1" width="0.2" layer="21" curve="180"/>
+<wire x1="-2.742" y1="1" x2="-2.542" y2="1" width="0.2" layer="21" curve="180"/>
+<smd name="1" x="-1.435" y="0.99" dx="0.99" dy="0.405" layer="1"/>
+<smd name="2" x="-1.435" y="0.33" dx="0.99" dy="0.405" layer="1"/>
+<smd name="3" x="-1.435" y="-0.33" dx="0.99" dy="0.405" layer="1"/>
+<smd name="4" x="-1.435" y="-0.99" dx="0.99" dy="0.405" layer="1"/>
+<smd name="5" x="1.55" y="-0.99" dx="0.76" dy="0.405" layer="1"/>
+<smd name="6" x="1.55" y="-0.33" dx="0.76" dy="0.405" layer="1"/>
+<smd name="7" x="1.55" y="0.33" dx="0.76" dy="0.405" layer="1"/>
+<smd name="8" x="1.55" y="0.99" dx="0.76" dy="0.405" layer="1"/>
+<smd name="9" x="0.558" y="0" dx="1.725" dy="2.235" layer="1"/>
+<wire x1="-0.635" y1="1.3" x2="-0.635" y2="-1.3" width="0.2" layer="21"/>
+</package>
 </packages>
 <symbols>
 <symbol name="M5STACK-CORE2-DAUGHTER">
@@ -1969,6 +2234,88 @@ SA0=low -&gt; 0x6A</text>
 <rectangle x1="-1.872" y1="0.287" x2="-1.745" y2="1.176" layer="94"/>
 <pin name="+" x="0" y="2.54" visible="off" length="short" direction="pas" swaplevel="1" rot="R270"/>
 <pin name="-" x="0" y="-5.08" visible="off" length="short" direction="pas" swaplevel="1" rot="R90"/>
+</symbol>
+<symbol name="MOSFET-PCHANNEL">
+<wire x1="-3.6576" y1="2.413" x2="-3.6576" y2="-2.54" width="0.254" layer="94"/>
+<wire x1="0" y1="1.905" x2="-2.0066" y2="1.905" width="0.1524" layer="94"/>
+<wire x1="0" y1="0" x2="0" y2="-1.905" width="0.1524" layer="94"/>
+<wire x1="-2.032" y1="-1.905" x2="0" y2="-1.905" width="0.1524" layer="94"/>
+<wire x1="0" y1="2.54" x2="0" y2="1.905" width="0.1524" layer="94"/>
+<wire x1="0" y1="1.905" x2="2.54" y2="1.905" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="-1.905" x2="0" y2="-1.905" width="0.1524" layer="94"/>
+<wire x1="0" y1="-1.905" x2="0" y2="-2.54" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="-1.905" x2="2.54" y2="-0.762" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="-0.762" x2="2.54" y2="1.905" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="-0.762" x2="3.175" y2="0.635" width="0.1524" layer="94"/>
+<wire x1="3.175" y1="0.635" x2="1.905" y2="0.635" width="0.1524" layer="94"/>
+<wire x1="1.905" y1="0.635" x2="2.54" y2="-0.762" width="0.1524" layer="94"/>
+<wire x1="3.175" y1="-0.762" x2="2.54" y2="-0.762" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="-0.762" x2="1.905" y2="-0.762" width="0.1524" layer="94"/>
+<wire x1="1.905" y1="-0.762" x2="1.651" y2="-1.016" width="0.1524" layer="94"/>
+<wire x1="3.175" y1="-0.762" x2="3.429" y2="-0.508" width="0.1524" layer="94"/>
+<wire x1="0" y1="0" x2="-1.27" y2="0.508" width="0.1524" layer="94"/>
+<wire x1="-1.27" y1="0.508" x2="-1.27" y2="-0.508" width="0.1524" layer="94"/>
+<wire x1="-1.27" y1="-0.508" x2="0" y2="0" width="0.1524" layer="94"/>
+<wire x1="-1.143" y1="0" x2="-2.032" y2="0" width="0.1524" layer="94"/>
+<wire x1="-1.143" y1="-0.254" x2="-0.254" y2="0" width="0.3048" layer="94"/>
+<wire x1="-0.254" y1="0" x2="-1.143" y2="0.254" width="0.3048" layer="94"/>
+<wire x1="-1.143" y1="0.254" x2="-1.143" y2="0" width="0.3048" layer="94"/>
+<wire x1="-1.143" y1="0" x2="-0.889" y2="0" width="0.3048" layer="94"/>
+<wire x1="-3.81" y1="0" x2="-5.08" y2="0" width="0.1524" layer="94"/>
+<circle x="0" y="-1.905" radius="0.127" width="0.4064" layer="94"/>
+<circle x="0" y="1.905" radius="0.127" width="0.4064" layer="94"/>
+<text x="5.08" y="2.54" size="1.778" layer="95">&gt;NAME</text>
+<text x="5.08" y="0" size="1.778" layer="96">&gt;VALUE</text>
+<text x="-1.27" y="2.54" size="0.8128" layer="93">D</text>
+<text x="-1.27" y="-3.556" size="0.8128" layer="93">S</text>
+<text x="-5.08" y="-1.27" size="0.8128" layer="93">G</text>
+<rectangle x1="-2.794" y1="-2.54" x2="-2.032" y2="-1.27" layer="94"/>
+<rectangle x1="-2.794" y1="1.27" x2="-2.032" y2="2.54" layer="94"/>
+<rectangle x1="-2.794" y1="-0.889" x2="-2.032" y2="0.889" layer="94"/>
+<pin name="G" x="-7.62" y="0" visible="off" length="short" direction="pas"/>
+<pin name="D" x="0" y="5.08" visible="off" length="short" direction="pas" rot="R270"/>
+<pin name="S" x="0" y="-5.08" visible="off" length="short" direction="pas" rot="R90"/>
+</symbol>
+<symbol name="MOSFET-NCHANNEL">
+<wire x1="-3.6576" y1="2.413" x2="-3.6576" y2="-2.54" width="0.254" layer="94"/>
+<wire x1="0" y1="1.905" x2="-2.0066" y2="1.905" width="0.1524" layer="94"/>
+<wire x1="0" y1="0" x2="0" y2="-1.905" width="0.1524" layer="94"/>
+<wire x1="-2.032" y1="-1.905" x2="0" y2="-1.905" width="0.1524" layer="94"/>
+<wire x1="0" y1="2.54" x2="0" y2="1.905" width="0.1524" layer="94"/>
+<wire x1="0" y1="1.905" x2="2.54" y2="1.905" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="-1.905" x2="0" y2="-1.905" width="0.1524" layer="94"/>
+<wire x1="0" y1="-1.905" x2="0" y2="-2.54" width="0.1524" layer="94"/>
+<wire x1="-3.81" y1="0" x2="-5.08" y2="0" width="0.1524" layer="94"/>
+<wire x1="-2.032" y1="0" x2="-0.762" y2="-0.508" width="0.1524" layer="94"/>
+<wire x1="-0.762" y1="-0.508" x2="-0.762" y2="0.508" width="0.1524" layer="94"/>
+<wire x1="-0.762" y1="0.508" x2="-2.032" y2="0" width="0.1524" layer="94"/>
+<wire x1="-0.889" y1="0" x2="0" y2="0" width="0.1524" layer="94"/>
+<wire x1="-0.889" y1="0.254" x2="-1.778" y2="0" width="0.3048" layer="94"/>
+<wire x1="-1.778" y1="0" x2="-0.889" y2="-0.254" width="0.3048" layer="94"/>
+<wire x1="-0.889" y1="-0.254" x2="-0.889" y2="0" width="0.3048" layer="94"/>
+<wire x1="-0.889" y1="0" x2="-1.143" y2="0" width="0.3048" layer="94"/>
+<wire x1="2.54" y1="1.905" x2="2.54" y2="0.762" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="0.762" x2="2.54" y2="-1.905" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="0.762" x2="1.905" y2="-0.635" width="0.1524" layer="94"/>
+<wire x1="1.905" y1="-0.635" x2="3.175" y2="-0.635" width="0.1524" layer="94"/>
+<wire x1="3.175" y1="-0.635" x2="2.54" y2="0.762" width="0.1524" layer="94"/>
+<wire x1="1.905" y1="0.762" x2="2.54" y2="0.762" width="0.1524" layer="94"/>
+<wire x1="2.54" y1="0.762" x2="3.175" y2="0.762" width="0.1524" layer="94"/>
+<wire x1="3.175" y1="0.762" x2="3.429" y2="1.016" width="0.1524" layer="94"/>
+<wire x1="1.905" y1="0.762" x2="1.651" y2="0.508" width="0.1524" layer="94"/>
+<circle x="0" y="-1.905" radius="0.127" width="0.4064" layer="94"/>
+<circle x="0" y="1.905" radius="0.127" width="0.4064" layer="94"/>
+<text x="5.08" y="2.54" size="1.778" layer="95">&gt;NAME</text>
+<text x="5.08" y="0" size="1.778" layer="96">&gt;VALUE</text>
+<text x="-1.27" y="2.54" size="0.8128" layer="93">D</text>
+<text x="-1.27" y="-3.556" size="0.8128" layer="93">S</text>
+<text x="-5.08" y="-1.27" size="0.8128" layer="93">G</text>
+<rectangle x1="-2.794" y1="-2.54" x2="-2.032" y2="-1.27" layer="94"/>
+<rectangle x1="-2.794" y1="1.27" x2="-2.032" y2="2.54" layer="94"/>
+<rectangle x1="-2.794" y1="-0.889" x2="-2.032" y2="0.889" layer="94"/>
+<pin name="G" x="-7.62" y="0" visible="off" length="short" direction="pas"/>
+<pin name="D" x="0" y="5.08" visible="off" length="short" direction="pas" rot="R270"/>
+<pin name="S" x="0" y="-5.08" visible="off" length="short" direction="pas" rot="R90"/>
 </symbol>
 </symbols>
 <devicesets>
@@ -2481,7 +2828,7 @@ Standard 2-pin 0.1" header. Use with straight break away headers (SKU : PRT-0011
 </device>
 </devices>
 </deviceset>
-<deviceset name="FB">
+<deviceset name="FB" prefix="FB">
 <gates>
 <gate name="G$1" symbol="FB" x="0" y="0"/>
 </gates>
@@ -3059,6 +3406,140 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 </device>
 </devices>
 </deviceset>
+<deviceset name="MOSFET-PCHANNEL" prefix="Q">
+<gates>
+<gate name="G$1" symbol="MOSFET-PCHANNEL" x="0" y="0"/>
+</gates>
+<devices>
+<device name="SMD" package="SOT23-3">
+<connects>
+<connect gate="G$1" pin="D" pad="3"/>
+<connect gate="G$1" pin="G" pad="1"/>
+<connect gate="G$1" pin="S" pad="2"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+</devices>
+</deviceset>
+<deviceset name="MOSFET-NCHANNEL" prefix="Q">
+<gates>
+<gate name="G$1" symbol="MOSFET-NCHANNEL" x="0" y="0"/>
+</gates>
+<devices>
+<device name="SMD" package="SOT23-3">
+<connects>
+<connect gate="G$1" pin="D" pad="3"/>
+<connect gate="G$1" pin="G" pad="1"/>
+<connect gate="G$1" pin="S" pad="2"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="PTH" package="TO-92">
+<connects>
+<connect gate="G$1" pin="D" pad="1"/>
+<connect gate="G$1" pin="G" pad="3"/>
+<connect gate="G$1" pin="S" pad="2"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="FDD8580" package="DPAK">
+<connects>
+<connect gate="G$1" pin="D" pad="4"/>
+<connect gate="G$1" pin="G" pad="1"/>
+<connect gate="G$1" pin="S" pad="3"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="PTH2" package="TO220V">
+<connects>
+<connect gate="G$1" pin="D" pad="2"/>
+<connect gate="G$1" pin="G" pad="1"/>
+<connect gate="G$1" pin="S" pad="3"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="-TO220V-REAR" package="TO220V-REAR">
+<connects>
+<connect gate="G$1" pin="D" pad="2"/>
+<connect gate="G$1" pin="G" pad="1"/>
+<connect gate="G$1" pin="S" pad="3"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="-BUCK" package="TO220-BUCK-12V">
+<connects>
+<connect gate="G$1" pin="D" pad="2"/>
+<connect gate="G$1" pin="G" pad="1"/>
+<connect gate="G$1" pin="S" pad="3"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="-BUCK-3.3V" package="TO220-BUCK-3.3V">
+<connects>
+<connect gate="G$1" pin="D" pad="2"/>
+<connect gate="G$1" pin="G" pad="1"/>
+<connect gate="G$1" pin="S" pad="3"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="-TO247-3" package="INF-PG-TO247-3">
+<connects>
+<connect gate="G$1" pin="D" pad="2"/>
+<connect gate="G$1" pin="G" pad="1"/>
+<connect gate="G$1" pin="S" pad="3"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="-TO247-COMBO" package="TO247-COMBO">
+<connects>
+<connect gate="G$1" pin="D" pad="2"/>
+<connect gate="G$1" pin="G" pad="1 1B"/>
+<connect gate="G$1" pin="S" pad="3 3B"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="-POWERPAKSO8" package="POWERPAK-SO8-X1">
+<connects>
+<connect gate="G$1" pin="D" pad="5 6 7 8 9"/>
+<connect gate="G$1" pin="G" pad="4"/>
+<connect gate="G$1" pin="S" pad="1 2 3"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+<device name="-POWERPAK1212-8" package="POWERPAK-1212-8">
+<connects>
+<connect gate="G$1" pin="D" pad="5 6 7 8 9"/>
+<connect gate="G$1" pin="G" pad="4"/>
+<connect gate="G$1" pin="S" pad="1 2 3"/>
+</connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+</devices>
+</deviceset>
 </devicesets>
 </library>
 </libraries>
@@ -3082,39 +3563,91 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <part name="U$2" library="barker" deviceset="5V" device=""/>
 <part name="GND2" library="barker" deviceset="GND" device=""/>
 <part name="GND3" library="barker" deviceset="GND" device=""/>
-<part name="FB1" library="barker" deviceset="FB" device="-0805"/>
-<part name="C1" library="barker" deviceset="CAP" device="0603-CAP" value="100n"/>
-<part name="C2" library="barker" deviceset="CAP" device="0603-CAP" value="10u"/>
+<part name="FB1" library="barker" deviceset="FB" device="-0805" value="FB-0805"/>
+<part name="C1" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
+<attribute name="LCSC" value="C14663"/>
+</part>
+<part name="C2" library="barker" deviceset="CAP" device="0603-CAP" value="10u">
+<attribute name="LCSC" value="C96446"/>
+</part>
 <part name="GND4" library="barker" deviceset="GND" device=""/>
 <part name="U$3" library="barker" deviceset="5V" device=""/>
-<part name="C3" library="barker" deviceset="CAP" device="0603-CAP"/>
-<part name="C4" library="barker" deviceset="CAP" device="0603-CAP"/>
+<part name="C3" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
+<attribute name="LCSC" value="C14663"/>
+</part>
+<part name="C4" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
+<attribute name="LCSC" value="C14663"/>
+</part>
 <part name="P+1" library="barker" deviceset="3.3V" device=""/>
 <part name="GND5" library="barker" deviceset="GND" device=""/>
 <part name="GND6" library="barker" deviceset="GND" device=""/>
 <part name="GND7" library="barker" deviceset="GND" device=""/>
 <part name="GND8" library="barker" deviceset="GND" device=""/>
 <part name="P+2" library="barker" deviceset="3.3V" device=""/>
-<part name="C5" library="barker" deviceset="CAP" device="0603-CAP" value="100n"/>
+<part name="C5" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
+<attribute name="LCSC" value="C14663"/>
+</part>
 <part name="GND9" library="barker" deviceset="GND" device=""/>
-<part name="R1" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K"/>
-<part name="C6" library="barker" deviceset="CAP" device="0603-CAP" value="100n"/>
-<part name="R2" library="barker" deviceset="RESISTOR" device="0603-RES" value="330K"/>
+<part name="R1" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K">
+<attribute name="LCSC" value="C22790"/>
+</part>
+<part name="C6" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
+<attribute name="LCSC" value="C14663"/>
+</part>
+<part name="R2" library="barker" deviceset="RESISTOR" device="0603-RES" value="330K">
+<attribute name="LCSC" value="C23137"/>
+</part>
 <part name="GND10" library="barker" deviceset="GND" device=""/>
-<part name="R3" library="barker" deviceset="RESISTOR" device="0603-RES" value="2K2"/>
-<part name="R4" library="barker" deviceset="RESISTOR" device="0603-RES" value="100K"/>
-<part name="C7" library="barker" deviceset="CAP" device="0603-CAP" value="10u"/>
+<part name="R3" library="barker" deviceset="RESISTOR" device="0603-RES" value="2K2">
+<attribute name="LCSC" value="C4190"/>
+</part>
+<part name="R4" library="barker" deviceset="RESISTOR" device="0603-RES" value="82K">
+<attribute name="LCSC" value="C23254"/>
+</part>
+<part name="C7" library="barker" deviceset="CAP" device="0603-CAP" value="10u">
+<attribute name="LCSC" value="C96446"/>
+</part>
 <part name="GND11" library="barker" deviceset="GND" device=""/>
-<part name="C8" library="barker" deviceset="CAP" device="0603-CAP" value="82p"/>
-<part name="C9" library="barker" deviceset="CAP" device="0603-CAP" value="10u"/>
-<part name="R5" library="barker" deviceset="RESISTOR" device="0603-RES" value="4K7"/>
-<part name="R6" library="barker" deviceset="RESISTOR" device="0603-RES" value="100K"/>
-<part name="C10" library="barker" deviceset="CAP" device="0603-CAP" value="82p"/>
-<part name="R7" library="barker" deviceset="RESISTOR" device="0603-RES" value="10K"/>
-<part name="R8" library="barker" deviceset="RESISTOR" device="0603-RES" value="1K91"/>
+<part name="C8" library="barker" deviceset="CAP" device="0603-CAP" value="100p">
+<attribute name="LCSC" value="C14858"/>
+</part>
+<part name="C9" library="barker" deviceset="CAP" device="0603-CAP" value="10u">
+<attribute name="LCSC" value="C96446"/>
+</part>
+<part name="R5" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K">
+<attribute name="LCSC" value="C22790"/>
+</part>
+<part name="R6" library="barker" deviceset="RESISTOR" device="0603-RES" value="82K">
+<attribute name="LCSC" value="C23254"/>
+</part>
+<part name="C10" library="barker" deviceset="CAP" device="0603-CAP" value="100p">
+<attribute name="LCSC" value="C14858"/>
+</part>
+<part name="R7" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K">
+<attribute name="LCSC" value="C22790"/>
+</part>
+<part name="R8" library="barker" deviceset="RESISTOR" device="0603-RES" value="2K2">
+<attribute name="LCSC" value="C4190"/>
+</part>
 <part name="GND12" library="barker" deviceset="GND" device=""/>
 <part name="P+3" library="barker" deviceset="3.3V" device=""/>
-<part name="C11" library="barker" deviceset="CAP_POL" device="3528-KIT" value="100u"/>
+<part name="C11" library="barker" deviceset="CAP_POL" device="3528-KIT" value="100u">
+<attribute name="LCSC" value="C16133"/>
+</part>
+<part name="Q1" library="barker" deviceset="MOSFET-PCHANNEL" device="SMD" value="P-CHAN"/>
+<part name="R9" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K">
+<attribute name="LCSC" value="C22790"/>
+</part>
+<part name="R10" library="barker" deviceset="RESISTOR" device="0603-RES" value="470R">
+<attribute name="LCSC" value="C4190"/>
+</part>
+<part name="Q2" library="barker" deviceset="MOSFET-NCHANNEL" device="SMD" value="N-CHAN"/>
+<part name="R11" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K">
+<attribute name="LCSC" value="C22790"/>
+</part>
+<part name="R12" library="barker" deviceset="RESISTOR" device="0603-RES" value="470R">
+<attribute name="LCSC" value="C4190"/>
+</part>
 </parts>
 <sheets>
 <sheet>
@@ -3129,16 +3662,16 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <instance part="U2" gate="B" x="246.38" y="-5.08" rot="MR180"/>
 <instance part="U3" gate="G$1" x="17.78" y="-124.46"/>
 <instance part="LASER1" gate="G$1" x="0" y="-10.16"/>
-<instance part="JP2" gate="G$1" x="22.86" y="-27.94"/>
-<instance part="GND1" gate="1" x="33.02" y="-33.02"/>
-<instance part="U$2" gate="G$1" x="33.02" y="-22.86"/>
+<instance part="JP2" gate="G$1" x="2.54" y="48.26"/>
+<instance part="GND1" gate="1" x="17.78" y="17.78"/>
+<instance part="U$2" gate="G$1" x="12.7" y="53.34"/>
 <instance part="GND2" gate="1" x="0" y="-20.32"/>
 <instance part="GND3" gate="1" x="111.76" y="-27.94"/>
 <instance part="FB1" gate="G$1" x="78.74" y="-5.08"/>
 <instance part="C1" gate="G$1" x="88.9" y="-12.7"/>
 <instance part="C2" gate="G$1" x="99.06" y="-12.7"/>
 <instance part="GND4" gate="1" x="99.06" y="-22.86"/>
-<instance part="U$3" gate="G$1" x="71.12" y="-2.54"/>
+<instance part="U$3" gate="G$1" x="40.64" y="-2.54"/>
 <instance part="C3" gate="G$1" x="-22.86" y="-137.16"/>
 <instance part="C4" gate="G$1" x="-10.16" y="-137.16"/>
 <instance part="P+1" gate="G$1" x="-22.86" y="-116.84"/>
@@ -3167,6 +3700,12 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <instance part="GND12" gate="1" x="157.48" y="10.16"/>
 <instance part="P+3" gate="G$1" x="157.48" y="48.26"/>
 <instance part="C11" gate="G$1" x="144.78" y="27.94"/>
+<instance part="Q1" gate="G$1" x="63.5" y="-5.08" rot="MR90"/>
+<instance part="R9" gate="G$1" x="55.88" y="-15.24" rot="R180"/>
+<instance part="R10" gate="G$1" x="63.5" y="-22.86" rot="R90"/>
+<instance part="Q2" gate="G$1" x="17.78" y="40.64" rot="MR0"/>
+<instance part="R11" gate="G$1" x="27.94" y="30.48" rot="R270"/>
+<instance part="R12" gate="G$1" x="35.56" y="40.64" rot="R180"/>
 </instances>
 <busses>
 </busses>
@@ -3186,12 +3725,6 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <pinref part="JP1" gate="A" pin="5"/>
 <wire x1="0" y1="-60.96" x2="-7.62" y2="-60.96" width="0.1524" layer="91"/>
 <label x="-7.62" y="-60.96" size="1.27" layer="95" rot="R180" xref="yes"/>
-</segment>
-<segment>
-<pinref part="JP2" gate="G$1" pin="1"/>
-<pinref part="GND1" gate="1" pin="GND"/>
-<wire x1="30.48" y1="-27.94" x2="33.02" y2="-27.94" width="0.1524" layer="91"/>
-<wire x1="33.02" y1="-27.94" x2="33.02" y2="-30.48" width="0.1524" layer="91"/>
 </segment>
 <segment>
 <pinref part="LASER1" gate="G$1" pin="P$1"/>
@@ -3299,6 +3832,16 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <wire x1="144.78" y1="15.24" x2="144.78" y2="22.86" width="0.1524" layer="91"/>
 <junction x="157.48" y="15.24"/>
 </segment>
+<segment>
+<pinref part="Q2" gate="G$1" pin="S"/>
+<pinref part="GND1" gate="1" pin="GND"/>
+<wire x1="17.78" y1="35.56" x2="17.78" y2="22.86" width="0.1524" layer="91"/>
+<pinref part="R11" gate="G$1" pin="2"/>
+<wire x1="17.78" y1="22.86" x2="17.78" y2="20.32" width="0.1524" layer="91"/>
+<wire x1="27.94" y1="25.4" x2="27.94" y2="22.86" width="0.1524" layer="91"/>
+<wire x1="27.94" y1="22.86" x2="17.78" y2="22.86" width="0.1524" layer="91"/>
+<junction x="17.78" y="22.86"/>
+</segment>
 </net>
 <net name="GPIO35_ADC" class="0">
 <segment>
@@ -3348,6 +3891,11 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <wire x1="7.62" y1="-63.5" x2="15.24" y2="-63.5" width="0.1524" layer="91"/>
 <label x="15.24" y="-63.5" size="1.27" layer="95" xref="yes"/>
 </segment>
+<segment>
+<pinref part="R12" gate="G$1" pin="1"/>
+<wire x1="40.64" y1="40.64" x2="48.26" y2="40.64" width="0.1524" layer="91"/>
+<label x="48.26" y="40.64" size="1.778" layer="95" xref="yes"/>
+</segment>
 </net>
 <net name="GPIO38_MISO" class="0">
 <segment>
@@ -3361,6 +3909,12 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <pinref part="JP1" gate="A" pin="10"/>
 <wire x1="7.62" y1="-66.04" x2="15.24" y2="-66.04" width="0.1524" layer="91"/>
 <label x="15.24" y="-66.04" size="1.27" layer="95" xref="yes"/>
+</segment>
+<segment>
+<pinref part="R10" gate="G$1" pin="1"/>
+<wire x1="63.5" y1="-27.94" x2="63.5" y2="-35.56" width="0.1524" layer="91"/>
+<wire x1="63.5" y1="-35.56" x2="68.58" y2="-35.56" width="0.1524" layer="91"/>
+<label x="68.58" y="-35.56" size="1.778" layer="95" xref="yes"/>
 </segment>
 </net>
 <net name="GPIO18_SCK" class="0">
@@ -3537,14 +4091,19 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <segment>
 <pinref part="JP2" gate="G$1" pin="2"/>
 <pinref part="U$2" gate="G$1" pin="5V"/>
-<wire x1="30.48" y1="-25.4" x2="33.02" y2="-25.4" width="0.1524" layer="91"/>
-<wire x1="33.02" y1="-25.4" x2="33.02" y2="-22.86" width="0.1524" layer="91"/>
+<wire x1="10.16" y1="50.8" x2="12.7" y2="50.8" width="0.1524" layer="91"/>
+<wire x1="12.7" y1="50.8" x2="12.7" y2="53.34" width="0.1524" layer="91"/>
 </segment>
 <segment>
-<pinref part="FB1" gate="G$1" pin="P$2"/>
+<pinref part="Q1" gate="G$1" pin="S"/>
 <pinref part="U$3" gate="G$1" pin="5V"/>
-<wire x1="73.66" y1="-5.08" x2="71.12" y2="-5.08" width="0.1524" layer="91"/>
-<wire x1="71.12" y1="-5.08" x2="71.12" y2="-2.54" width="0.1524" layer="91"/>
+<wire x1="58.42" y1="-5.08" x2="48.26" y2="-5.08" width="0.1524" layer="91"/>
+<wire x1="48.26" y1="-5.08" x2="40.64" y2="-5.08" width="0.1524" layer="91"/>
+<wire x1="40.64" y1="-5.08" x2="40.64" y2="-2.54" width="0.1524" layer="91"/>
+<pinref part="R9" gate="G$1" pin="2"/>
+<wire x1="50.8" y1="-15.24" x2="48.26" y2="-15.24" width="0.1524" layer="91"/>
+<wire x1="48.26" y1="-15.24" x2="48.26" y2="-5.08" width="0.1524" layer="91"/>
+<junction x="48.26" y="-5.08"/>
 </segment>
 </net>
 <net name="NC_29" class="0">
@@ -3692,6 +4251,43 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <pinref part="C11" gate="G$1" pin="+"/>
 <wire x1="144.78" y1="30.48" x2="144.78" y2="33.02" width="0.1524" layer="91"/>
 <junction x="157.48" y="33.02"/>
+</segment>
+</net>
+<net name="N$7" class="0">
+<segment>
+<pinref part="R9" gate="G$1" pin="1"/>
+<pinref part="Q1" gate="G$1" pin="G"/>
+<wire x1="60.96" y1="-15.24" x2="63.5" y2="-15.24" width="0.1524" layer="91"/>
+<wire x1="63.5" y1="-15.24" x2="63.5" y2="-12.7" width="0.1524" layer="91"/>
+<pinref part="R10" gate="G$1" pin="2"/>
+<wire x1="63.5" y1="-17.78" x2="63.5" y2="-15.24" width="0.1524" layer="91"/>
+<junction x="63.5" y="-15.24"/>
+</segment>
+</net>
+<net name="N$9" class="0">
+<segment>
+<pinref part="Q1" gate="G$1" pin="D"/>
+<pinref part="FB1" gate="G$1" pin="P$2"/>
+<wire x1="68.58" y1="-5.08" x2="73.66" y2="-5.08" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$10" class="0">
+<segment>
+<pinref part="JP2" gate="G$1" pin="1"/>
+<pinref part="Q2" gate="G$1" pin="D"/>
+<wire x1="10.16" y1="48.26" x2="17.78" y2="48.26" width="0.1524" layer="91"/>
+<wire x1="17.78" y1="48.26" x2="17.78" y2="45.72" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$14" class="0">
+<segment>
+<pinref part="Q2" gate="G$1" pin="G"/>
+<pinref part="R11" gate="G$1" pin="1"/>
+<wire x1="25.4" y1="40.64" x2="27.94" y2="40.64" width="0.1524" layer="91"/>
+<wire x1="27.94" y1="40.64" x2="27.94" y2="35.56" width="0.1524" layer="91"/>
+<pinref part="R12" gate="G$1" pin="2"/>
+<wire x1="27.94" y1="40.64" x2="30.48" y2="40.64" width="0.1524" layer="91"/>
+<junction x="27.94" y="40.64"/>
 </segment>
 </net>
 </nets>
