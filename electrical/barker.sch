@@ -3083,8 +3083,8 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <part name="GND2" library="barker" deviceset="GND" device=""/>
 <part name="GND3" library="barker" deviceset="GND" device=""/>
 <part name="FB1" library="barker" deviceset="FB" device="-0805"/>
-<part name="C1" library="barker" deviceset="CAP" device="0603-CAP"/>
-<part name="C2" library="barker" deviceset="CAP" device="0603-CAP"/>
+<part name="C1" library="barker" deviceset="CAP" device="0603-CAP" value="100n"/>
+<part name="C2" library="barker" deviceset="CAP" device="0603-CAP" value="10u"/>
 <part name="GND4" library="barker" deviceset="GND" device=""/>
 <part name="U$3" library="barker" deviceset="5V" device=""/>
 <part name="C3" library="barker" deviceset="CAP" device="0603-CAP"/>
@@ -3095,26 +3095,26 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <part name="GND7" library="barker" deviceset="GND" device=""/>
 <part name="GND8" library="barker" deviceset="GND" device=""/>
 <part name="P+2" library="barker" deviceset="3.3V" device=""/>
-<part name="C5" library="barker" deviceset="CAP" device="0603-CAP"/>
+<part name="C5" library="barker" deviceset="CAP" device="0603-CAP" value="100n"/>
 <part name="GND9" library="barker" deviceset="GND" device=""/>
 <part name="R1" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K"/>
-<part name="C6" library="barker" deviceset="CAP" device="0603-CAP" value="4u7"/>
+<part name="C6" library="barker" deviceset="CAP" device="0603-CAP" value="100n"/>
 <part name="R2" library="barker" deviceset="RESISTOR" device="0603-RES" value="330K"/>
 <part name="GND10" library="barker" deviceset="GND" device=""/>
-<part name="R3" library="barker" deviceset="RESISTOR" device="0603-RES" value="10K"/>
-<part name="R4" library="barker" deviceset="RESISTOR" device="0603-RES" value="1M"/>
-<part name="C7" library="barker" deviceset="CAP" device="0603-CAP" value="4u7"/>
+<part name="R3" library="barker" deviceset="RESISTOR" device="0603-RES" value="2K2"/>
+<part name="R4" library="barker" deviceset="RESISTOR" device="0603-RES" value="100K"/>
+<part name="C7" library="barker" deviceset="CAP" device="0603-CAP" value="10u"/>
 <part name="GND11" library="barker" deviceset="GND" device=""/>
-<part name="C8" library="barker" deviceset="CAP" device="0603-CAP" value="100p"/>
-<part name="C9" library="barker" deviceset="CAP" device="0603-CAP" value="4u7"/>
-<part name="R5" library="barker" deviceset="RESISTOR" device="0603-RES" value="8K2"/>
-<part name="R6" library="barker" deviceset="RESISTOR" device="0603-RES" value="1M"/>
-<part name="C10" library="barker" deviceset="CAP" device="0603-CAP" value="100p"/>
-<part name="R7" library="barker" deviceset="RESISTOR" device="0603-RES" value="100K"/>
-<part name="R8" library="barker" deviceset="RESISTOR" device="0603-RES" value="100K"/>
+<part name="C8" library="barker" deviceset="CAP" device="0603-CAP" value="82p"/>
+<part name="C9" library="barker" deviceset="CAP" device="0603-CAP" value="10u"/>
+<part name="R5" library="barker" deviceset="RESISTOR" device="0603-RES" value="4K7"/>
+<part name="R6" library="barker" deviceset="RESISTOR" device="0603-RES" value="100K"/>
+<part name="C10" library="barker" deviceset="CAP" device="0603-CAP" value="82p"/>
+<part name="R7" library="barker" deviceset="RESISTOR" device="0603-RES" value="10K"/>
+<part name="R8" library="barker" deviceset="RESISTOR" device="0603-RES" value="1K91"/>
 <part name="GND12" library="barker" deviceset="GND" device=""/>
 <part name="P+3" library="barker" deviceset="3.3V" device=""/>
-<part name="C11" library="barker" deviceset="CAP_POL" device="3528-KIT"/>
+<part name="C11" library="barker" deviceset="CAP_POL" device="3528-KIT" value="100u"/>
 </parts>
 <sheets>
 <sheet>
