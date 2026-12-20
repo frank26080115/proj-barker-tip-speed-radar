@@ -6,6 +6,7 @@
 
 #include "radar.h"
 #include "barker_common.h"
+#include <cmath>
 
 namespace barker::Radar
 {
@@ -48,6 +49,7 @@ struct SpectrumPeak
 [[maybe_unused]] static bool        transformBlock();
 [[maybe_unused]] static bool        findTipPeak(SpectrumPeak& peak);
 [[maybe_unused]] static float       radialSpeedMps(float bin, float sampleRateHz);
+static uint8_t                      strengthPercent(float rmsCounts);
 [[maybe_unused]] static void        publish(RadarEvent event);
 
 // -----------------------------------------------------------------------------
@@ -108,13 +110,13 @@ bool receive(RadarEvent& event)
 
 void setDumpEnabled(bool enabled)
 {
-    // Default off. Notify the worker on each 's' toggle. Cancel queued views on disable.
+    // Default off. Notify the worker on start and stop commands. Cancel queued views on disable.
 }
 
 bool acquireDump(SampleDump& view)
 {
     // Nonblocking handoff of one complete window, including low-confidence results.
-    // Core 1 sends ASCII hex metadata, raw counts, all N complex bins and an end marker.
+    // Cli emits RADARIF lines with raw counts and all N magnitudes. See docs/usb-debugging.md.
     // Preserve the original counts and complex values, even for a rejected peak.
     return false;
 }
@@ -141,7 +143,8 @@ static void analyzeBlock(RadarEvent& reading)
     // The worker supplies capture, index and midpoint. Fill in speed, strength and
     // validity. Return an invalid reading for a rejected block so time still advances.
     // Strength is RMS of the IF signal after subtracting the block mean, before Hann.
-    // Keep RMS in ADC counts for the dump. Tune the percentage scale with real data.
+    // Keep the original RMS. Use the two sine references in cfg for the 0..150% scale.
+    reading.strengthPercent = strengthPercent(reading.ifRmsCounts);
     // Peak SNR may inform confidence. It does not drive the signal strength plot.
 }
 
@@ -169,6 +172,22 @@ static float radialSpeedMps(float bin, float sampleRateHz)
     // 300 MPH is a validation target. Keep credible higher results within the usable IF band.
     // Exercise the math with synthetic ADC buffers when real high-speed testing is impractical.
     return {};
+}
+
+static uint8_t strengthPercent(float rmsCounts)
+{
+    constexpr float low  = cfg::kSignalZeroPeakCounts / 1.41421356237f;
+    constexpr float high = cfg::kSignal150PeakCounts / 1.41421356237f;
+    static_assert(low > 0 && high > low);
+    if (!(rmsCounts > low))
+    {
+        return 0;
+    }
+    if (rmsCounts >= high)
+    {
+        return 150;
+    }
+    return static_cast<uint8_t>(150.0f * logf(rmsCounts / low) / logf(high / low));
 }
 
 static void publish(RadarEvent event)

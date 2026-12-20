@@ -20,11 +20,15 @@ constexpr bool kRadarEnableHigh = true;
 constexpr int  kLaserEnablePin  = 25;
 constexpr bool kLaserEnableHigh = true;
 
-// U3 replaces the stock IMU. Share the Core2 internal bus, not the Port A connector.
+// Stock MPU6886 or either revision of U3 on the internal Core2 I2C bus.
 // JP1.17 and JP1.18. CS high selects I2C, AD0 low selects the 7-bit address below.
-constexpr int     kInternalSdaPin  = 21;
-constexpr int     kInternalSclPin  = 22;
-constexpr uint8_t kIcm45686Address = 0x68;
+constexpr int     kInternalSdaPin   = 21;
+constexpr int     kInternalSclPin   = 22;
+constexpr uint8_t kIcm45686Address  = 0x68;
+constexpr uint8_t kLsm6ds3trAddress = 0x6A;
+constexpr uint8_t kStockImuAddress  = 0x68;
+// Beam exits the back of the unit. Check sign with the display facing up.
+constexpr float kBeamZ = -1.0f;
 
 // ADC DMA occupies I2S0. Explicitly select I2S_NUM_1 before starting the speaker.
 constexpr int kSpeakerI2sPort = 1;

@@ -10,6 +10,7 @@
 #include "barker_common.h"
 #include "battery.h"
 #include "capture.h"
+#include "cli.h"
 #include "feedback.h"
 #include "gui.h"
 #include "imu.h"
@@ -34,13 +35,17 @@ void setup()
 {
     Serial.begin(barker::cfg::kUsbBaud);
 
-    // TODO: When integrating, hold both power gates low from boot. Disable the
-    // stock IMU probe before M5.begin and reserve I2S0 for ADC DMA. Bring up
-    // the speaker explicitly on I2S1 when implementing the warning tones.
+    // TODO: When integrating capture and laser control, hold both gates low from boot.
     auto config         = M5.config();
+    config.internal_imu = false; // Probe shared addresses by identity before selecting a driver.
     config.internal_mic = false;
-    config.internal_spk = false;
+    config.internal_spk = true;
     M5.begin(config);
+
+    // Use the Core2 speaker pins and reserve I2S0 for ADC DMA.
+    auto speaker     = M5.Speaker.config();
+    speaker.i2s_port = static_cast<i2s_port_t>(barker::hw::kSpeakerI2sPort);
+    M5.Speaker.config(speaker);
 
     auto& display = M5.Display;
     display.setRotation(1);
@@ -48,9 +53,12 @@ void setup()
     display.setTextColor(TFT_WHITE);
     display.setTextSize(2);
     display.setTextDatum(middle_center);
-    display.drawString("Barker Tip Speed Radar", display.width() / 2, display.height() / 2);
+    display.drawString("Barker Tip Speed Radar",
+                       (display.width() - barker::cfg::kHorizonWidth) / 2,
+                       display.height() / 2);
 
-    // Application serial output stays silent until the operator requests a dump.
+    barker::Imu::init(); // Optional. All other functions work without it.
+    barker::Cli::init();
 
     // TODO: Replace the splash demo with barker::initApplication() once ready.
 }
@@ -58,15 +66,18 @@ void setup()
 void loop()
 {
     M5.update();
+    const auto nowUs = esp_timer_get_time();
+    barker::Imu::poll(nowUs);
+    barker::Gui::handleInput(barker::Gui::readInput(nowUs), nowUs);
+    barker::Gui::draw(nowUs);
     // TODO: Replace this demo delay with pollApplication(esp_timer_get_time()).
     // Use the existing Arduino loop task for core 1. Only radar needs another task.
-    delay(20);
+    barker::Cli::poll();
+    delay(1);
 }
 
 namespace barker
 {
-[[maybe_unused]] static void pollUsb();
-
 bool initApplication()
 {
     // Initialize the laser in its off state. Load saved settings over the defaults.
@@ -80,16 +91,7 @@ void pollApplication(TimeUs nowUs)
     // After M5.update(), take one input snapshot and handle its edges first.
     // Poll IMU, battery and laser even when there are no radar results. Then let
     // Capture drain its queue, service Feedback, and draw at most one GUI frame.
-    // Call pollUsb even while idle. Yield between passes without delaying release.
+    // Keep Cli::poll in loop even while idle. Yield between passes without delaying release.
 }
 
-static void pollUsb()
-{
-    // Consume cfg::kDumpToggleKey without waiting for Enter. Start silent on every boot.
-    // Use Radar::setDumpEnabled and acquireDump. Retain the transmit cursor across
-    // calls and respect availableForWrite(). On cancel or completion releaseDump().
-    // Stream two ASCII hex digits per byte. Encode explicit little-endian fields,
-    // never struct padding or pointers. See docs/fw-design.md for the payload.
-    // Check RX even when TX is full. Never wait for USB before handling button release.
-}
 } // namespace barker

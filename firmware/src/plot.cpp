@@ -50,6 +50,7 @@ static void drawColumn(Canvas& canvas, int16_t x, const PlotColumn& column, cons
     // At or below the limit use green. Above, use yellow below the line with at least
     // one red pixel above it. Use the same unrounded comparison as the audible warning.
     // IF RMS strength grows upwards through rows 189..198, red to yellow to green.
+    // Display min(strengthPercent, 100) * cfg::kSignalHeight / 100. Preserve 150% in history.
     // Gaps and separators leave both plots empty. The selected slice stays blue.
 }
 

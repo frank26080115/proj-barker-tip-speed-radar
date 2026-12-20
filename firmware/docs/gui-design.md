@@ -19,6 +19,8 @@ The bottom 40 pixels of the screen are reserved for icons. Each icon sits above 
 | ![Trash can](mock-gfx/trash.png) | ![Radar](mock-gfx/radar.png) | ![Angle](mock-gfx/angle.png) |
 | Press to delete all captured data | Hold to activate the radar and take readings | Tap to toggle IMU angle compensation |
 
+If there's no working IMU, leave the right spot blank on the dashboard. No angle button, no flash or click if I tap there, and no artificial horizon. Keep the other two icons where they are. I still need the Save button on the configuration screen.
+
 The 3 buttons are centered at X=53, 160 and 266. These are the centers of the icons. If we're measuring from the top left corner of each graphic, here's where they go.
 
 | Button | Dashboard | Configuration | Size | Top left |
@@ -79,7 +81,7 @@ I should be able to go back and look at that red bar afterwards without setting 
 
 There's a little 10 pixel high strip between the two grey lines at Y=189 and Y=200. This is basically a second plot with the same column for each sample as the speed plot. It shows how strong the IF signal was. Even a good strong signal could be coming from the wrong part of the weapon.
 
-The bars grow upwards from the bottom of the strip. 10% signal is a 1 pixel tall red line, 100% signal is a 10 pixel tall green line. At 50% I'd expect a 5 pixel tall yellow line.
+The bars grow upwards from the bottom of the strip. 10% signal is a 1 pixel tall red line, 100% signal is a 10 pixel tall green line. At 50% I'd expect a 5 pixel tall yellow line. We can measure up to 150%, but anything from 100% up gets the same full green bar.
 
 The important part here is that if I see a suspiciously fast reading, I can look straight down from it and see how good the signal was **for that particular reading**. Even if it happened 3 seconds ago. So if we lose the signal for a few samples, leave the gap in both plots.
 
@@ -117,7 +119,9 @@ If I point up, skip compensation for that reading. This gives me a quick way to 
 
 ![Full](mock-gfx/batt-full.png) ![Partly full](mock-gfx/batt-66.png) ![Low](mock-gfx/batt-low.png) ![Almost dead](mock-gfx/batt-dead.png) ![Charging](mock-gfx/batt-chg-half.png) ![Charged](mock-gfx/batt-chg-full.png)
 
-One of these is always in the top left corner of the dashboard at X=0 Y=0. They're all 30 x 12. Let the plot go behind the battery. I don't want to give up 30 samples just to make room for it. The two with the lightning bolt are for when we're plugged in.
+One of these is always in the top left corner of the dashboard at X=0 Y=0. They're all 30 x 12. Let the plot go behind the battery. I don't want to give up 30 samples just to make room for it.
+
+Keep the lightning bolt on as long as USB is plugged in, even after the battery finishes charging. If we can't tell how full the battery is while plugged in, show the full battery with the lightning bolt. See [Battery icon](fw-design.md#battery-icon) for how we pick each graphic.
 
 # Configuration Screen
 

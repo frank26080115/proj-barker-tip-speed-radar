@@ -19,7 +19,6 @@ constexpr int kRunSeparatorColumns = 2;
 // See docs/adc-sampling-study.md. One channel, no overlap. Nominal block time is 136.53 ms.
 constexpr int      kSampleTimeoutMs  = 1000;   // Acquisition through peak decision, excluding USB.
 constexpr uint32_t kUsbBaud          = 921600; // Match monitor_speed in platformio.ini.
-constexpr char     kDumpToggleKey    = 's';
 constexpr int      kSampleRateHz     = 30000;
 constexpr int      kFftSize          = 4096;
 constexpr int      kAdcAttenuationDb = 0;
@@ -33,7 +32,9 @@ constexpr float kMinDopplerHz  = 100.0f;
 constexpr float kMinPeakSnrDb  = 10.0f;
 constexpr float kSpeedScale    = 1.0f;
 
-// TODO: Set the IF RMS range for the strength bar after collecting real ADC data.
+// Tune these two IF sine amplitudes in peak ADC counts. Divide by sqrt(2) for RMS.
+constexpr float kSignalZeroPeakCounts = 4.0f;           // 50 MPH reference, 8 counts peak to peak.
+constexpr float kSignal150PeakCounts  = 4095.0f / 2.0f; // 250 MPH, full 12-bit span.
 
 // -----------------------------------------------------------------------------
 // IMU
@@ -51,19 +52,21 @@ constexpr float kElevationTrimDeg = 0.0f;
 // User feedback
 // -----------------------------------------------------------------------------
 
-constexpr int kConfigureHoldMs    = 5000;
-constexpr int kButtonFlashMs      = 100;
-constexpr int kHapticMs           = 30;
-constexpr int kBeepHz             = 2000;
-constexpr int kBeepMs             = 80;
-constexpr int kBeepGapMs          = 80;
-constexpr int kWarningRearmMs     = 1000;
-constexpr int kLaserOnMs          = 250;
-constexpr int kLaserOffMs         = 83;
-constexpr int kBatteryPollMs      = 1000;
-constexpr int kBatteryDeadPercent = 5;
-constexpr int kBatteryLowPercent  = 25;
-constexpr int kBatteryFullPercent = 85;
+constexpr int kConfigureHoldMs = 5000;
+constexpr int kButtonFlashMs   = 100;
+constexpr int kHapticMs        = 30;
+constexpr int kBeepHz          = 2000;
+constexpr int kBeepMs          = 80;
+constexpr int kBeepGapMs       = 80;
+constexpr int kWarningRearmMs  = 1000;
+constexpr int kLaserOnMs       = 250;
+constexpr int kLaserOffMs      = 83;
+
+// Battery icon lower bounds in millivolts, inclusive. Check highest first.
+constexpr int kBatteryPollMs = 1000;
+constexpr int kBatteryFullMv = 4000; // Shared by batt-full and batt-chg-full.
+constexpr int kBattery66Mv   = 3700;
+constexpr int kBatteryLowMv  = 3200; // Below this, use batt-dead on battery power.
 
 // -----------------------------------------------------------------------------
 // Dashboard

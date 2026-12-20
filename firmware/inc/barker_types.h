@@ -114,6 +114,8 @@ struct Attitude
     TimeUs measuredUs;
     float  elevationDeg; // Signed angle of the radar beam above horizontal, independent of roll.
     float  rollDeg;
+    float  pitchDeg;
+    float  yawDeg; // Relative heading only. Six-axis fusion has no absolute yaw reference.
     bool   valid;
 };
 

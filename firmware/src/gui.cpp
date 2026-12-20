@@ -15,6 +15,7 @@
 #include "nvm.h"
 #include "plot.h"
 #include "sprites.h"
+#include <M5Unified.h>
 
 namespace barker::Gui
 {
@@ -22,14 +23,14 @@ namespace barker::Gui
 // Private state
 // -----------------------------------------------------------------------------
 
-// TODO: Own the canvas, frame deadline, button edges and flash timers here.
-// Allow for the 320 x 240 RGB565 canvas in PSRAM. Keep ADC workspace in internal RAM.
+static TimeUs flashUntil;
+static bool   rightDown;
 
 // -----------------------------------------------------------------------------
 // Function Prototypes
 // -----------------------------------------------------------------------------
 
-[[maybe_unused]] static void drawButtons(Canvas& canvas, Screen screen, TimeUs nowUs);
+static void drawRightButton(Screen screen, TimeUs nowUs);
 
 // -----------------------------------------------------------------------------
 // Main Flow
@@ -46,11 +47,33 @@ Input readInput(TimeUs nowUs)
 {
     // Snapshot BtnA/B/C and the screen touch once. Don't count the same finger twice
     // in the bottom button area. Preserve the press time through a hold.
-    return {};
+    Input input{};
+    if (currentScreen == Screen::Configure || Imu::available())
+    {
+        input.right.down     = M5.BtnC.isPressed();
+        input.right.pressed  = M5.BtnC.wasPressed();
+        input.right.released = M5.BtnC.wasReleased();
+    }
+    return input;
 }
 
 void handleInput(const Input& input, TimeUs nowUs)
 {
+    rightDown = input.right.down;
+    if (currentScreen == Screen::Dashboard)
+    {
+        if (!Imu::available())
+        {
+            Capture::setCompensation(false);
+            flashUntil = 0;
+        }
+        else if (input.right.pressed)
+        {
+            Capture::setCompensation(!Capture::compensated());
+            Feedback::onPress(Button::Right, nowUs);
+            flashUntil = nowUs + cfg::kButtonFlashMs * constants::kUsPerMs;
+        }
+    }
     // Dashboard: left clears immediately. After five seconds open ConfigureScreen
     // with a draft copy and require release before interpreting a new left press.
     // Center edges go to Capture::setHeld immediately. Right toggles compensation.
@@ -65,6 +88,32 @@ void handleInput(const Input& input, TimeUs nowUs)
 
 void draw(TimeUs nowUs)
 {
+    drawRightButton(currentScreen, nowUs);
+    static Canvas horizon(&M5.Display);
+    static TimeUs nextFrame;
+    static bool   visible;
+    const int     x = constants::kDisplayWidth - cfg::kHorizonWidth;
+    if (currentScreen != Screen::Dashboard || !Capture::compensated())
+    {
+        if (visible)
+        {
+            M5.Display.fillRect(x, 0, cfg::kHorizonWidth, cfg::kButtonY, cfg::kBackground);
+        }
+        visible = false;
+        return;
+    }
+    if (visible && nowUs < nextFrame)
+    {
+        return;
+    }
+    if (!horizon.getBuffer() && !horizon.createSprite(cfg::kHorizonWidth, cfg::kButtonY))
+    {
+        return;
+    }
+    ArtificialHorizon::draw(horizon, Imu::latest());
+    horizon.pushSprite(x, 0);
+    visible   = true;
+    nextFrame = nowUs + cfg::kFramePeriodMs * constants::kUsPerMs;
     // Draw at the frame deadline even if no new speed arrived. The live horizon and
     // button outlines must remain responsive while reviewing a stopped measurement.
     //
@@ -77,8 +126,32 @@ void draw(TimeUs nowUs)
 // Bottom bar
 // -----------------------------------------------------------------------------
 
-static void drawButtons(Canvas& canvas, Screen screen, TimeUs nowUs)
+static void drawRightButton(Screen screen, TimeUs nowUs)
 {
+    const bool save     = screen == Screen::Configure;
+    const bool show     = save || Imu::available();
+    const bool outline  = show && (rightDown || nowUs < flashUntil);
+    static int previous = 0;
+    const int  state    = !show ? 0 : (save ? 2 : 1) + (outline ? 4 : 0);
+    if (state == previous)
+    {
+        return;
+    }
+    previous        = state;
+    constexpr int x = cfg::kRightCenterX - SPRITE_ANGLE_WIDTH / 2;
+    M5.Display.fillRect(x, cfg::kButtonY, SPRITE_ANGLE_WIDTH, SPRITE_ANGLE_HEIGHT, cfg::kBackground);
+    if (!show)
+    {
+        return;
+    }
+    M5.Display.drawPng(save ? sprite_save : sprite_angle,
+                       save ? SPRITE_SAVE_BYTES : SPRITE_ANGLE_BYTES,
+                       x,
+                       cfg::kButtonY);
+    if (outline)
+    {
+        M5.Display.drawRect(x, cfg::kButtonY, SPRITE_ANGLE_WIDTH, SPRITE_ANGLE_HEIGHT, cfg::kWhite);
+    }
     // Center the left, middle and right graphics at X=53,160,266 using sprite widths.
     // Dashboard uses trash / radar / angle. Configuration uses trash / blank / save.
     // Outline in white, green for radar. From the first visible frame keep the outline

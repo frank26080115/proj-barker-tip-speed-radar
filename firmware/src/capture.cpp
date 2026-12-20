@@ -18,6 +18,7 @@ namespace barker::Capture
 
 // Placeholder for the fixed 320-column ring. Keep MAX and latest outside the scrolling data.
 static History readings{};
+static bool    compensationEnabled;
 // TODO: Track the requested button state, phase, settling deadline, active capture ID,
 // next expected sample index and whether this run was discarded while stopping.
 // Keep one pending angle tagged with capture ID and sample index until Reading arrives.
@@ -45,6 +46,7 @@ void poll(TimeUs nowUs)
     // In compensation mode a stale or missing angle invalidates the reading. Correct only
     // negative elevations, flag the correction and use the final speed for MAX and feedback.
     // Never recompute old speeds. Copy the whole column into latest and MAX when applicable.
+    // Call Cli::onReading(event, finalSpeedMps, valid) before Cli::poll for every result.
     // One column per attempt, including invalid readings. No filler for time between attempts.
     //
     // End: append two separators without changing latest or MAX. On Fault ensure power is off.
@@ -66,12 +68,22 @@ void setHeld(bool held, TimeUs nowUs)
 
 void clear()
 {
+    // Reset the ring in place. A temporary History would exceed the loop task stack.
+    readings.count = readings.next = 0;
+    readings.latest = readings.maximum = {};
+    readings.selected                  = -1;
     // Clear history, selection, latest and MAX immediately. Invalidate pending readings
     // from this run and stop it. Never let its trailing separators repopulate the plot.
 }
 
 void setCompensation(bool enabled)
 {
+    if ((enabled && !Imu::available()) || enabled == compensationEnabled)
+    {
+        return;
+    }
+    compensationEnabled = enabled;
+    clear();
     // The angle button clears history, MAX and selection. Pointing up only bypasses
     // correction on that sample. It never changes the mode or clears the plot.
 }
@@ -92,7 +104,7 @@ CapturePhase phase()
 
 bool compensated()
 {
-    return false;
+    return compensationEnabled && Imu::available();
 }
 
 const History& history()

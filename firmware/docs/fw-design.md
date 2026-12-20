@@ -47,21 +47,28 @@ Honestly I don't know yet. There's no guarantee this project is a good idea but 
 
 The strongest peak could be the hub. The highest frequency could be noise or a harmonic. I'd start by looking for the highest credible Doppler peak, then check that assumption against recorded data. Keep the confidence checks separate from the signal strength bar.
 
-For signal strength just take the RMS of the IF signal over those same 4,096 readings. Subtract the average first so we aren't measuring the DC bias. Do this before applying the FFT window. Dump the RMS in ADC counts. We'll tune what counts as 0% and 100% once we have real data.
+## Signal strength
+
+Take the RMS of the IF signal over those same 4,096 readings. Subtract the average first so we aren't measuring the DC bias. Do this before applying the FFT window. We can repeat the calculation from the raw counts in the USB stream.
+
+I'd use two sine waves as references. For an ideal sine the RMS is the peak amplitude divided by the square root of 2.
+
+| Strength | Doppler test tone | Peak amplitude | RMS in ADC counts |
+| --- | --- | ---: | ---: |
+| 0% | 50 MPH, about 1,569 Hz | 4 LSB | 2.828 |
+| 150% | 250 MPH, about 7,847 Hz | 2,047.5 LSB | 1,447.801 |
+
+The big sine wave just fits between 0 and 4095. The little one swings 4 counts either side of its average. The frequencies are for testing. A given RMS gets the same strength at any speed.
+
+Tune the two peak amplitudes in [barker_conf.h](../inc/barker_conf.h). Call the corresponding RMS values L and H. Start with a logarithmic scale. Below L give it 0%, above H give it 150%. In between use `150 * log(rms / L) / log(H / L)`. If we change the curve later it still has to hit both endpoints.
+
+Keep the percentage up to 150% in the sample. We only have 10 pixels, so the plot fills up at 100% (about 181 RMS counts with this curve). Give it one pixel per complete 10%, up to 10 pixels. Keep the unrounded RMS for calibration.
 
 300 MPH is the design target. Don't throw away a valid peak just because it works out to 301 MPH. Calculate radial speed from the actual sample rate, FFT length and carrier frequency. The usable range depends on the IF circuit and aliasing too. I might not have a safe way to get real data at those speeds. Use synthetic ADC buffers to test the calculation above 300 MPH and keep that separate from validating the radar on a real blade.
 
-## USB sample dump
+## USB debugging
 
-Use **921600 baud, 8N1**. Keep the application quiet on USB at startup and during normal use. Press lowercase `s` once to start dumping samples and again to stop. No Enter required. Ignore line endings. This doesn't start the radar or change the saved settings.
-
-For each complete sample while enabled, send the capture and sample numbers, actual sample rate, buffer length, midpoint, timings, radial speed, measured angle and its validity, whether we compensated, final speed, IF RMS, strength and validity. Then send every raw ADC count in order, before DC removal or windowing, and all N complex FFT bins in frequency order, including DC and the mirrored half. Include rejected peaks too. Mark the end of each dump so a truncated one is obvious.
-
-I'm never going to read all this by hand. Send an **ASCII hex blob** that a script can decode. I'd pack the fields explicitly in little-endian order and send two hex characters per byte. Use unsigned 16-bit ADC counts and pairs of 32-bit IEEE floats (real, imaginary) for the FFT. Include a version and payload length so the script can pick up again after a cancelled dump.
-
-That's 81,920 characters for the arrays alone, about 0.89 seconds at 921600 baud. That's fine. Publish the speed first. Keep the raw and FFT buffers intact while core 1 sends small chunks as space permits. Don't allocate another 80 KiB for the text. Keep checking the buttons, IMU and incoming keys. A second `s` cancels pending output.
-
-On release, turn off the radar MOSFET before servicing any more USB output. A completed buffer can finish transmitting with the radar off. While I'm still holding the button we can leave the radar on between samples. There's no need for another thread.
+Core 1 runs the [USB command line and radar IF stream](usb-debugging.md). Keep polling it while the radar is idle. The radar button still controls acquisition. Turn off the MOSFET on release before servicing any more USB output.
 
 ## What goes between the two?
 
@@ -128,6 +135,10 @@ While not sampling, the user may touch the plot region. The selected column stay
 
 ## IMU Compensated Mode
 
+At boot, check the internal I2C bus for the stock Core2 MPU6886, the LSM6DS3TR-C or the ICM-45686. Check the chip ID before writing anything. Both the MPU6886 and the ICM can be at 0x68.
+
+Only offer angle compensation once we have a valid attitude. If there's no IMU, the radar still works. Leave the angle button out entirely, ignore that button on the dashboard and use the full plot width. The right button still means Save in configuration. If readings go stale, turn compensation off and require a fresh tap after recovery.
+
 Tap the angle button to toggle compensation. When it's on, show the artificial horizon.
 
 What we care about is how far above or below horizontal the radar is pointing. Use gravity to figure out which way is down, even if I'm holding the radar sideways.
@@ -141,6 +152,15 @@ If I'm pointing up, leave the speed alone. That's my super user shortcut to get 
 Compare the resulting speed against MAX and the speed limit. If I tilt the radar afterwards to look at the screen, only the artificial horizon should move.
 
 Tapping the angle button to swap modes will reset all captured data, including MAX and the selected sample.
+
+## Battery icon
+
+Check USB VBUS on the PMIC. I still want the lightning bolt when the battery is full and the charger has stopped charging.
+
+Use the battery voltage in millivolts. See [barker_conf.h](../inc/barker_conf.h) for the thresholds. Each threshold includes the exact voltage shown in the header.
+
+* With VBUS present, use `batt-chg-full` at or above `kBatteryFullMv` and `batt-chg-half` below it. If we can detect USB but can't read the battery voltage, use `batt-chg-full`.
+* With VBUS absent, check from highest to lowest. Use `batt-full` at `kBatteryFullMv`, `batt-66` at `kBattery66Mv` and `batt-low` at `kBatteryLowMv`. Below all three, use `batt-dead`.
 
 ## Laser
 
