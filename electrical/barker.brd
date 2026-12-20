@@ -600,7 +600,10 @@
 <attribute name="DESCRIPTION" value="X-band Microwave Sensor" x="19" y="41" size="1.778" layer="28" rot="MR270" display="off"/>
 <attribute name="PACKAGE" value="Package" x="19" y="41" size="1.778" layer="28" rot="MR270" display="off"/>
 </element>
-<element name="U2" library="barker" package="SOIC127P599X175-8N" value="" x="33" y="41" rot="R270"/>
+<element name="U2" library="barker" package="SOIC127P599X175-8N" value="" x="33" y="42.1" smashed="yes" rot="R270">
+<attribute name="NAME" x="36.1" y="40.81" size="0.9" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="32" y="41.8" size="0.4064" layer="27" font="vector"/>
+</element>
 <element name="U3" library="barker" package="LGA-14-2.5X3MM" value="LSM6DS3TR-C" x="37" y="16" rot="R270">
 <attribute name="DATASHEET_URL" value="https://s3.amazonaws.com/snapeda/datasheet/LSM6DS3TR-C_STMicroelectronics.pdf" x="37" y="16" size="1.778" layer="27" rot="R270" display="off"/>
 <attribute name="MPN" value="LSM6DS3TR-C" x="37" y="16" size="1.778" layer="27" rot="R270" display="off"/>
@@ -623,50 +626,80 @@
 <element name="C4" library="barker" package="0603-CAP" value="100n" x="33.7" y="15.6" rot="R270">
 <attribute name="LCSC" value="C14663" x="33.7" y="15.6" size="1.778" layer="27" rot="R270" display="off"/>
 </element>
-<element name="C5" library="barker" package="0603-CAP" value="100n" x="36.8" y="38.8" rot="R90">
-<attribute name="LCSC" value="C14663" x="36.8" y="38.8" size="1.778" layer="27" rot="R90" display="off"/>
+<element name="C5" library="barker" package="0603-CAP" value="100n" x="36.9" y="38.78" smashed="yes" rot="R270">
+<attribute name="LCSC" value="C14663" x="36.9" y="38.78" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="NAME" x="38.7" y="38.43" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="35.86" y="38.06" size="0.4064" layer="27" font="vector" rot="R90"/>
 </element>
-<element name="R1" library="barker" package="0603-RES" value="12K" x="33.9" y="50.9" rot="R90">
-<attribute name="LCSC" value="C22790" x="33.9" y="50.9" size="1.778" layer="27" rot="R90" display="off"/>
+<element name="R1" library="barker" package="0603-RES" value="12K" x="29.25" y="50.45" smashed="yes" rot="R90">
+<attribute name="LCSC" value="C22790" x="29.25" y="50.45" size="1.778" layer="27" rot="R90" display="off"/>
+<attribute name="NAME" x="28.69" y="52.33" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="27.55" y="49.97" size="0.4064" layer="27" font="vector" rot="R90"/>
 </element>
-<element name="C6" library="barker" package="0603-CAP" value="100n" x="36" y="50.9" rot="R270">
-<attribute name="LCSC" value="C14663" x="36" y="50.9" size="1.778" layer="27" rot="R270" display="off"/>
+<element name="C6" library="barker" package="0603-CAP" value="100n" x="31.35" y="50.45" smashed="yes" rot="R270">
+<attribute name="LCSC" value="C14663" x="31.35" y="50.45" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="NAME" x="30.78" y="52.33" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="32.58" y="49.74" size="0.4064" layer="27" font="vector" rot="R90"/>
 </element>
-<element name="R2" library="barker" package="0603-RES" value="330K" x="31.4" y="47.9" rot="R180">
-<attribute name="LCSC" value="C23137" x="31.4" y="47.9" size="1.778" layer="27" rot="R180" display="off"/>
+<element name="R2" library="barker" package="0603-RES" value="330K" x="30.5" y="47.1" smashed="yes" rot="R180">
+<attribute name="LCSC" value="C23137" x="30.5" y="47.1" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="26.96" y="46.75" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="29.8" y="47.92" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="R3" library="barker" package="0603-RES" value="2K2" x="31.4" y="50" rot="R180">
-<attribute name="LCSC" value="C4190" x="31.4" y="50" size="1.778" layer="27" rot="R180" display="off"/>
+<element name="R3" library="barker" package="0603-RES" value="2K2" x="34.3" y="51.3" smashed="yes">
+<attribute name="LCSC" value="C4190" x="34.3" y="51.3" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="33.72" y="52.33" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="33.65" y="50.05" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="R4" library="barker" package="0603-RES" value="82K" x="34.7" y="45.8" rot="R180">
-<attribute name="LCSC" value="C23254" x="34.7" y="45.8" size="1.778" layer="27" rot="R180" display="off"/>
+<element name="R4" library="barker" package="0603-RES" value="82K" x="34.3" y="49.2" smashed="yes" rot="R180">
+<attribute name="LCSC" value="C23254" x="34.3" y="49.2" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="36.25" y="48.85" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="33.74" y="47.95" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="C7" library="barker" package="0603-CAP" value="10u" x="31.4" y="52.1" rot="R180">
-<attribute name="LCSC" value="C96446" x="31.4" y="52.1" size="1.778" layer="27" rot="R180" display="off"/>
+<element name="C7" library="barker" package="0603-CAP" value="10u" x="37.5" y="51.3" smashed="yes" rot="R180">
+<attribute name="LCSC" value="C96446" x="37.5" y="51.3" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="36.92" y="52.33" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="36.98" y="50.05" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="C8" library="barker" package="0603-CAP" value="100p" x="34.7" y="47.9" rot="R180">
-<attribute name="LCSC" value="C14858" x="34.7" y="47.9" size="1.778" layer="27" rot="R180" display="off"/>
+<element name="C8" library="barker" package="0603-CAP" value="100p" x="34.3" y="47.1" smashed="yes" rot="R180">
+<attribute name="LCSC" value="C14858" x="34.3" y="47.1" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="36.25" y="46.75" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="37.88" y="46.89" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="C9" library="barker" package="0603-CAP" value="10u" x="38" y="45.8">
-<attribute name="LCSC" value="C96446" x="38" y="45.8" size="1.778" layer="27" display="off"/>
+<element name="C9" library="barker" package="0603-CAP" value="10u" x="36.9" y="43.72" smashed="yes" rot="R270">
+<attribute name="LCSC" value="C96446" x="36.9" y="43.72" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="NAME" x="38.7" y="43.37" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="38.23" y="43.2" size="0.4064" layer="27" font="vector" rot="R90"/>
 </element>
-<element name="R5" library="barker" package="0603-RES" value="12K" x="38.9" y="43.3" rot="R90">
-<attribute name="LCSC" value="C22790" x="38.9" y="43.3" size="1.778" layer="27" rot="R90" display="off"/>
+<element name="R5" library="barker" package="0603-RES" value="12K" x="29.1" y="42.15" smashed="yes" rot="R90">
+<attribute name="LCSC" value="C22790" x="29.1" y="42.15" size="1.778" layer="27" rot="R90" display="off"/>
+<attribute name="NAME" x="26.85" y="41.8" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="30.3" y="41.55" size="0.4064" layer="27" font="vector" rot="R90"/>
 </element>
-<element name="R6" library="barker" package="0603-RES" value="82K" x="32.5" y="36" rot="R180">
-<attribute name="LCSC" value="C23254" x="32.5" y="36" size="1.778" layer="27" rot="R180" display="off"/>
+<element name="R6" library="barker" package="0603-RES" value="82K" x="33" y="35" smashed="yes" rot="R180">
+<attribute name="LCSC" value="C23254" x="33" y="35" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="30.05" y="34.65" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="32.45" y="35.85" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="C10" library="barker" package="0603-CAP" value="100p" x="32.5" y="33.9" rot="R180">
-<attribute name="LCSC" value="C14858" x="32.5" y="33.9" size="1.778" layer="27" rot="R180" display="off"/>
+<element name="C10" library="barker" package="0603-CAP" value="100p" x="33" y="37.1" smashed="yes" rot="R180">
+<attribute name="LCSC" value="C14858" x="33" y="37.1" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="29.44" y="36.68" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="32.35" y="37.97" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="R7" library="barker" package="0603-RES" value="12K" x="28.3" y="46.2" rot="R270">
-<attribute name="LCSC" value="C22790" x="28.3" y="46.2" size="1.778" layer="27" rot="R270" display="off"/>
+<element name="R7" library="barker" package="0603-RES" value="12K" x="26.2" y="38.78" smashed="yes" rot="R270">
+<attribute name="LCSC" value="C22790" x="26.2" y="38.78" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="NAME" x="25.6" y="36.29" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="25.67" y="40.42" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="R8" library="barker" package="0603-RES" value="2K2" x="28.3" y="49.3" rot="R270">
-<attribute name="LCSC" value="C4190" x="28.3" y="49.3" size="1.778" layer="27" rot="R270" display="off"/>
+<element name="R8" library="barker" package="0603-RES" value="2K2" x="28.4" y="38.78" smashed="yes" rot="R90">
+<attribute name="LCSC" value="C4190" x="28.4" y="38.78" size="1.778" layer="27" rot="R90" display="off"/>
+<attribute name="NAME" x="27.8" y="36.29" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="27.87" y="40.42" size="0.4064" layer="27" font="vector"/>
 </element>
-<element name="C11" library="barker" package="EIA3528-KIT" value="100u" x="24" y="48">
-<attribute name="LCSC" value="C16133" x="24" y="48" size="1.778" layer="27" display="off"/>
+<element name="C11" library="barker" package="EIA3528-KIT" value="100u" x="22" y="39.63" smashed="yes">
+<attribute name="LCSC" value="C16133" x="22" y="39.63" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="21.05" y="41.77" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="21.3" y="37.2" size="0.4064" layer="27" font="vector"/>
 </element>
 <element name="Q1" library="barker" package="SOT23-3" value="P-CHAN" x="10.8" y="46.6" rot="R90"/>
 <element name="R9" library="barker" package="0603-RES" value="12K" x="13.6" y="46.5" rot="R90">
@@ -682,9 +715,14 @@
 <element name="R12" library="barker" package="0603-RES" value="470R" x="40.7" y="48" rot="R90">
 <attribute name="LCSC" value="C4190" x="40.7" y="48" size="1.778" layer="27" rot="R90" display="off"/>
 </element>
-<element name="FB2" library="barker" package="0805" value="" x="35.2" y="34.3" rot="R270"/>
-<element name="C12" library="barker" package="0603-CAP" value="10u" x="37.3" y="34.2" rot="R270">
-<attribute name="LCSC" value="C96446" x="37.3" y="34.2" size="1.778" layer="27" rot="R270" display="off"/>
+<element name="FB2" library="barker" package="0805" value="" x="36.9" y="32.45" smashed="yes" rot="R270">
+<attribute name="NAME" x="38.7" y="32.1" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="34.6" y="32.24" size="0.4064" layer="27" font="vector"/>
+</element>
+<element name="C12" library="barker" package="0603-CAP" value="10u" x="36.9" y="35.55" smashed="yes" rot="R90">
+<attribute name="LCSC" value="C96446" x="36.9" y="35.55" size="1.778" layer="27" rot="R90" display="off"/>
+<attribute name="NAME" x="38.7" y="35.2" size="0.7" layer="25" font="vector" ratio="16"/>
+<attribute name="VALUE" x="35.86" y="35.01" size="0.4064" layer="27" font="vector" rot="R90"/>
 </element>
 </elements>
 <signals>
@@ -719,6 +757,25 @@
 <contactref element="C11" pad="C"/>
 <contactref element="Q2" pad="2"/>
 <contactref element="R11" pad="2"/>
+<wire x1="29.25" y1="49.6" x2="28.15" y2="49.6" width="0.4064" layer="1"/>
+<via x="28.15" y="49.6" extent="1-16" drill="0.3" diameter="0.6"/>
+<wire x1="38.35" y1="51.3" x2="39.45" y2="51.3" width="0.4064" layer="1"/>
+<via x="39.45" y="51.3" extent="1-16" drill="0.3" diameter="0.6"/>
+<wire x1="31.095" y1="44.57" x2="30.095" y2="44.57" width="0.4064" layer="1"/>
+<via x="30.095" y="44.57" extent="1-16" drill="0.3" diameter="0.6"/>
+<wire x1="28.4" y1="37.93" x2="29.5" y2="37.93" width="0.4064" layer="1"/>
+<via x="29.5" y="37.93" extent="1-16" drill="0.3" diameter="0.6"/>
+<wire x1="20.1" y1="39.63" x2="18.6" y2="39.63" width="0.4064" layer="1"/>
+<via x="18.6" y="39.63" extent="1-16" drill="0.3" diameter="0.6"/>
+<wire x1="36.9" y1="37.93" x2="38" y2="37.93" width="0.4064" layer="1"/>
+<via x="38" y="37.93" extent="1-16" drill="0.3" diameter="0.6"/>
+<wire x1="36.9" y1="36.4" x2="38" y2="36.4" width="0.4064" layer="1"/>
+<via x="38" y="36.4" extent="1-16" drill="0.3" diameter="0.6"/>
+<via x="39.67" y="58.81" extent="1-16" drill="0.3" diameter="0.6"/>
+<via x="37.9" y="55.55" extent="1-16" drill="0.3" diameter="0.6"/>
+<via x="35.9" y="53.55" extent="1-16" drill="0.3" diameter="0.6"/>
+<via x="33.55" y="55.9" extent="1-16" drill="0.3" diameter="0.6"/>
+<via x="35.07" y="58.81" extent="1-16" drill="0.3" diameter="0.6"/>
 <polygon width="0.2032" layer="16" spacing="0.2032" isolate="0.2032" rank="5">
 <vertex x="0" y="0"/>
 <vertex x="0" y="65"/>
@@ -738,9 +795,15 @@
 <contactref element="R6" pad="1"/>
 <contactref element="U2" pad="7"/>
 <contactref element="C10" pad="1"/>
-<wire x1="33.635" y1="38.53" x2="43.36" y2="44.78" width="0" layer="19" extent="1-1"/>
-<wire x1="33.35" y1="36" x2="33.635" y2="38.53" width="0" layer="19" extent="1-1"/>
-<wire x1="33.35" y1="33.9" x2="33.35" y2="36" width="0" layer="19" extent="1-1"/>
+<wire x1="33.635" y1="39.63" x2="33.635" y2="38.05" width="0.2032" layer="1"/>
+<wire x1="33.635" y1="38.05" x2="33.85" y2="37.835" width="0.2032" layer="1"/>
+<wire x1="33.85" y1="37.835" x2="33.85" y2="37.1" width="0.2032" layer="1"/>
+<wire x1="33.85" y1="37.1" x2="33.85" y2="35" width="0.2032" layer="1"/>
+<wire x1="33.635" y1="39.63" x2="33.635" y2="40.9" width="0.254" layer="1"/>
+<wire x1="33.635" y1="40.9" x2="34.035" y2="41.3" width="0.254" layer="1"/>
+<wire x1="34.035" y1="41.3" x2="38.1" y2="41.3" width="0.254" layer="1"/>
+<wire x1="38.1" y1="41.3" x2="41.58" y2="44.78" width="0.254" layer="1"/>
+<wire x1="41.58" y1="44.78" x2="43.36" y2="44.78" width="0.254" layer="1"/>
 </signal>
 <signal name="GPIO36_ADC">
 <contactref element="JP1" pad="4"/>
@@ -785,8 +848,10 @@
 <wire x1="35.9" y1="16.5" x2="33.7" y2="16.5" width="0.2032" layer="1"/>
 <wire x1="33.7" y1="16.5" x2="33.7" y2="16.45" width="0.2032" layer="1"/>
 <contactref element="FB2" pad="2"/>
-<wire x1="35.2" y1="33.4" x2="43.36" y2="32.08" width="0" layer="19" extent="1-1"/>
-<wire x1="35.9" y1="16.5" x2="35.2" y2="33.4" width="0" layer="19" extent="1-1"/>
+<wire x1="43.36" y1="32.08" x2="39.53" y2="32.08" width="0.4064" layer="1"/>
+<wire x1="39.53" y1="32.08" x2="39" y2="31.55" width="0.4064" layer="1"/>
+<wire x1="39" y1="31.55" x2="36.9" y2="31.55" width="0.4064" layer="1"/>
+<wire x1="35.9" y1="16.5" x2="36.9" y2="31.55" width="0" layer="19" extent="1-1"/>
 <wire x1="36.25" y1="14.65" x2="35.9" y2="16.5" width="0" layer="19" extent="1-1"/>
 <wire x1="38.1" y1="15.5" x2="36.25" y2="14.65" width="0" layer="19" extent="1-1"/>
 </signal>
@@ -882,53 +947,65 @@
 <contactref element="C6" pad="1"/>
 <contactref element="R1" pad="2"/>
 <contactref element="U1" pad="IF@2"/>
-<wire x1="37.37" y1="58.81" x2="37.37" y2="61.35" width="0" layer="19" extent="1-1"/>
-<wire x1="36" y1="51.75" x2="37.37" y2="58.81" width="0" layer="19" extent="1-1"/>
-<wire x1="33.9" y1="51.75" x2="36" y2="51.75" width="0" layer="19" extent="1-1"/>
+<wire x1="37.37" y1="61.35" x2="37.37" y2="58.81" width="0.254" layer="1"/>
+<wire x1="37.37" y1="58.81" x2="37.37" y2="57.32" width="0.254" layer="1"/>
+<wire x1="37.37" y1="57.32" x2="31.35" y2="51.3" width="0.254" layer="1"/>
+<wire x1="31.35" y1="51.3" x2="29.25" y2="51.3" width="0.254" layer="1"/>
 </signal>
 <signal name="N$4">
 <contactref element="C6" pad="2"/>
 <contactref element="R2" pad="1"/>
 <contactref element="U2" pad="3"/>
-<wire x1="32.25" y1="47.9" x2="36" y2="50.05" width="0" layer="19" extent="1-1"/>
-<wire x1="32.365" y1="43.47" x2="32.25" y2="47.9" width="0" layer="19" extent="1-1"/>
+<wire x1="31.35" y1="49.6" x2="31.35" y2="47.1" width="0.2032" layer="1"/>
+<wire x1="31.35" y1="47.1" x2="32.365" y2="46.085" width="0.2032" layer="1"/>
+<wire x1="32.365" y1="46.085" x2="32.365" y2="44.57" width="0.2032" layer="1"/>
 </signal>
 <signal name="N$5">
 <contactref element="U2" pad="2"/>
 <contactref element="R4" pad="2"/>
 <contactref element="R3" pad="1"/>
 <contactref element="C8" pad="2"/>
-<wire x1="33.85" y1="47.9" x2="33.85" y2="45.8" width="0" layer="19" extent="1-1"/>
-<wire x1="33.635" y1="43.47" x2="33.85" y2="45.8" width="0" layer="19" extent="1-1"/>
-<wire x1="32.25" y1="50" x2="33.85" y2="47.9" width="0" layer="19" extent="1-1"/>
+<wire x1="33.635" y1="44.57" x2="33.635" y2="46.05" width="0.2032" layer="1"/>
+<wire x1="33.635" y1="46.05" x2="33.45" y2="46.235" width="0.2032" layer="1"/>
+<wire x1="33.45" y1="46.235" x2="33.45" y2="47.1" width="0.2032" layer="1"/>
+<wire x1="33.45" y1="47.1" x2="33.45" y2="49.2" width="0.2032" layer="1"/>
+<wire x1="33.45" y1="49.2" x2="33.45" y2="51.3" width="0.2032" layer="1"/>
 </signal>
 <signal name="N$6">
 <contactref element="C7" pad="2"/>
 <contactref element="R3" pad="2"/>
-<wire x1="30.55" y1="50" x2="30.55" y2="52.1" width="0" layer="19" extent="1-1"/>
+<wire x1="35.15" y1="51.3" x2="36.65" y2="51.3" width="0.2032" layer="1"/>
 </signal>
 <signal name="N$8">
 <contactref element="R4" pad="1"/>
 <contactref element="U2" pad="1"/>
 <contactref element="C8" pad="1"/>
 <contactref element="C9" pad="1"/>
-<wire x1="35.55" y1="45.8" x2="37.15" y2="45.8" width="0" layer="19" extent="1-1"/>
-<wire x1="35.55" y1="47.9" x2="35.55" y2="45.8" width="0" layer="19" extent="1-1"/>
-<wire x1="34.905" y1="43.47" x2="35.55" y2="45.8" width="0" layer="19" extent="1-1"/>
+<wire x1="34.905" y1="44.57" x2="34.905" y2="46.05" width="0.2032" layer="1"/>
+<wire x1="34.905" y1="46.05" x2="35.15" y2="46.295" width="0.2032" layer="1"/>
+<wire x1="35.15" y1="46.295" x2="35.15" y2="47.1" width="0.2032" layer="1"/>
+<wire x1="35.15" y1="47.1" x2="35.15" y2="49.2" width="0.2032" layer="1"/>
+<wire x1="34.905" y1="44.57" x2="36.9" y2="44.57" width="0.2032" layer="1"/>
 </signal>
 <signal name="N$11">
 <contactref element="C9" pad="2"/>
 <contactref element="R5" pad="2"/>
-<wire x1="38.9" y1="44.15" x2="38.85" y2="45.8" width="0" layer="19" extent="1-1"/>
+<wire x1="36.9" y1="42.87" x2="36.58" y2="42.55" width="0.2032" layer="1"/>
+<wire x1="36.58" y1="42.55" x2="29.55" y2="42.55" width="0.2032" layer="1"/>
+<wire x1="29.55" y1="42.55" x2="29.1" y2="43" width="0.2032" layer="1"/>
 </signal>
 <signal name="N$12">
 <contactref element="R5" pad="1"/>
 <contactref element="U2" pad="6"/>
 <contactref element="R6" pad="2"/>
 <contactref element="C10" pad="2"/>
-<wire x1="32.365" y1="38.53" x2="38.9" y2="42.45" width="0" layer="19" extent="1-1"/>
-<wire x1="31.65" y1="36" x2="32.365" y2="38.53" width="0" layer="19" extent="1-1"/>
-<wire x1="31.65" y1="33.9" x2="31.65" y2="36" width="0" layer="19" extent="1-1"/>
+<wire x1="29.1" y1="41.3" x2="31.965" y2="41.3" width="0.2032" layer="1"/>
+<wire x1="31.965" y1="41.3" x2="32.365" y2="40.9" width="0.2032" layer="1"/>
+<wire x1="32.365" y1="40.9" x2="32.365" y2="39.63" width="0.2032" layer="1"/>
+<wire x1="32.365" y1="39.63" x2="32.365" y2="38.05" width="0.2032" layer="1"/>
+<wire x1="32.365" y1="38.05" x2="32.15" y2="37.835" width="0.2032" layer="1"/>
+<wire x1="32.15" y1="37.835" x2="32.15" y2="37.1" width="0.2032" layer="1"/>
+<wire x1="32.15" y1="37.1" x2="32.15" y2="35" width="0.2032" layer="1"/>
 </signal>
 <signal name="N$3">
 <contactref element="R8" pad="2"/>
@@ -936,10 +1013,11 @@
 <contactref element="R2" pad="2"/>
 <contactref element="U2" pad="5"/>
 <contactref element="C11" pad="A"/>
-<wire x1="28.3" y1="47.05" x2="28.3" y2="48.45" width="0" layer="19" extent="1-1"/>
-<wire x1="30.55" y1="47.9" x2="28.3" y2="48.45" width="0" layer="19" extent="1-1"/>
-<wire x1="25.9" y1="48" x2="28.3" y2="48.45" width="0" layer="19" extent="1-1"/>
-<wire x1="31.095" y1="38.53" x2="28.3" y2="47.05" width="0" layer="19" extent="1-1"/>
+<wire x1="23.9" y1="39.63" x2="26.2" y2="39.63" width="0.3048" layer="1"/>
+<wire x1="26.2" y1="39.63" x2="28.4" y2="39.63" width="0.3048" layer="1"/>
+<wire x1="28.4" y1="39.63" x2="31.095" y2="39.63" width="0.3048" layer="1"/>
+<wire x1="26.2" y1="39.63" x2="26.2" y2="43.65" width="0.254" layer="1"/>
+<wire x1="26.2" y1="43.65" x2="29.65" y2="47.1" width="0.254" layer="1"/>
 </signal>
 <signal name="N$7">
 <contactref element="R9" pad="1"/>
@@ -975,10 +1053,14 @@
 <contactref element="U2" pad="8"/>
 <contactref element="C5" pad="1"/>
 <contactref element="C12" pad="1"/>
-<wire x1="34.905" y1="38.53" x2="28.3" y2="45.35" width="0" layer="19" extent="1-1"/>
-<wire x1="36.8" y1="37.95" x2="34.905" y2="38.53" width="0" layer="19" extent="1-1"/>
-<wire x1="37.3" y1="35.05" x2="36.8" y2="37.95" width="0" layer="19" extent="1-1"/>
-<wire x1="35.2" y1="35.2" x2="37.3" y2="35.05" width="0" layer="19" extent="1-1"/>
+<wire x1="36.9" y1="33.35" x2="36.9" y2="34.7" width="0.4064" layer="1"/>
+<wire x1="36.9" y1="34.7" x2="35.305" y2="34.7" width="0.4064" layer="1"/>
+<wire x1="35.305" y1="34.7" x2="34.905" y2="35.1" width="0.4064" layer="1"/>
+<wire x1="34.905" y1="35.1" x2="34.905" y2="39.63" width="0.4064" layer="1"/>
+<wire x1="34.905" y1="39.63" x2="36.9" y2="39.63" width="0.4064" layer="1"/>
+<wire x1="36.9" y1="33.35" x2="27.5" y2="33.35" width="0.3048" layer="1"/>
+<wire x1="27.5" y1="33.35" x2="26.2" y2="34.65" width="0.3048" layer="1"/>
+<wire x1="26.2" y1="34.65" x2="26.2" y2="37.93" width="0.3048" layer="1"/>
 </signal>
 </signals>
 </board>
