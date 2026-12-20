@@ -3055,6 +3055,7 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <attribute name="DNP" value="1"/>
 </part>
 <part name="U2" library="barker" deviceset="DUAL-OPAMP" device="-SOIC-8">
+<attribute name="JLC_ROTATION" value="-90"/>
 <attribute name="LCSC" value="C22428420"/>
 </part>
 <part name="U3" library="barker" deviceset="LSM6DS3TR-C" device="">
@@ -3070,7 +3071,7 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <part name="U$2" library="barker" deviceset="5V" device=""/>
 <part name="GND3" library="barker" deviceset="GND" device=""/>
 <part name="FB1" library="barker" deviceset="FB" device="-0805" value="">
-<attribute name="LCSC" value="C491599"/>
+<attribute name="LCSC" value="C1017"/>
 </part>
 <part name="C1" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
 <attribute name="LCSC" value="C14663"/>
@@ -3157,7 +3158,7 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <attribute name="LCSC" value="C23179"/>
 </part>
 <part name="FB2" library="barker" deviceset="FB" device="-0805" value="">
-<attribute name="LCSC" value="C491599"/>
+<attribute name="LCSC" value="C1017"/>
 </part>
 <part name="C13" library="barker" deviceset="CAP" device="0603-CAP" value="10u">
 <attribute name="LCSC" value="C96446"/>

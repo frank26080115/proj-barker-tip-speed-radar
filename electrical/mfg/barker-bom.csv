@@ -1,8 +1,8 @@
 Comment,Designator,Footprint,Asm,Mfg Part #,LCSC Part #
 "","LASERPWR","1X02","DNP-TOP-TH","",""
 "","JP1","2X15-SMD-R","DNP-TOP-SMD","",""
-"","FB1","0805","TOP-SMD","","C491599"
-"","FB2","0805","TOP-SMD","","C491599"
+"","FB1","0805","TOP-SMD","","C1017"
+"","FB2","0805","TOP-SMD","","C1017"
 "","U2","SOIC127P599X175-8N","TOP-SMD","","C22428420"
 "0R","R14","0603-RES","TOP-SMD","","C15402"
 "2K2","R3","0603-RES","TOP-SMD","","C4190"
