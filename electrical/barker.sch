@@ -124,9 +124,9 @@
 <wire x1="0" y1="5" x2="5" y2="0" width="0.01" layer="20" curve="90"/>
 <wire x1="49" y1="0" x2="54" y2="5" width="0.01" layer="20" curve="90"/>
 <wire x1="54" y1="5" x2="54" y2="49" width="0.01" layer="20"/>
-<wire x1="54" y1="49" x2="49" y2="54" width="0.01" layer="21" curve="90"/>
-<wire x1="49" y1="54" x2="5" y2="54" width="0.01" layer="21"/>
-<wire x1="5" y1="54" x2="0" y2="49" width="0.01" layer="21" curve="90"/>
+<wire x1="54" y1="49" x2="49" y2="54" width="0.01" layer="48" curve="90"/>
+<wire x1="49" y1="54" x2="5" y2="54" width="0.01" layer="48"/>
+<wire x1="5" y1="54" x2="0" y2="49" width="0.01" layer="48" curve="90"/>
 <hole x="5" y="5" drill="3"/>
 <hole x="49" y="5" drill="3"/>
 <hole x="49" y="49" drill="3"/>
@@ -565,47 +565,47 @@
 <wire x1="13.1" y1="18.73" x2="-13.1" y2="18.73" width="0.127" layer="51"/>
 <wire x1="-13.1" y1="18.73" x2="-20.35" y2="18.73" width="0.127" layer="51"/>
 <wire x1="20.35" y1="-21.27" x2="13.1" y2="-21.27" width="0.127" layer="51"/>
-<wire x1="13.1" y1="-21.27" x2="-20.32" y2="-21.27" width="0.127" layer="51"/>
+<wire x1="13.1" y1="-21.27" x2="-20.32" y2="-21.27" width="0.127" layer="48"/>
 <wire x1="-20.32" y1="-21.27" x2="-20.35" y2="-21.27" width="0.127" layer="52"/>
 <wire x1="-23.25" y1="16.19" x2="-23.25" y2="-18.73" width="0.127" layer="51"/>
 <wire x1="23.25" y1="16.19" x2="23.25" y2="-18.73" width="0.127" layer="51"/>
-<wire x1="13.1" y1="18.73" x2="13.1" y2="-21.27" width="0.2032" layer="51"/>
-<wire x1="-13.1" y1="18.73" x2="-13.1" y2="-21.27" width="0.2032" layer="51"/>
+<wire x1="13.1" y1="18.73" x2="13.1" y2="-21.27" width="0.2032" layer="48"/>
+<wire x1="-13.1" y1="18.73" x2="-13.1" y2="-21.27" width="0.2032" layer="48"/>
 <wire x1="20.35" y1="18.73" x2="23.25" y2="16.19" width="0.127" layer="51"/>
-<wire x1="-20.35" y1="18.73" x2="-23.25" y2="16.19" width="0.127" layer="51"/>
-<wire x1="-20.32" y1="-21.27" x2="-23.25" y2="-18.73" width="0.127" layer="51"/>
+<wire x1="-20.35" y1="18.73" x2="-23.25" y2="16.19" width="0.127" layer="48"/>
+<wire x1="-20.32" y1="-21.27" x2="-23.25" y2="-18.73" width="0.127" layer="48"/>
 <wire x1="23.25" y1="-18.73" x2="20.35" y2="-21.27" width="0.127" layer="51"/>
-<wire x1="23.25" y1="16.19" x2="23.25" y2="-18.73" width="0.2032" layer="21"/>
-<wire x1="20.35" y1="18.73" x2="23.25" y2="16.19" width="0.2032" layer="21"/>
-<wire x1="20.35" y1="18.73" x2="-20.35" y2="18.73" width="0.2032" layer="21"/>
-<wire x1="-20.35" y1="18.73" x2="-23.25" y2="16.19" width="0.2032" layer="21"/>
-<wire x1="-23.25" y1="16.19" x2="-23.25" y2="-18.73" width="0.2032" layer="21"/>
-<wire x1="-20.32" y1="-21.27" x2="-23.25" y2="-18.73" width="0.2032" layer="21"/>
-<wire x1="20.35" y1="-21.27" x2="-20.32" y2="-21.27" width="0.2032" layer="21"/>
-<wire x1="23.25" y1="-18.73" x2="20.35" y2="-21.27" width="0.2032" layer="21"/>
-<wire x1="-0.7" y1="0" x2="-5.6" y2="-2.45" width="0.2032" layer="21"/>
-<wire x1="-5.6" y1="-2.45" x2="0" y2="-5.25" width="0.2032" layer="21"/>
-<wire x1="0" y1="-5.25" x2="5.6" y2="-2.45" width="0.2032" layer="21"/>
-<wire x1="5.6" y1="-2.45" x2="0.7" y2="0" width="0.2032" layer="21"/>
-<wire x1="-5.6" y1="-2.45" x2="-5.6" y2="-3.15" width="0.2032" layer="21"/>
-<wire x1="-5.6" y1="-3.15" x2="0" y2="-5.95" width="0.2032" layer="21"/>
-<wire x1="0" y1="-5.95" x2="5.6" y2="-3.15" width="0.2032" layer="21"/>
-<wire x1="5.6" y1="-3.15" x2="5.6" y2="-2.45" width="0.2032" layer="21"/>
-<wire x1="0" y1="-5.25" x2="0" y2="-5.95" width="0.2032" layer="21"/>
-<wire x1="0" y1="-2.45" x2="0" y2="4.55" width="0.4064" layer="21"/>
-<wire x1="-1.6" y1="2.55" x2="0" y2="4.55" width="0.4064" layer="21"/>
-<wire x1="0" y1="4.55" x2="1.6" y2="2.55" width="0.4064" layer="21"/>
-<text x="0" y="-7.7" size="1.27" layer="21" font="vector" ratio="16" align="center">BEAM OUT</text>
+<wire x1="23.25" y1="16.19" x2="23.25" y2="-18.73" width="0.2032" layer="48"/>
+<wire x1="20.35" y1="18.73" x2="23.25" y2="16.19" width="0.2032" layer="48"/>
+<wire x1="20.35" y1="18.73" x2="-20.35" y2="18.73" width="0.2032" layer="48"/>
+<wire x1="-20.35" y1="18.73" x2="-23.25" y2="16.19" width="0.2032" layer="48"/>
+<wire x1="-23.25" y1="16.19" x2="-23.25" y2="-18.73" width="0.2032" layer="48"/>
+<wire x1="-20.32" y1="-21.27" x2="-23.25" y2="-18.73" width="0.2032" layer="48"/>
+<wire x1="20.35" y1="-21.27" x2="-20.32" y2="-21.27" width="0.2032" layer="48"/>
+<wire x1="23.25" y1="-18.73" x2="20.35" y2="-21.27" width="0.2032" layer="48"/>
+<wire x1="-0.7" y1="0" x2="-5.6" y2="-2.45" width="0.2032" layer="48"/>
+<wire x1="-5.6" y1="-2.45" x2="0" y2="-5.25" width="0.2032" layer="48"/>
+<wire x1="0" y1="-5.25" x2="5.6" y2="-2.45" width="0.2032" layer="48"/>
+<wire x1="5.6" y1="-2.45" x2="0.7" y2="0" width="0.2032" layer="48"/>
+<wire x1="-5.6" y1="-2.45" x2="-5.6" y2="-3.15" width="0.2032" layer="48"/>
+<wire x1="-5.6" y1="-3.15" x2="0" y2="-5.95" width="0.2032" layer="48"/>
+<wire x1="0" y1="-5.95" x2="5.6" y2="-3.15" width="0.2032" layer="48"/>
+<wire x1="5.6" y1="-3.15" x2="5.6" y2="-2.45" width="0.2032" layer="48"/>
+<wire x1="0" y1="-5.25" x2="0" y2="-5.95" width="0.2032" layer="48"/>
+<wire x1="0" y1="-2.45" x2="0" y2="4.55" width="0.4064" layer="48"/>
+<wire x1="-1.6" y1="2.55" x2="0" y2="4.55" width="0.4064" layer="48"/>
+<wire x1="0" y1="4.55" x2="1.6" y2="2.55" width="0.4064" layer="48"/>
+<text x="0" y="-7.7" size="1.27" layer="48" font="vector" ratio="16" align="center">BEAM OUT</text>
 <text x="-12.495" y="17.381" size="0.8128" layer="25" ratio="18">&gt;NAME</text>
 <text x="-12.495" y="16.651" size="0.4064" layer="27" ratio="10">&gt;VALUE</text>
-<pad name="5V@2" x="-20.35" y="15.83" drill="1.5" rot="R180"/>
-<pad name="5V@1" x="-17.81" y="15.83" drill="1.5" rot="R180"/>
-<pad name="IF@2" x="-20.35" y="-18.37" drill="1.5" rot="R180"/>
-<pad name="IF@1" x="-17.81" y="-18.37" drill="1.5" rot="R180"/>
-<pad name="GND@3" x="20.35" y="-18.37" drill="1.5" rot="R180"/>
-<pad name="GND@4" x="17.81" y="-18.37" drill="1.5" rot="R180"/>
-<pad name="GND@1" x="17.81" y="15.83" drill="1.5" rot="R180"/>
-<pad name="GND@2" x="15.27" y="15.83" drill="1.5" rot="R180"/>
+<pad name="5V@2" x="-20.35" y="15.83" drill="1.5" shape="square" rot="R180"/>
+<pad name="5V@1" x="-17.81" y="15.83" drill="1.5" shape="square" rot="R180"/>
+<pad name="IF@2" x="-20.35" y="-18.37" drill="1.5" shape="square" rot="R180"/>
+<pad name="IF@1" x="-17.81" y="-18.37" drill="1.5" shape="square" rot="R180"/>
+<pad name="GND@3" x="20.35" y="-18.37" drill="1.5" shape="square" rot="R180"/>
+<pad name="GND@4" x="17.81" y="-18.37" drill="1.5" shape="square" rot="R180"/>
+<pad name="GND@1" x="17.81" y="15.83" drill="1.5" shape="square" rot="R180"/>
+<pad name="GND@2" x="15.27" y="15.83" drill="1.5" shape="square" rot="R180"/>
 </package>
 <package name="SOIC127P599X175-8N">
 <circle x="-4.04" y="2.305" radius="0.1" width="0.2" layer="21"/>
@@ -3921,12 +3921,6 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <wire x1="7.62" y1="-66.04" x2="15.24" y2="-66.04" width="0.1524" layer="91"/>
 <label x="15.24" y="-66.04" size="1.27" layer="95" xref="yes"/>
 </segment>
-<segment>
-<pinref part="R10" gate="G$1" pin="1"/>
-<wire x1="63.5" y1="-27.94" x2="63.5" y2="-35.56" width="0.1524" layer="91"/>
-<wire x1="63.5" y1="-35.56" x2="68.58" y2="-35.56" width="0.1524" layer="91"/>
-<label x="68.58" y="-35.56" size="1.778" layer="95" xref="yes"/>
-</segment>
 </net>
 <net name="GPIO18_SCK" class="0">
 <segment>
@@ -4076,6 +4070,12 @@ These are standard SMD and PTH capacitors. Normally 10uF, 47uF, and 100uF in ele
 <pinref part="JP1" gate="A" pin="26"/>
 <wire x1="7.62" y1="-86.36" x2="15.24" y2="-86.36" width="0.1524" layer="91"/>
 <label x="15.24" y="-86.36" size="1.27" layer="95" xref="yes"/>
+</segment>
+<segment>
+<pinref part="R10" gate="G$1" pin="1"/>
+<wire x1="63.5" y1="-27.94" x2="63.5" y2="-35.56" width="0.1524" layer="91"/>
+<wire x1="63.5" y1="-35.56" x2="68.58" y2="-35.56" width="0.1524" layer="91"/>
+<label x="68.58" y="-35.56" size="1.778" layer="95" xref="yes"/>
 </segment>
 </net>
 <net name="NC_27" class="0">
