@@ -3054,8 +3054,12 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <part name="U1" library="barker" deviceset="HB100" device="">
 <attribute name="DNP" value="1"/>
 </part>
-<part name="U2" library="barker" deviceset="DUAL-OPAMP" device="-SOIC-8"/>
-<part name="U3" library="barker" deviceset="LSM6DS3TR-C" device=""/>
+<part name="U2" library="barker" deviceset="DUAL-OPAMP" device="-SOIC-8">
+<attribute name="LCSC" value="C22428420"/>
+</part>
+<part name="U3" library="barker" deviceset="LSM6DS3TR-C" device="">
+<attribute name="LCSC" value="C967633"/>
+</part>
 <part name="LASERMNT" library="barker" deviceset="LASER-MOUNTING" device="-1">
 <attribute name="DNP" value="1"/>
 </part>
@@ -3065,7 +3069,9 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <part name="GND1" library="barker" deviceset="GND" device=""/>
 <part name="U$2" library="barker" deviceset="5V" device=""/>
 <part name="GND3" library="barker" deviceset="GND" device=""/>
-<part name="FB1" library="barker" deviceset="FB" device="-0805" value=""/>
+<part name="FB1" library="barker" deviceset="FB" device="-0805" value="">
+<attribute name="LCSC" value="C491599"/>
+</part>
 <part name="C1" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
 <attribute name="LCSC" value="C14663"/>
 </part>
@@ -3132,27 +3138,35 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 </part>
 <part name="GND12" library="barker" deviceset="GND" device=""/>
 <part name="P+3" library="barker" deviceset="3.3V" device=""/>
-<part name="Q1" library="barker" deviceset="MOSFET-PCHANNEL" device="SMD" value="P-CHAN"/>
+<part name="Q1" library="barker" deviceset="MOSFET-PCHANNEL" device="SMD" value="P-CHAN">
+<attribute name="LCSC" value="C15127"/>
+</part>
 <part name="R9" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K">
 <attribute name="LCSC" value="C22790"/>
 </part>
 <part name="R10" library="barker" deviceset="RESISTOR" device="0603-RES" value="470R">
 <attribute name="LCSC" value="C23179"/>
 </part>
-<part name="Q3" library="barker" deviceset="MOSFET-NCHANNEL" device="SMD" value="N-CHAN"/>
+<part name="Q3" library="barker" deviceset="MOSFET-NCHANNEL" device="SMD" value="N-CHAN">
+<attribute name="LCSC" value="C20917"/>
+</part>
 <part name="R13" library="barker" deviceset="RESISTOR" device="0603-RES" value="12K">
 <attribute name="LCSC" value="C22790"/>
 </part>
 <part name="R12" library="barker" deviceset="RESISTOR" device="0603-RES" value="470R">
 <attribute name="LCSC" value="C23179"/>
 </part>
-<part name="FB2" library="barker" deviceset="FB" device="-0805" value=""/>
+<part name="FB2" library="barker" deviceset="FB" device="-0805" value="">
+<attribute name="LCSC" value="C491599"/>
+</part>
 <part name="C13" library="barker" deviceset="CAP" device="0603-CAP" value="10u">
 <attribute name="LCSC" value="C96446"/>
 </part>
 <part name="GND13" library="barker" deviceset="GND" device=""/>
 <part name="DECAL1" library="barker" deviceset="BARKER-DECAL" device="-1"/>
-<part name="Q2" library="barker" deviceset="MOSFET-NCHANNEL" device="SMD" value="N-CHAN"/>
+<part name="Q2" library="barker" deviceset="MOSFET-NCHANNEL" device="SMD" value="N-CHAN">
+<attribute name="LCSC" value="C20917"/>
+</part>
 <part name="GND14" library="barker" deviceset="GND" device=""/>
 <part name="C11" library="barker" deviceset="CAP" device="0603-CAP" value="10u">
 <attribute name="LCSC" value="C96446"/>

@@ -598,10 +598,12 @@
 <attribute name="PACKAGE" value="Package" x="19" y="41" size="1.778" layer="28" rot="MR270" display="off"/>
 </element>
 <element name="U2" library="barker" package="SOIC127P599X175-8N" value="" x="33" y="42.1" smashed="yes" rot="R270">
+<attribute name="LCSC" value="C22428420" x="33" y="42.1" size="1.778" layer="27" rot="R270" display="off"/>
 <attribute name="NAME" x="34.41" y="43.3" size="0.8128" layer="25" font="fixed" ratio="10" rot="R270"/>
 <attribute name="VALUE" x="32" y="41.8" size="0.4064" layer="27" font="vector"/>
 </element>
 <element name="U3" library="barker" package="LGA-14-2.5X3MM" value="LSM6DS3TR-C" x="36" y="16" smashed="yes" rot="R270">
+<attribute name="LCSC" value="C967633" x="36" y="16" size="1.778" layer="27" rot="R270" display="off"/>
 <attribute name="DATASHEET_URL" value="https://s3.amazonaws.com/snapeda/datasheet/LSM6DS3TR-C_STMicroelectronics.pdf" x="36" y="16" size="1.778" layer="27" rot="R270" display="off"/>
 <attribute name="MPN" value="LSM6DS3TR-C" x="36" y="16" size="1.778" layer="27" rot="R270" display="off"/>
 <attribute name="MANUFACTURER" value="STMicroelectronics" x="36" y="16" size="1.778" layer="27" rot="R270" display="off"/>
@@ -617,6 +619,7 @@
 <attribute name="VALUE" x="53.175" y="54.93" size="1.27" layer="27" rot="R90"/>
 </element>
 <element name="FB1" library="barker" package="0805" value="" x="9.7" y="50.7" smashed="yes" rot="R270">
+<attribute name="LCSC" value="C491599" x="9.7" y="50.7" size="1.778" layer="27" rot="R270" display="off"/>
 <attribute name="NAME" x="7.938" y="52.4255" size="0.8128" layer="25" font="fixed" ratio="10"/>
 <attribute name="VALUE" x="8.303" y="51.716" size="0.4064" layer="27" rot="R270"/>
 </element>
@@ -704,6 +707,7 @@
 <attribute name="VALUE" x="28.32" y="34.63" size="0.8128" layer="27" font="fixed" ratio="10" rot="R270"/>
 </element>
 <element name="Q1" library="barker" package="SOT23-3" value="P-CHAN" x="10.8" y="47.5" smashed="yes" rot="R90">
+<attribute name="LCSC" value="C15127" x="10.8" y="47.5" size="1.778" layer="27" rot="R90" display="off"/>
 <attribute name="NAME" x="9.9255" y="46.722" size="0.8128" layer="25" font="fixed" ratio="10" rot="R180"/>
 </element>
 <element name="R9" library="barker" package="0603-RES" value="12K" x="13.6" y="47.4" smashed="yes" rot="R90">
@@ -717,6 +721,7 @@
 <attribute name="VALUE" x="11.216" y="40.743" size="0.8128" layer="27" font="fixed" ratio="10" rot="R180"/>
 </element>
 <element name="Q3" library="barker" package="SOT23-3" value="N-CHAN" x="41.8" y="50" smashed="yes">
+<attribute name="LCSC" value="C20917" x="41.8" y="50" size="1.778" layer="27" rot="R0" display="off"/>
 <attribute name="NAME" x="41.2745" y="51.878" size="0.8128" layer="25" font="fixed" ratio="10"/>
 </element>
 <element name="R13" library="barker" package="0603-RES" value="12K" x="41.8" y="47.3" smashed="yes">
@@ -728,6 +733,7 @@
 <attribute name="NAME" x="41.189" y="45.838" size="0.8128" layer="25" font="fixed" ratio="10" rot="R180"/>
 </element>
 <element name="FB2" library="barker" package="0805" value="" x="36.9" y="32.45" smashed="yes" rot="R270">
+<attribute name="LCSC" value="C491599" x="36.9" y="32.45" size="1.778" layer="27" rot="R270" display="off"/>
 <attribute name="NAME" x="36.5" y="30.9" size="0.8128" layer="25" font="fixed" ratio="10" rot="R270"/>
 <attribute name="VALUE" x="34.6" y="32.24" size="0.4064" layer="27" font="vector"/>
 </element>
@@ -738,6 +744,7 @@
 </element>
 <element name="DECAL1" library="barker" package="BARKER-DECAL" value="BARKER-DECAL-1" x="27.3" y="6"/>
 <element name="Q2" library="barker" package="SOT23-3" value="N-CHAN" x="13.6" y="43.7" smashed="yes">
+<attribute name="LCSC" value="C20917" x="13.6" y="43.7" size="1.778" layer="27" rot="R0" display="off"/>
 <attribute name="NAME" x="15.378" y="43.9255" size="0.8128" layer="25" font="vector" rot="R270"/>
 </element>
 <element name="C11" library="barker" package="0603-CAP" value="10u" x="24" y="38" smashed="yes" rot="R270">
