@@ -1,0 +1,87 @@
+// Core 1 screen navigation, touch handling and composition. See docs/gui-design.md.
+
+// -----------------------------------------------------------------------------
+// Includes
+// -----------------------------------------------------------------------------
+
+#include "gui.h"
+#include "barker_common.h"
+#include "artificial_horizon.h"
+#include "battery.h"
+#include "capture.h"
+#include "configure_screen.h"
+#include "feedback.h"
+#include "imu.h"
+#include "nvm.h"
+#include "plot.h"
+#include "sprites.h"
+
+namespace barker::Gui
+{
+// -----------------------------------------------------------------------------
+// Private state
+// -----------------------------------------------------------------------------
+
+// TODO: Own the canvas, frame deadline, button edges and flash timers here.
+// Allow for the 320 x 240 RGB565 canvas in PSRAM. Keep ADC workspace in internal RAM.
+
+// -----------------------------------------------------------------------------
+// Function Prototypes
+// -----------------------------------------------------------------------------
+
+[[maybe_unused]] static void drawButtons(Canvas& canvas, Screen screen, TimeUs nowUs);
+
+// -----------------------------------------------------------------------------
+// Main Flow
+// -----------------------------------------------------------------------------
+
+bool init()
+{
+    // Set up the landscape dashboard after the display and saved settings are ready.
+    // Check canvas allocation before trying to draw any of the layers.
+    return false;
+}
+
+Input readInput(TimeUs nowUs)
+{
+    // Snapshot BtnA/B/C and the screen touch once. Don't count the same finger twice
+    // in the bottom button area. Preserve the press time through a hold.
+    return {};
+}
+
+void handleInput(const Input& input, TimeUs nowUs)
+{
+    // Dashboard: left clears immediately. After five seconds open ConfigureScreen
+    // with a draft copy and require release before interpreting a new left press.
+    // Center edges go to Capture::setHeld immediately. Right toggles compensation.
+    // While idle, map a plot drag to a ring slot and latch it on lift.
+    //
+    // Configuration: suppress dashboard actions and force the laser off. On Save,
+    // persist the draft with Nvm::save before replacing settings. Discard restores
+    // the dashboard without applying edits. Swallow the exit press until release.
+    //
+    // On accepted button presses call Feedback::onPress once and start the outline.
+}
+
+void draw(TimeUs nowUs)
+{
+    // Draw at the frame deadline even if no new speed arrived. The live horizon and
+    // button outlines must remain responsive while reviewing a stopped measurement.
+    //
+    // Dashboard: Plot::draw, the optional ArtificialHorizon::draw with Imu::latest(),
+    // and Battery::icon over the plot at (0,0). Configuration: ConfigureScreen::draw.
+    // Finish either screen with its bottom controls, then present the composed frame.
+}
+
+// -----------------------------------------------------------------------------
+// Bottom bar
+// -----------------------------------------------------------------------------
+
+static void drawButtons(Canvas& canvas, Screen screen, TimeUs nowUs)
+{
+    // Center the left, middle and right graphics at X=53,160,266 using sprite widths.
+    // Dashboard uses trash / radar / angle. Configuration uses trash / blank / save.
+    // Outline in white, green for radar. From the first visible frame keep the outline
+    // for at least 100 ms and until release. The minimum is visual only.
+}
+} // namespace barker::Gui

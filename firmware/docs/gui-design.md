@@ -31,11 +31,15 @@ I have the icons a little off in the mockups, particularly on the configuration 
 
 There's a grey line across the screen just above the icons at Y=200. The whole bottom bar stays 320 pixels wide even when the artificial horizon is showing.
 
-Pressing the trash can clears both plots, the latest speed and the maximum speed right away. Leave my speed limit and units alone. If I keep holding the button for 5 seconds I also get into the configuration screen.
+As soon as I press a button, draw a box around its icon. White for the trash can and the angle button, green for the center radar button. Leave the box there the whole time I'm holding the button. Even if I just barely tap it I want to see it flash for at least 100 ms.
+
+I'd also like to feel a little click when I press a button. Just once when I press it. I don't want the thing vibrating the whole time I'm holding the radar button.
+
+Pressing the trash can clears both plots, the latest speed and the maximum speed right away. Leave my speed limit, units and laser mode alone. If I keep holding the button for 5 seconds I also get into the configuration screen.
 
 ## How much room do we have?
 
-With IMU compensation off we have the whole 320 pixels for the plots and numbers. With it on we have 270 pixels. The other 50 on the right are for the artificial horizon. Basically if I can see the horizon, I'm using angle compensation.
+With IMU compensation off we have the whole 320 pixels for the plots and numbers. With it on we have 270 pixels. The other 50 on the right are for the artificial horizon. Tapping the angle button clears both plots, MAX, the latest speed and any selection, whichever way I'm switching.
 
 I'm calling the dividing lines in the mockup Y=40, 160, 189 and 200. If you're counting pixels starting at 0, the lines themselves are on rows 39, 159, 188 and 199 respectively.
 
@@ -51,9 +55,9 @@ I'm calling the dividing lines in the mockup Y=40, 160, 189 and 200. If you're c
 
 ## Speed plot
 
-Time goes from left to right. The latest sample is always at the right edge of the plot, X=319 or X=269 depending on whether the horizon is showing. Each time we get another sample everything moves left by 1 pixel. One X pixel is one sample regardless of sample rate.
+Time goes from left to right. The latest sample is always at the right edge of the plot, X=319 or X=269 depending on whether the horizon is showing. Each time we get another sample everything moves left by 1 pixel. One column per measurement attempt, regardless of elapsed time.
 
-So if I've only taken 20 samples, I should see 20 columns all the way over on the right and a whole lot of black on the left. If I turn on the artificial horizon I should still see those same 20 columns, just 50 pixels further left. If the plot was full we lose sight of the oldest 50 samples. Don't squish the plot to make it fit.
+If I've only taken 20 samples, I should see 20 columns all the way over on the right and a whole lot of black on the left. With the horizon showing, the right edge of the plot is X=269. Just show the latest 270 samples. Don't squish the plot to make it fit.
 
 The plot only scrolls while I'm holding the radar button. I don't want it slowly filling up with zeroes while I'm looking at the results.
 
@@ -67,9 +71,13 @@ For example, if the limit is 240 MPH, each pixel is worth 2 MPH. A reading of 12
 
 I want at least one red pixel if we're over the limit. In the above example 240.1 MPH is only 0.05 pixels over the line. I still want to see it. This is also why I want the entire bottom portion of that particular bar to turn yellow. Good luck spotting one red pixel in a sea of green.
 
+If I'm watching the laser dot I might miss the whole thing anyways. Give me a quick double beep the first time we get a confident reading over the limit. If the weapon stays over the limit, once is plenty. If it slows down for a second and goes over again, beep again.
+
+I should be able to go back and look at that red bar afterwards without setting off the warning again.
+
 ## Signal strength
 
-There's a little 10 pixel high strip between the two grey lines at Y=189 and Y=200. This is basically a second plot with exactly the same time scale as the speed plot.
+There's a little 10 pixel high strip between the two grey lines at Y=189 and Y=200. This is basically a second plot with the same column for each sample as the speed plot. It shows how strong the IF signal was. Even a good strong signal could be coming from the wrong part of the weapon.
 
 The bars grow upwards from the bottom of the strip. 10% signal is a 1 pixel tall red line, 100% signal is a 10 pixel tall green line. At 50% I'd expect a 5 pixel tall yellow line.
 
@@ -81,7 +89,11 @@ On the very very left is the little vertical MAX graphic ![MAX](mock-gfx/max.png
 
 Beside that, left justified, is the maximum speed we've seen since the last time I hit delete. Even if that sample has scrolled off the left side of the screen, it's still the maximum. On the far right, right justified, is the speed of the latest sample.
 
-Use `Font4` for both numbers, white, one decimal place. It's 26 pixels tall so we have a pixel to spare above and below. Show `87.6` instead of `087.6`. I'd use dashes for a reading we don't have yet. There's a difference between measuring 0 MPH and not measuring anything.
+Use `Font4` for both numbers, one decimal place. It's 26 pixels tall so we have a pixel to spare above and below. Show `87.6` instead of `087.6`. I'd use dashes for a reading we don't have yet. There's a difference between measuring 0 MPH and not measuring anything.
+
+Each number is white up to and including the speed limit and turns red when it's over. Say the limit is 250 MPH and the weapon hits 253.4 MPH, then slows down to 230.0 MPH. I should see a red 253.4 beside MAX and a white 230.0 on the right.
+
+When I'm looking at an earlier reading, keep the selected column blue. The speed on the right is normally blue too, but red wins if that reading was over the limit.
 
 In between the two numbers, centered in the space available, is `SPEED` and directly below that either `MPH` or `KM/H`. I think `Font0` is about right for these two lines. Leave them in the same place as the speeds change from 1 to 2 to 3 digits. They only need to move when we gain or lose the 50 pixels on the right.
 
@@ -91,11 +103,15 @@ This occupies the rectangle starting at X=270 Y=0, 50 pixels wide and 200 pixels
 
 The red horizontal line halfway down at Y=100 is fixed. This is our zero degree reference. Blue is sky and dark green is ground. I've only shown the blue background in the mockup. When I'm holding the radar level the top half should be blue and the bottom half should be green, with the two meeting right at the red line.
 
-I propose we use 100 pixels for 45 degrees. Point the radar up 22.5 degrees and I should see 150 pixels of sky and 50 pixels of ground. Point it down 22.5 degrees and I should see the opposite. At 45 degrees we're all out of screen, but we can still show the angle numerically.
+I propose we use 100 pixels for 45 degrees. Point the radar up 22.5 degrees and I should see 150 pixels of sky and 50 pixels of ground. Point it down 22.5 degrees and I should see 50 pixels of sky and 150 pixels of yellow ground. At 45 degrees we're all out of screen, but we can still show the angle numerically.
+
+Most of the time I'm pointing down, so the ground takes up most of the display. Leave it dark green down to -22°. Below -22° turn the whole ground yellow. Below -30° turn it orange. Leave the sky blue.
 
 Just above the red line, centered in the 50 pixels, show the angle in red with one decimal place and the degree symbol, like `12.3°` or `-12.3°`. Positive is pointing up.
 
-I'd like the horizon to work even when I'm not holding the radar button so I can use it to aim. With compensation on, the plot, MAX and latest speed should all use the angle at the time each sample was taken. If I tilt the thing up towards my face afterwards to read the numbers, the horizon should move and the speeds should stay put.
+Whenever the artificial horizon is visible it should follow me around in real time, including the angle readout. Even if I've stopped sampling and I'm looking at a speed reading from 10 seconds ago, I still want to know where I'm pointing the radar right now.
+
+If I point up, skip compensation for that reading. This gives me a quick way to get the raw speed. Leave the horizon showing and don't clear anything. Point down again and we're back to compensating. Each reading keeps the angle we measured at the time. If I tilt the thing up towards my face afterwards to read the numbers, the horizon should move and the speeds should stay put.
 
 ## Battery
 
@@ -105,7 +121,7 @@ One of these is always in the top left corner of the dashboard at X=0 Y=0. They'
 
 # Configuration Screen
 
-![Configure Speed Limit with 123.4 MPH selected](mock-gfx/mock-config.png)
+![Configure Speed Limit with 123.4 MPH and continuous laser selected](mock-gfx/mock-config.png)
 
 Hold the left button for 5 seconds. As soon as the screen changes I need to be able to let go of that button without immediately exiting the screen I just spent 5 seconds trying to get into. Wait for a positive release and a whole new press.
 
@@ -113,7 +129,7 @@ Across the top, centered, it says "Configure Speed Limit".
 
 ## Changing the number
 
-The big white number in the middle is the current speed limit. Here I actually do want the leading zeroes. If I set the limit to 85 MPH I want to see `085.0` because I still need a place to put the plus and minus signs for the hundreds digit.
+The big white number in the middle is the current speed limit. I can save anything from `050.0` through `999.9` in either unit. Here I actually do want the leading zeroes. If I set the limit to 85 MPH I want to see `085.0` because I still need a place to put the plus and minus signs for the hundreds digit.
 
 Each digit has its own plus sign above it and minus sign below it. The decimal point stays put and has neither. In the mockup the centers of the 4 columns are roughly X=67, 112, 155 and 242.
 
@@ -123,11 +139,25 @@ The minus sign itself is only about 5 pixels high and I'm doing this with my fin
 
 ## Units
 
-Below that we have `MPH` and `KM/H`, both white, side by side. Tap either one and the thin green box moves to surround the one I tapped. I'd like switching units to keep the same physical speed limit. For example, 250.0 MPH becomes 402.3 KM/H. If I tap MPH again I should be right back at 250.0.
+Below that we have `MPH` and `KM/H`, both white, side by side. Tap either one and the thin green box moves to surround the one I tapped. Leave the digits alone. If I set it to 250.0 and then tap KM/H, I want 250.0 KM/H. I'm probably going to change the number first and pick the units second.
+
+## Laser mode
+
+That long red line on the far right of the configuration screen is actually a button. Tap it anywhere along its length to go from continuous to blink to off and then back to continuous.
+
+| Continuous | Blink | Off |
+| :---: | :---: | :---: |
+| ![Solid beam](mock-gfx/laser-mode-on.png) | ![Dashed beam](mock-gfx/laser-mode-blink.png) | ![Red X and short dashed line](mock-gfx/laser-mode-off.png) |
+
+Only one of these is shown at a time. The picture tells me what I've currently picked. So if I see the solid line like in the mockup and I want the laser off, I tap it twice. Even with the laser off I still need to see the little red X so I know where to tap to turn it back on.
+
+The graphics are 16 x 140 pixels at about X=299 Y=44. I'd give it the whole strip from X=280 to the right edge over that height. I don't want to have to hit a 2 pixel wide line with my finger. The blank part between the X and the dashes counts too.
+
+Tapping it changes the picture right away. Leave the actual laser off while I'm looking at the configuration screen.
 
 ## Getting back to the dashboard
 
 At the bottom we have 2 buttons this time. The middle is blank.
 
  * ![Discard](mock-gfx/trash.png) Left, throw away my changes and go back to the dashboard.
- * ![Save](mock-gfx/save.png) Right, save the speed limit and units and go back to the dashboard. These are the settings I want the next time I turn the device on too.
+ * ![Save](mock-gfx/save.png) Right, save the speed limit, units and laser mode and go back to the dashboard. These are the settings I want the next time I turn the device on too.
