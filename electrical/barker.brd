@@ -46,8 +46,8 @@
 <layer number="36" name="bGlue" color="7" fill="5" visible="no" active="yes"/>
 <layer number="37" name="tTest" color="7" fill="1" visible="no" active="yes"/>
 <layer number="38" name="bTest" color="7" fill="1" visible="no" active="yes"/>
-<layer number="39" name="tKeepout" color="4" fill="11" visible="no" active="yes"/>
-<layer number="40" name="bKeepout" color="1" fill="11" visible="no" active="yes"/>
+<layer number="39" name="tKeepout" color="4" fill="11" visible="yes" active="yes"/>
+<layer number="40" name="bKeepout" color="1" fill="11" visible="yes" active="yes"/>
 <layer number="41" name="tRestrict" color="4" fill="10" visible="no" active="yes"/>
 <layer number="42" name="bRestrict" color="1" fill="10" visible="no" active="yes"/>
 <layer number="43" name="vRestrict" color="2" fill="10" visible="no" active="yes"/>
@@ -409,6 +409,15 @@
 <text x="-0.8255" y="1.778" size="0.4064" layer="25">&gt;NAME</text>
 <text x="-1.016" y="-0.1905" size="0.4064" layer="27">&gt;VALUE</text>
 </package>
+<package name="BARKER-DECAL">
+<text x="0" y="0" size="2" layer="1" ratio="12" align="center">BARKER-RADAR</text>
+<text x="0" y="0" size="2" layer="29" ratio="12" align="center">BARKER-RADAR</text>
+<wire x1="-12" y1="2" x2="11.5" y2="2" width="0.01" layer="41"/>
+<wire x1="11.5" y1="2" x2="11.5" y2="-3" width="0.01" layer="41"/>
+<wire x1="11.5" y1="-3" x2="-12" y2="-3" width="0.01" layer="41"/>
+<wire x1="-12" y1="-3" x2="-12" y2="2" width="0.01" layer="41"/>
+<text x="0" y="-1.3" size="1" layer="21" ratio="12" align="top-center">20261219A</text>
+</package>
 </packages>
 </library>
 </libraries>
@@ -745,6 +754,7 @@
 <attribute name="NAME" x="37.7" y="36.4" size="0.8128" layer="25" font="fixed" ratio="10" rot="R270"/>
 <attribute name="VALUE" x="38.74" y="36.39" size="0.8128" layer="27" font="fixed" ratio="10" rot="R270"/>
 </element>
+<element name="DECAL1" library="barker" package="BARKER-DECAL" value="BARKER-DECAL-1" x="11" y="-3.1"/>
 </elements>
 <signals>
 <signal name="GND">

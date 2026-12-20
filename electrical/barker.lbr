@@ -6,7 +6,7 @@
 <setting alwaysvectorfont="no"/>
 <setting verticaltext="up"/>
 </settings>
-<grid distance="0.05" unitdist="inch" unit="inch" style="lines" multiple="1" display="yes" altdistance="0.025" altunitdist="inch" altunit="inch"/>
+<grid distance="0.1" unitdist="inch" unit="inch" style="lines" multiple="1" display="no" altdistance="0.01" altunitdist="inch" altunit="inch"/>
 <layers>
 <layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
 <layer number="2" name="Route2" color="1" fill="3" visible="no" active="yes"/>
@@ -55,7 +55,7 @@
 <layer number="45" name="Holes" color="7" fill="1" visible="yes" active="yes"/>
 <layer number="46" name="Milling" color="3" fill="1" visible="yes" active="yes"/>
 <layer number="47" name="Measures" color="7" fill="1" visible="no" active="yes"/>
-<layer number="48" name="Document" color="7" fill="1" visible="no" active="yes"/>
+<layer number="48" name="Document" color="7" fill="1" visible="yes" active="yes"/>
 <layer number="49" name="Reference" color="7" fill="1" visible="no" active="yes"/>
 <layer number="50" name="dxf" color="7" fill="1" visible="no" active="no"/>
 <layer number="51" name="tDocu" color="7" fill="1" visible="no" active="yes"/>
@@ -3057,6 +3057,15 @@ Max Component Height - 25.57mm</description>
 <smd name="9" x="0.558" y="0" dx="1.725" dy="2.235" layer="1"/>
 <wire x1="-0.635" y1="1.3" x2="-0.635" y2="-1.3" width="0.2" layer="21"/>
 </package>
+<package name="BARKER-DECAL">
+<text x="0" y="0" size="2" layer="1" ratio="12" align="center">BARKER-RADAR</text>
+<text x="0" y="0" size="2" layer="29" ratio="12" align="center">BARKER-RADAR</text>
+<wire x1="-12" y1="2" x2="11.5" y2="2" width="0.01" layer="41"/>
+<wire x1="11.5" y1="2" x2="11.5" y2="-3" width="0.01" layer="41"/>
+<wire x1="11.5" y1="-3" x2="-12" y2="-3" width="0.01" layer="41"/>
+<wire x1="-12" y1="-3" x2="-12" y2="2" width="0.01" layer="41"/>
+<text x="0" y="-1.3" size="1" layer="21" ratio="12" align="top-center">20261219A</text>
+</package>
 </packages>
 <symbols>
 <symbol name="M5STACK-CORE2-DAUGHTER">
@@ -3651,6 +3660,10 @@ SA0=low -&gt; 0x6A</text>
 <pin name="G" x="-7.62" y="0" visible="off" length="short" direction="pas"/>
 <pin name="D" x="0" y="5.08" visible="off" length="short" direction="pas" rot="R270"/>
 <pin name="S" x="0" y="-5.08" visible="off" length="short" direction="pas" rot="R90"/>
+</symbol>
+<symbol name="BARKER-DECAL">
+<text x="0" y="0" size="1" layer="94" ratio="12" align="center">BARKER-RADAR</text>
+<text x="0" y="-1.27" size="0.6096" layer="94" ratio="12" align="center">20261219A</text>
 </symbol>
 </symbols>
 <devicesets>
@@ -5643,6 +5656,18 @@ Standard 2-pin 0.1" header. Use with straight break away headers (SKU : PRT-0011
 <connect gate="G$1" pin="G" pad="4"/>
 <connect gate="G$1" pin="S" pad="1 2 3"/>
 </connects>
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+</devices>
+</deviceset>
+<deviceset name="BARKER-DECAL" prefix="DECAL">
+<gates>
+<gate name="G$1" symbol="BARKER-DECAL" x="0" y="0"/>
+</gates>
+<devices>
+<device name="-1" package="BARKER-DECAL">
 <technologies>
 <technology name=""/>
 </technologies>
