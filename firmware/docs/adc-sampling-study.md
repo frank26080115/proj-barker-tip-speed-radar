@@ -12,6 +12,8 @@ The original ESP32 in the M5Stack Core2 has a **2 MS/s digital ADC ceiling**. Th
 
 ## FFT buffer options
 
+For a **firmware bench check**, use the carrier and speed of light from the code. The sizing tables use the rounded 31.36 Hz/mph approximation. The firmware uses `2 * 10.525e9 * 0.44704 / 299792458` = 31.38902 Hz/mph before any calibration. With compensation off and the default speed scale, expect 299.7 MPH for the 9,408 Hz test tone below. For exactly 300.0 MPH use 9,416.71 Hz. The difference matters when checking tenths of a mile per hour.
+
 Assumptions are one real-valued channel, a contiguous window of `N` samples, sample rate `Fs`, and one FFT per window. Fill time is `N / Fs`, bin spacing is `Fs / N`, and radial speed spacing is bin spacing divided by 31.36 for mph or 19.49 for km/h. The half-bin column gives the ideal rounding component for an isolated steady tone when the nearest bin is selected. Actual error depends on the signal and estimator.
 
 With a 1,024-point FFT, the sample rate must be below **32,112.64 samples/s** to keep bins strictly below 1 mph. A 512-point FFT would need less than 16.06 kS/s, below the stock continuous ADC driver's minimum request and below the Nyquist requirement for 300 mph.

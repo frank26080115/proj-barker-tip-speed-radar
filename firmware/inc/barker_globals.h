@@ -12,7 +12,7 @@ extern const char kFirmwareVersion[];
 extern Settings settings;
 extern Screen   currentScreen;
 
-// Application entry points for the Arduino loop task. The startup demo stays active during scaffolding.
+// Application entry points for the Arduino loop task.
 bool initApplication();
 void pollApplication(TimeUs nowUs);
 } // namespace barker

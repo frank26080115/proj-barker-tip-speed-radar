@@ -48,6 +48,21 @@ extern const uint8_t sprite_batt_full[125];
 #define SPRITE_BATT_LOW_BYTES 156u
 extern const uint8_t sprite_batt_low[156];
 
+#define SPRITE_LASER_MODE_BLINK_WIDTH 16u
+#define SPRITE_LASER_MODE_BLINK_HEIGHT 140u
+#define SPRITE_LASER_MODE_BLINK_BYTES 261u
+extern const uint8_t sprite_laser_mode_blink[261];
+
+#define SPRITE_LASER_MODE_OFF_WIDTH 16u
+#define SPRITE_LASER_MODE_OFF_HEIGHT 140u
+#define SPRITE_LASER_MODE_OFF_BYTES 249u
+extern const uint8_t sprite_laser_mode_off[249];
+
+#define SPRITE_LASER_MODE_ON_WIDTH 16u
+#define SPRITE_LASER_MODE_ON_HEIGHT 140u
+#define SPRITE_LASER_MODE_ON_BYTES 176u
+extern const uint8_t sprite_laser_mode_on[176];
+
 #define SPRITE_MAX_WIDTH 9u
 #define SPRITE_MAX_HEIGHT 28u
 #define SPRITE_MAX_BYTES 138u

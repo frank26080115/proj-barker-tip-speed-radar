@@ -27,10 +27,14 @@ constexpr float    kDesignTargetMph  = 300.0f; // Validation target only. Never 
 
 // Provisional. Measure startup transients, clipping, noise floor and false peaks on the bench.
 // SNR is relative to the local noise floor. Keep confidence independent of the user's speed limit.
-constexpr int   kRadarSettleMs = 250;
-constexpr float kMinDopplerHz  = 100.0f;
-constexpr float kMinPeakSnrDb  = 10.0f;
-constexpr float kSpeedScale    = 1.0f;
+constexpr int   kRadarSettleMs     = 250;
+constexpr float kMinDopplerHz      = 100.0f;
+constexpr float kMinPeakSnrDb      = 10.0f;
+constexpr float kMinPeakCounts     = 4.0f;   // Sine peak amplitude in ADC counts.
+constexpr float kMinPeakFraction   = 0.04f;  // Relative to the strongest in-band FFT bin.
+constexpr float kMinBiasCounts     = 512.0f; // Expect a biased IF signal away from either rail.
+constexpr float kMaxClippedPercent = 2.0f;   // Reject overloads even when a harmonic looks convincing.
+constexpr float kSpeedScale        = 1.0f;
 
 // Tune these two IF sine amplitudes in peak ADC counts. Divide by sqrt(2) for RMS.
 constexpr float kSignalZeroPeakCounts = 4.0f;           // 50 MPH reference, 8 counts peak to peak.
@@ -95,10 +99,17 @@ constexpr float kGroundOrangeBelowDeg = -30.0f;
 // -----------------------------------------------------------------------------
 
 constexpr int kDigitCentersX[constants::kLimitDigits] = {67, 112, 155, 242};
+constexpr int kConfigTitleY                           = 17;
+constexpr int kDigitTouchHalfWidth                    = 22;
 constexpr int kPlusY                                  = 52;
 constexpr int kDigitY                                 = 72;
 constexpr int kMinusY                                 = 137;
 constexpr int kUnitY                                  = 149;
+constexpr int kUnitHeight                             = 40;
+constexpr int kMphCenterX                             = 92;
+constexpr int kMphWidth                               = 76;
+constexpr int kKmhCenterX                             = 214;
+constexpr int kKmhWidth                               = 100;
 constexpr int kLaserIconX                             = 299;
 constexpr int kLaserIconY                             = 44;
 constexpr int kLaserTouchLeft                         = 280;

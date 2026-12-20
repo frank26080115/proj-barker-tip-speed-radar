@@ -3,6 +3,10 @@
 #include "barker_common.h"
 #include "imu.h"
 #include "radar.h"
+#include "feedback.h"
+#include "capture.h"
+#include "laser.h"
+#include <esp_timer.h>
 
 #include <Arduino.h>
 #include <M5Unified.h>
@@ -33,8 +37,6 @@ struct Reading
 static EmbeddedCli* parser;
 static Reading      reading{};
 static bool         streaming;
-static bool         shaking;
-static uint32_t     shakeStart;
 static SampleDump   dump{};
 static bool         borrowed;
 static uint32_t     word;
@@ -80,11 +82,6 @@ void poll()
     if (!parser)
     {
         return;
-    }
-    if (shaking && uint32_t(millis() - shakeStart) >= kTestMs)
-    {
-        M5.Power.setVibration(0);
-        shaking = false;
     }
 
     // Keep processing stop even when the transmit buffer is full.
@@ -156,9 +153,7 @@ static void command(EmbeddedCli*, CliCommand* cmd)
     }
     else if (!strcmp(name, "shake"))
     {
-        M5.Power.setVibration(255);
-        shakeStart = millis();
-        shaking    = true;
+        Feedback::vibrate(esp_timer_get_time(), kTestMs);
     }
     else if (!strcmp(name, "version"))
     {
@@ -166,6 +161,8 @@ static void command(EmbeddedCli*, CliCommand* cmd)
     }
     else if (!strcmp(name, "reboot"))
     {
+        Laser::off();
+        Capture::setHeld(false, esp_timer_get_time());
         M5.Power.setVibration(0);
         ESP.restart();
     }
