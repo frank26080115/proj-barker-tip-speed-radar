@@ -10,3 +10,8 @@
 *.tmp
 eagle.epf
 eagleapp.xml
+
+# Intermediate CAM and gerbv exports
+mfg/gerbers/barker-*
+mfg/gerbers/preview.svg
+mfg/gerbers/svg_preview/
