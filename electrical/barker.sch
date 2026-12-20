@@ -655,35 +655,57 @@
 <smd name="7" x="2.15" y="0.325" dx="1.47" dy="0.48" layer="1" roundness="25"/>
 <smd name="8" x="2.15" y="0.975" dx="1.47" dy="0.48" layer="1" roundness="25"/>
 </package>
-<package name="LGA-14-2.5X3MM">
+<package name="IC_ICM-45686">
+<wire x1="-1.5" y1="-1.25" x2="-1.5" y2="1.25" width="0.127" layer="51"/>
 <wire x1="-1.5" y1="1.25" x2="1.5" y2="1.25" width="0.127" layer="51"/>
 <wire x1="1.5" y1="1.25" x2="1.5" y2="-1.25" width="0.127" layer="51"/>
 <wire x1="1.5" y1="-1.25" x2="-1.5" y2="-1.25" width="0.127" layer="51"/>
-<wire x1="-1.5" y1="-1.25" x2="-1.5" y2="1.25" width="0.127" layer="51"/>
-<wire x1="-1.5" y1="1" x2="-1.5" y2="1.25" width="0.2" layer="21"/>
-<wire x1="-1.5" y1="1.25" x2="-1.25" y2="1.25" width="0.2" layer="21"/>
-<wire x1="1.25" y1="1.25" x2="1.5" y2="1.25" width="0.2" layer="21"/>
-<wire x1="1.5" y1="1.25" x2="1.5" y2="1" width="0.2" layer="21"/>
-<wire x1="1.5" y1="-1" x2="1.5" y2="-1.25" width="0.2" layer="21"/>
-<wire x1="1.5" y1="-1.25" x2="1.25" y2="-1.25" width="0.2" layer="21"/>
-<wire x1="-1.25" y1="-1.25" x2="-1.5" y2="-1.25" width="0.2" layer="21"/>
-<wire x1="-1.5" y1="-1.25" x2="-1.5" y2="-1" width="0.2" layer="21"/>
-<text x="0" y="0" size="1" layer="25" ratio="14" align="center">&gt;NAME</text>
-<circle x="-1.9" y="1.4" radius="0.2" width="0" layer="21"/>
-<smd name="1" x="-1.35" y="0.75" dx="0.9" dy="0.25" layer="1"/>
-<smd name="2" x="-1.35" y="0.25" dx="0.9" dy="0.25" layer="1"/>
-<smd name="3" x="-1.35" y="-0.25" dx="0.9" dy="0.25" layer="1"/>
-<smd name="4" x="-1.35" y="-0.75" dx="0.9" dy="0.25" layer="1"/>
-<smd name="5" x="-0.5" y="-1.1" dx="0.25" dy="0.9" layer="1"/>
-<smd name="6" x="0" y="-1.1" dx="0.25" dy="0.9" layer="1"/>
-<smd name="7" x="0.5" y="-1.1" dx="0.25" dy="0.9" layer="1"/>
-<smd name="8" x="1.35" y="-0.75" dx="0.9" dy="0.25" layer="1"/>
-<smd name="9" x="1.35" y="-0.25" dx="0.9" dy="0.25" layer="1"/>
-<smd name="10" x="1.35" y="0.25" dx="0.9" dy="0.25" layer="1"/>
-<smd name="11" x="1.35" y="0.75" dx="0.9" dy="0.25" layer="1"/>
-<smd name="12" x="0.5" y="1.1" dx="0.25" dy="0.9" layer="1"/>
-<smd name="13" x="0" y="1.1" dx="0.25" dy="0.9" layer="1"/>
-<smd name="14" x="-0.5" y="1.1" dx="0.25" dy="0.9" layer="1"/>
+<wire x1="-1.5" y1="1.25" x2="-0.945" y2="1.25" width="0.127" layer="21"/>
+<wire x1="0.945" y1="1.25" x2="1.5" y2="1.25" width="0.127" layer="21"/>
+<wire x1="-0.945" y1="-1.25" x2="-1.5" y2="-1.25" width="0.127" layer="21"/>
+<wire x1="1.5" y1="-1.25" x2="0.945" y2="-1.25" width="0.127" layer="21"/>
+<wire x1="-1.75" y1="1.5" x2="-1.75" y2="-1.5" width="0.05" layer="39"/>
+<wire x1="-1.75" y1="-1.5" x2="1.75" y2="-1.5" width="0.05" layer="39"/>
+<wire x1="1.75" y1="-1.5" x2="1.75" y2="1.5" width="0.05" layer="39"/>
+<wire x1="1.75" y1="1.5" x2="-1.75" y2="1.5" width="0.05" layer="39"/>
+<circle x="-2.069" y="0.85" radius="0.1" width="0.2" layer="21"/>
+<circle x="-2.069" y="0.85" radius="0.1" width="0.2" layer="51"/>
+<text x="-2.5" y="2" size="1.27" layer="25">&gt;NAME</text>
+<text x="-2.5" y="-2" size="1.27" layer="27" align="top-left">&gt;VALUE</text>
+<rectangle x1="-1.45" y1="0.075" x2="-0.875" y2="0.425" layer="29"/>
+<rectangle x1="-1.45" y1="0.575" x2="-0.875" y2="0.925" layer="29"/>
+<rectangle x1="-1.45" y1="-0.425" x2="-0.875" y2="-0.075" layer="29"/>
+<rectangle x1="-1.45" y1="-0.925" x2="-0.875" y2="-0.575" layer="29"/>
+<rectangle x1="0.875" y1="0.575" x2="1.45" y2="0.925" layer="29"/>
+<rectangle x1="0.875" y1="0.075" x2="1.45" y2="0.425" layer="29"/>
+<rectangle x1="0.875" y1="-0.425" x2="1.45" y2="-0.075" layer="29"/>
+<rectangle x1="0.875" y1="-0.925" x2="1.45" y2="-0.575" layer="29"/>
+<rectangle x1="-0.175" y1="0.625" x2="0.175" y2="1.2" layer="29"/>
+<rectangle x1="-0.175" y1="-1.2" x2="0.175" y2="-0.625" layer="29"/>
+<rectangle x1="-0.675" y1="0.625" x2="-0.325" y2="1.2" layer="29"/>
+<rectangle x1="0.325" y1="0.625" x2="0.675" y2="1.2" layer="29"/>
+<rectangle x1="-0.675" y1="-1.2" x2="-0.325" y2="-0.625" layer="29"/>
+<rectangle x1="0.325" y1="-1.2" x2="0.675" y2="-0.625" layer="29"/>
+<rectangle x1="-0.9" y1="-0.65" x2="0.9" y2="0.65" layer="41"/>
+<rectangle x1="-0.9" y1="-0.65" x2="0.9" y2="0.65" layer="43"/>
+<wire x1="-1.5" y1="1.25" x2="-1.5" y2="1.195" width="0.127" layer="21"/>
+<wire x1="1.5" y1="1.25" x2="1.5" y2="1.195" width="0.127" layer="21"/>
+<wire x1="-1.5" y1="-1.25" x2="-1.5" y2="-1.195" width="0.127" layer="21"/>
+<wire x1="1.5" y1="-1.25" x2="1.5" y2="-1.195" width="0.127" layer="21"/>
+<smd name="5" x="-0.5" y="-0.9125" dx="0.25" dy="0.475" layer="1" stop="no"/>
+<smd name="6" x="0" y="-0.9125" dx="0.25" dy="0.475" layer="1" stop="no"/>
+<smd name="7" x="0.5" y="-0.9125" dx="0.25" dy="0.475" layer="1" stop="no"/>
+<smd name="8" x="1.1625" y="-0.75" dx="0.475" dy="0.25" layer="1" stop="no"/>
+<smd name="9" x="1.1625" y="-0.25" dx="0.475" dy="0.25" layer="1" stop="no"/>
+<smd name="10" x="1.1625" y="0.25" dx="0.475" dy="0.25" layer="1" stop="no"/>
+<smd name="11" x="1.1625" y="0.75" dx="0.475" dy="0.25" layer="1" stop="no"/>
+<smd name="12" x="0.5" y="0.9125" dx="0.25" dy="0.475" layer="1" stop="no"/>
+<smd name="13" x="0" y="0.9125" dx="0.25" dy="0.475" layer="1" stop="no"/>
+<smd name="14" x="-0.5" y="0.9125" dx="0.25" dy="0.475" layer="1" stop="no"/>
+<smd name="1" x="-1.1625" y="0.75" dx="0.475" dy="0.25" layer="1" stop="no"/>
+<smd name="2" x="-1.1625" y="0.25" dx="0.475" dy="0.25" layer="1" stop="no"/>
+<smd name="3" x="-1.1625" y="-0.25" dx="0.475" dy="0.25" layer="1" stop="no"/>
+<smd name="4" x="-1.1625" y="-0.75" dx="0.475" dy="0.25" layer="1" stop="no"/>
 </package>
 <package name="LASER-MOUNTING">
 <circle x="0" y="0" radius="3" width="0.127" layer="21"/>
@@ -1778,29 +1800,32 @@ Max Component Height - 25.57mm</description>
 <pin name="V+" x="0" y="7.62" length="short" direction="pwr" rot="R270"/>
 <pin name="V-" x="0" y="-7.62" length="short" direction="pwr" rot="R90"/>
 </symbol>
-<symbol name="LSM6DS3TR-C">
+<symbol name="ICM-45686">
 <wire x1="-15.24" y1="12.7" x2="15.24" y2="12.7" width="0.254" layer="94"/>
 <wire x1="15.24" y1="12.7" x2="15.24" y2="-25.4" width="0.254" layer="94"/>
 <wire x1="15.24" y1="-25.4" x2="-15.24" y2="-25.4" width="0.254" layer="94"/>
 <wire x1="-15.24" y1="-25.4" x2="-15.24" y2="12.7" width="0.254" layer="94"/>
 <text x="-12.7" y="14.224" size="2.54" layer="95">&gt;NAME</text>
 <text x="-12.7" y="-27.94" size="1.778" layer="96">&gt;VALUE</text>
-<text x="0" y="5.08" size="2.286" layer="94" align="bottom-center">LSM6DS3TR-C
+<text x="0" y="5.08" size="2.286" layer="94" align="bottom-center">ICM-45686
 1.71 - 3.6V</text>
-<text x="-13.97" y="-17.78" size="1.778" layer="94">I2C address:
-SA0=high -&gt; 0x6B
-SA0=low -&gt; 0x6A</text>
-<pin name="VDD" x="-17.78" y="2.54" length="short"/>
-<pin name="VDDIO" x="-17.78" y="-5.08" length="short"/>
-<pin name="INT1" x="17.78" y="-12.7" length="short" rot="R180"/>
-<pin name="INT2" x="17.78" y="-15.24" length="short" rot="R180"/>
-<pin name="GND" x="-17.78" y="-22.86" length="short"/>
+<text x="-13.97" y="-15.24" size="1.524" layer="94">I2C address
+AD0=1  0x69
+AD0=0  0x68</text>
+<pin name="VDD" x="-17.78" y="2.54" length="short" direction="pwr"/>
+<pin name="VDDIO" x="-17.78" y="-5.08" length="short" direction="pwr"/>
+<pin name="RESV" x="-17.78" y="-20.32" length="short" direction="pas"/>
+<pin name="GND" x="-17.78" y="-22.86" length="short" direction="pwr"/>
 <pin name="SDA" x="17.78" y="2.54" length="short" rot="R180"/>
-<pin name="SDO/SA0" x="17.78" y="-7.62" length="short" rot="R180"/>
-<pin name="CS" x="17.78" y="-5.08" length="short" rot="R180"/>
-<pin name="SCL" x="17.78" y="0" length="short" rot="R180"/>
-<pin name="SDX" x="17.78" y="-20.32" length="short" rot="R180"/>
-<pin name="SCX" x="17.78" y="-22.86" length="short" rot="R180"/>
+<pin name="SCL" x="17.78" y="0" length="short" direction="in" rot="R180"/>
+<pin name="CS" x="17.78" y="-5.08" length="short" direction="in" rot="R180"/>
+<pin name="SDO/AD0" x="17.78" y="-7.62" length="short" rot="R180"/>
+<pin name="INT1" x="17.78" y="-10.16" length="short" direction="out" rot="R180"/>
+<pin name="INT2" x="17.78" y="-12.7" length="short" rot="R180"/>
+<pin name="AUX1_CS" x="17.78" y="-15.24" length="short" rot="R180"/>
+<pin name="AUX1_SDO" x="17.78" y="-17.78" length="short" rot="R180"/>
+<pin name="AUX1_SDI" x="17.78" y="-20.32" length="short" rot="R180"/>
+<pin name="AUX1_SCL" x="17.78" y="-22.86" length="short" rot="R180"/>
 </symbol>
 <symbol name="LASER-MOUNTING">
 <wire x1="0" y1="0" x2="0" y2="5.08" width="0.254" layer="94"/>
@@ -2210,32 +2235,39 @@ SA0=low -&gt; 0x6A</text>
 </device>
 </devices>
 </deviceset>
-<deviceset name="LSM6DS3TR-C" prefix="U">
+<deviceset name="ICM-45686" prefix="U">
 <gates>
-<gate name="G$1" symbol="LSM6DS3TR-C" x="0" y="7.62"/>
+<gate name="G$1" symbol="ICM-45686" x="0" y="7.62"/>
 </gates>
 <devices>
-<device name="" package="LGA-14-2.5X3MM">
+<device name="" package="IC_ICM-45686">
 <connects>
 <connect gate="G$1" pin="CS" pad="12"/>
-<connect gate="G$1" pin="GND" pad="6 7"/>
+<connect gate="G$1" pin="SCL" pad="13"/>
+<connect gate="G$1" pin="SDA" pad="14"/>
+<connect gate="G$1" pin="SDO/AD0" pad="1"/>
+<connect gate="G$1" pin="GND" pad="6"/>
 <connect gate="G$1" pin="INT1" pad="4"/>
 <connect gate="G$1" pin="INT2" pad="9"/>
-<connect gate="G$1" pin="SCL" pad="13"/>
-<connect gate="G$1" pin="SCX" pad="3"/>
-<connect gate="G$1" pin="SDA" pad="14"/>
-<connect gate="G$1" pin="SDO/SA0" pad="1"/>
-<connect gate="G$1" pin="SDX" pad="2"/>
+<connect gate="G$1" pin="RESV" pad="7"/>
+<connect gate="G$1" pin="AUX1_CS" pad="10"/>
+<connect gate="G$1" pin="AUX1_SCL" pad="3"/>
+<connect gate="G$1" pin="AUX1_SDI" pad="2"/>
+<connect gate="G$1" pin="AUX1_SDO" pad="11"/>
 <connect gate="G$1" pin="VDD" pad="8"/>
 <connect gate="G$1" pin="VDDIO" pad="5"/>
 </connects>
 <technologies>
 <technology name="">
-<attribute name="DATASHEET_URL" value="https://s3.amazonaws.com/snapeda/datasheet/LSM6DS3TR-C_STMicroelectronics.pdf"/>
-<attribute name="DESCRIPTION" value="IMUs - Inertial Measurement Units iNEMO 6DoF inertial module, for entry level / mid-tier smart phones and Portable PC platforms"/>
-<attribute name="MANUFACTURER" value="STMicroelectronics"/>
-<attribute name="MPN" value="LSM6DS3TR-C"/>
-<attribute name="SOURCE_URL" value="https://www.snapeda.com/parts/LSM6DS3TR-C/STMicroelectronics/view-part/"/>
+<attribute name="DATASHEET_URL" value="https://invensense.tdk.com/wp-content/uploads/documentation/DS-000577_ICM-45686.pdf"/>
+<attribute name="DESCRIPTION" value="Accelerometer, Gyroscope, 6 Axis Sensor I2C, I3C, SPI Output"/>
+<attribute name="MANUFACTURER" value="TDK InvenSense"/>
+<attribute name="MAXIMUM_PACKAGE_HEIGHT" value="0.86mm"/>
+<attribute name="MPN" value="ICM-45686"/>
+<attribute name="PACKAGE" value="LGA-14 (3 x 2.5 mm)"/>
+<attribute name="PARTREV" value="0.2"/>
+<attribute name="SOURCE_URL" value="https://www.snapeda.com/parts/ICM-45686/TDK+InvenSense/view-part/"/>
+<attribute name="STANDARD" value="Manufacturer Recommendations"/>
 </technology>
 </technologies>
 </device>
@@ -3058,8 +3090,8 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <attribute name="JLC_ROTATION" value="-90"/>
 <attribute name="LCSC" value="C22428420"/>
 </part>
-<part name="U3" library="barker" deviceset="LSM6DS3TR-C" device="">
-<attribute name="LCSC" value="C967633"/>
+<part name="U3" library="barker" deviceset="ICM-45686" device="">
+<attribute name="LCSC" value="C22459454"/>
 </part>
 <part name="LASERMNT" library="barker" deviceset="LASER-MOUNTING" device="-1">
 <attribute name="DNP" value="1"/>
@@ -3090,7 +3122,6 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <part name="P+1" library="barker" deviceset="3.3V" device=""/>
 <part name="GND5" library="barker" deviceset="GND" device=""/>
 <part name="GND6" library="barker" deviceset="GND" device=""/>
-<part name="GND7" library="barker" deviceset="GND" device=""/>
 <part name="GND8" library="barker" deviceset="GND" device=""/>
 <part name="C5" library="barker" deviceset="CAP" device="0603-CAP" value="100n">
 <attribute name="LCSC" value="C14663"/>
@@ -3211,7 +3242,6 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <instance part="P+1" gate="G$1" x="-22.86" y="-116.84"/>
 <instance part="GND5" gate="1" x="-2.54" y="-152.4"/>
 <instance part="GND6" gate="1" x="40.64" y="-137.16"/>
-<instance part="GND7" gate="1" x="40.64" y="-152.4"/>
 <instance part="GND8" gate="1" x="185.42" y="25.4"/>
 <instance part="C5" gate="G$1" x="195.58" y="48.26" rot="R90"/>
 <instance part="GND9" gate="1" x="200.66" y="43.18"/>
@@ -3313,20 +3343,10 @@ Basic schematic elements and footprints for 0603, 1206, and PTH resistors.</desc
 <junction x="-2.54" y="-147.32"/>
 </segment>
 <segment>
-<pinref part="U3" gate="G$1" pin="SDO/SA0"/>
+<pinref part="U3" gate="G$1" pin="SDO/AD0"/>
 <pinref part="GND6" gate="1" pin="GND"/>
 <wire x1="35.56" y1="-132.08" x2="40.64" y2="-132.08" width="0.1524" layer="91"/>
 <wire x1="40.64" y1="-132.08" x2="40.64" y2="-134.62" width="0.1524" layer="91"/>
-</segment>
-<segment>
-<pinref part="U3" gate="G$1" pin="SDX"/>
-<pinref part="GND7" gate="1" pin="GND"/>
-<wire x1="35.56" y1="-144.78" x2="40.64" y2="-144.78" width="0.1524" layer="91"/>
-<wire x1="40.64" y1="-144.78" x2="40.64" y2="-147.32" width="0.1524" layer="91"/>
-<pinref part="U3" gate="G$1" pin="SCX"/>
-<wire x1="40.64" y1="-147.32" x2="40.64" y2="-149.86" width="0.1524" layer="91"/>
-<wire x1="35.56" y1="-147.32" x2="40.64" y2="-147.32" width="0.1524" layer="91"/>
-<junction x="40.64" y="-147.32"/>
 </segment>
 <segment>
 <pinref part="GND8" gate="1" pin="GND"/>
