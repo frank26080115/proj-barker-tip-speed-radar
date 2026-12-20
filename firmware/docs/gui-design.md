@@ -31,3 +31,15 @@ between Y=0 and Y=160 is our speed plot. at Y=40 there is to be a dark red dashe
 the left edge of the plot will be the oldest sample while the right edge of the plot will be the latest sample. One X pixel is one sample regardless of sample rate
 
 the top left corner of the screen will always show one of the battery icons, this will go over the plot
+
+# Configuration Screen
+
+Holding the delete icon for 5 seconds will enter the configuration screen
+
+The bottom of the configuration screen will have a delete icon again on the left and the save icon on the right, these correspond to the left and right buttons. We need to ensure the user has positively released the button that enters the screen before allowing the delete button to be pressed again (which basically is the discard-change-and-exit button)
+
+The top of the screen will say "Configure Speed Limit"
+
+The middle of the screen will have a big number like 123.4, with one decimal place, each digit will have a plus sign above it and a minus sign below it. Tapping the plus or minus symbol will change that digit appropriately.
+
+below that number section, the text "MPH" and "KM/H" are placed beside each other, one of them will have a green box drawn around it indicating it to be the active item. Tapping either will set the tapped one to be the active item
