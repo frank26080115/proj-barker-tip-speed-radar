@@ -1,0 +1,25 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+if exist ".venv\Scripts\python.exe" goto install
+where py >nul 2>&1
+if errorlevel 1 (
+    python -m venv .venv
+) else (
+    py -3 -m venv .venv
+)
+if errorlevel 1 goto failed
+:install
+".venv\Scripts\python.exe" -c "import sys; assert sys.version_info >= (3,11), 'Python 3.11 or newer is required'"
+if errorlevel 1 goto failed
+".venv\Scripts\python.exe" -m pip install -r requirements.txt
+if errorlevel 1 goto failed
+".venv\Scripts\python.exe" main.py --validate
+if errorlevel 1 goto failed
+echo Ready. Double-click run.bat to launch.
+pause
+exit /b 0
+:failed
+echo Setup failed. Check Python and the messages above.
+pause
+exit /b 1

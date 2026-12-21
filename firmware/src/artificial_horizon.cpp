@@ -47,7 +47,8 @@ void draw(Canvas& canvas, const Attitude& live)
 
         // M5GFX Font2 puts its degree symbol in the grave accent slot (0x60).
         // Avoid showing "-0.0" while hovering just below level.
-        snprintf(text, sizeof(text), "%.1f\x60", fabsf(angle) < 0.05f ? 0.0f : angle);
+        // Show downward tilt as positive. Only the readout reverses elevation.
+        snprintf(text, sizeof(text), "%.1f\x60", fabsf(angle) < 0.05f ? 0.0f : -angle);
     }
     else
     {

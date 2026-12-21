@@ -9,6 +9,7 @@
 #include "battery.h"
 #include "capture.h"
 #include "cli.h"
+#include "disp.h"
 #include "feedback.h"
 #include "gui.h"
 #include "imu.h"
@@ -76,7 +77,7 @@ bool initApplication()
     Feedback::init();
     Imu::init(); // Optional. The dashboard hides the angle control until we have a reading.
     Cli::init();
-    if (!Gui::init())
+    if (!Disp::init() || !Gui::init())
     {
         return false;
     }
@@ -101,6 +102,7 @@ void pollApplication(TimeUs nowUs)
     Cli::poll();
     if (ready)
     {
+        Disp::poll();
         Gui::draw(nowUs);
     }
 }

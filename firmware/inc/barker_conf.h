@@ -58,7 +58,7 @@ constexpr float kElevationTrimDeg = 0.0f;
 
 constexpr int kConfigureHoldMs = 5000;
 constexpr int kButtonFlashMs   = 100;
-constexpr int kHapticMs        = 30;
+constexpr int kHapticMs        = 100;
 constexpr int kBeepHz          = 2000;
 constexpr int kBeepMs          = 80;
 constexpr int kBeepGapMs       = 80;

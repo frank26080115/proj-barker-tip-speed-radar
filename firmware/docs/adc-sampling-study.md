@@ -68,3 +68,51 @@ The Core2 is specified with **520 KB of on-chip SRAM** and **8 MB of physical PS
 **PSRAM works as a downstream buffer at any rate the CPU can sustain.** The classic ESP32's hardware ADC DMA requires internal DMA-capable memory. PSRAM is cached and can be inaccessible when flash cache is disabled, so leave it out of the ADC ISR path. A deeper PSRAM capture buffer can absorb slower downstream processing after frames are copied, but it cannot recover samples lost when the internal driver pool overflows. Count `on_pool_ovf` events and track read errors. Discard windows that span a gap. [ESP-IDF external RAM restrictions](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32/api-guides/external-ram.html#restrictions) · [ESP-IDF continuous ADC data handling](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32/api-reference/peripherals/adc_continuous.html)
 
 Measure acquisition, unpacking and FFT timing with the LCD active. The one-second deadline includes peak selection and excludes USB. Gaps between samples allow one set of buffers to be reused. Keep the original counts and complex bins intact until any ASCII hex dump finishes or is cancelled.
+
+## Appendix A - How many times does the weapon go around during one FFT capture?
+
+At **250 MPH**, a 12" weapon goes around almost **16 times** while we're filling one ADC buffer. Even a 48" weapon gets almost 4 revolutions in.
+
+Assume steady RPM. Diameter here means twice the distance from the shaft center to the tip we're measuring. That also works for a single-tooth weapon. Each revolution takes the tip through `π × diameter` inches, and 1 MPH is 17.6 inches per second.
+
+```text
+Revolutions per second  = tip speed in MPH × 17.6 / (π × diameter in inches)
+Revolutions per capture = revolutions per second × 4096 / 30000
+```
+
+Only the **136.53 ms** spent collecting ADC readings counts here. The weapon keeps spinning while we do the FFT or dump the buffer over USB, but we don't get to see any of that motion in this sample.
+
+### Revolutions per capture
+
+| Tip speed | 6" | 12" | 18" | 24" | 30" | 48" |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 50 MPH | 6.37 | 3.19 | 2.12 | 1.59 | 1.27 | 0.80 |
+| 100 MPH | 12.75 | 6.37 | 4.25 | 3.19 | 2.55 | 1.59 |
+| 150 MPH | 19.12 | 9.56 | 6.37 | 4.78 | 3.82 | 2.39 |
+| 200 MPH | 25.50 | 12.75 | 8.50 | 6.37 | 5.10 | 3.19 |
+| **250 MPH** | **31.87** | **15.94** | **10.62** | **7.97** | **6.37** | **3.98** |
+| 300 MPH | 38.24 | 19.12 | 12.75 | 9.56 | 7.65 | 4.78 |
+
+### At 250 MPH
+
+| Diameter | RPM | Time per revolution | Revolutions per capture |
+| ---: | ---: | ---: | ---: |
+| 4" | 21,008 | 2.86 ms | 47.81 |
+| 6" | 14,006 | 4.28 ms | 31.87 |
+| 8" | 10,504 | 5.71 ms | 23.90 |
+| 12" | 7,003 | 8.57 ms | 15.94 |
+| 18" | 4,669 | 12.85 ms | 10.62 |
+| 24" | 3,501 | 17.14 ms | 7.97 |
+| 30" | 2,801 | 21.42 ms | 6.37 |
+| 36" | 2,334 | 25.70 ms | 5.31 |
+| 48" | 1,751 | 34.27 ms | 3.98 |
+
+### What should we look for in the FFT?
+
+Take the 12" weapon at 250 MPH. We get about 257 ADC readings per revolution. If it's a symmetrical bar with two tips, a tip passes any given point on the circle about 32 times during one capture.
+
+Even at perfectly steady RPM, the velocity of each tip along the radar beam keeps changing. When the tip moves directly towards or away from us, we'd expect about 7,847 Hz of Doppler shift. A quarter turn later it's moving across the beam and the radial speed is zero. We only get a fraction of those 257 readings near maximum radial speed.
+
+That's a good reason to try the 4,096-point window. We get repeated chances to see the tip at a favorable angle. At the other extreme, a 48" weapon at 50 MPH only makes 0.80 revolutions. Which part of the rotation we catch can matter.
+
+Once we have real recordings, I'd compare the highest credible peak with the **upper edge of the Doppler spectrum** against an independently measured tip speed. Reflections from different radii, blade passes and harmonics could make those estimates disagree. The USB dump gives us enough data to try both on the exact same capture.

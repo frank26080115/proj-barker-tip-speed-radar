@@ -69,7 +69,7 @@ bool init()
             {
                 sensor = Sensor::Icm;
             }
-            break;
+            return sensor == Sensor::Icm;
         }
         address = hw::kLsm6ds3trAddress + pin;
         if (identify(address, 0x0F, 0x6A))
@@ -79,10 +79,12 @@ bool init()
             {
                 sensor = Sensor::Lsm;
             }
-            break;
+            return sensor == Sensor::Lsm;
         }
     }
-    if (sensor == Sensor::None && identify(hw::kStockImuAddress, 0x75, 0x19) && M5.Imu.begin(&M5.In_I2C, M5.getBoard()))
+    // Stock modules vary. Let the board driver probe its supported chips instead
+    // of requiring an MPU6886 ID before it can even look for a BMI270.
+    if (M5.Imu.begin(&M5.In_I2C, M5.getBoard()))
     {
         sensor = Sensor::Stock;
     }
@@ -92,8 +94,20 @@ bool init()
 
 void poll(TimeUs nowUs)
 {
-    if (sensor == Sensor::None || nowUs < nextPoll)
+    if (nowUs < nextPoll)
     {
+        return;
+    }
+    if (sensor == Sensor::None)
+    {
+        // Allow for power-up delays without continually scanning an empty bus.
+        static unsigned retries = 0;
+        if (retries >= 2 || nowUs < (retries + 1) * constants::kUsPerSecond)
+        {
+            return;
+        }
+        ++retries;
+        init();
         return;
     }
     nextPoll = nowUs + constants::kUsPerSecond / cfg::kImuPollHz;
@@ -138,7 +152,24 @@ static bool readSample(MotionSample& sample)
     {
         if ((M5.Imu.update() & 3) != 3)
         {
-            return false;
+            // The MPU6886 driver disables interrupts but gates reads on DATA_RDY.
+            // At 100 Hz we can read its free-running 250 Hz output directly.
+            // Keep the driver's +/-8 g and +/-2000 dps scales. Skip temperature.
+            uint8_t raw[14];
+            if (M5.Imu.getType() != m5::imu_t::imu_mpu6886 ||
+                !M5.In_I2C.readRegister(hw::kStockImuAddress, 0x3B, raw, sizeof(raw), 400000))
+            {
+                return false;
+            }
+            const auto      axis = [&](int i) { return int16_t((raw[i] << 8) | raw[i + 1]); };
+            constexpr float gyro = radians * 2000.0f / 32768;
+            sample.ax            = axis(0) / 4096.0f;
+            sample.ay            = axis(2) / 4096.0f;
+            sample.az            = axis(4) / 4096.0f;
+            sample.gx            = axis(8) * gyro;
+            sample.gy            = axis(10) * gyro;
+            sample.gz            = axis(12) * gyro;
+            return true;
         }
         const auto& data = M5.Imu.getImuData();
         sample.ax        = data.accel.x;

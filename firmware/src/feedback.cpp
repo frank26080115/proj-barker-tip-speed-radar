@@ -4,6 +4,7 @@
 #include "feedback.h"
 #include "barker_common.h"
 #include <M5Unified.h>
+#include <esp_timer.h>
 
 namespace barker::Feedback
 {
@@ -93,7 +94,9 @@ void vibrate(TimeUs nowUs, uint32_t durationMs)
     {
         M5.Power.setVibration(255);
     }
-    const TimeUs deadline = nowUs + TimeUs(durationMs) * constants::kUsPerMs;
+    // Give the motor the full pulse even if input handling took part of this frame.
+    const TimeUs started  = esp_timer_get_time();
+    const TimeUs deadline = (started > nowUs ? started : nowUs) + TimeUs(durationMs) * constants::kUsPerMs;
     if (deadline > vibrationUntil)
     {
         vibrationUntil = deadline;
