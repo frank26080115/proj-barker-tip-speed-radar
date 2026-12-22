@@ -19,6 +19,7 @@ class Controls(W.QWidget):
         self.base = Config()
         self.swept_radius = self.base.physical.diameter/2
         self.editors = {}
+        self.units = {}
         self.setObjectName("controls")
         self.setMinimumWidth(280)
         self.setMaximumWidth(360)
@@ -33,7 +34,7 @@ class Controls(W.QWidget):
         self.slider.setPageStep(50)
         self.slider.valueChanged.connect(self._tooth)
         self.slider.sliderReleased.connect(lambda: self.changed.emit(False))
-        layout.addLayout(with_reset(self.slider, lambda: self.slider.setValue(round(self.base.physical.tooth*1000)),
+        layout.addLayout(with_reset(self.slider, lambda: self.slider.setValue(round(Config().physical.tooth*1000)),
                                     f"{self.base.physical.tooth*100:g}%"))
         self._tooth()
         row = W.QHBoxLayout()
@@ -125,6 +126,7 @@ class Controls(W.QWidget):
         editor.installEventFilter(self)
         self.form.addRow(label, with_reset(editor))
         self.editors[key] = editor, read
+        self.units[key] = unit
         signal.connect(self._update)
         return editor
 
@@ -144,10 +146,12 @@ class Controls(W.QWidget):
         self.speed = add("speed", "Tip speed · mph", 0, 3000, 2, MPH)
         self.rpm = add("rpm", "Rotation · rpm", 0, 1e6, 1)
         self.hold.currentIndexChanged.connect(self._update)
-        self.diameter = add("physical.diameter", "Diameter · mm", 30, 500, 1, .001)
+        self.diameter = add("physical.diameter", "Diameter · mm", 25, 600, 2, .001)
         self.bar_width = add("physical.width", "Bar width · mm", .1, 350, 2, .001)
         add("physical.normalized", "Core radius", choices=[(True, "Normalized"), (False, "Literal")])
-        add("physical.teeth", "Weapon", choices=[(1, "1 · Half weapon"), (2, "2 · Full bar"), (4, "4 · Cross")])
+        add("physical.teeth", "Weapon", choices=[(1, "1 · Half weapon"), (2, "2 · Full bar"), (4, "4 · Cross"),
+                                                (3, "3 · Triad"), (5, "5 · Five"), (6, "6 · Six")])
+        add("acceleration", "Acceleration · rad/s²", -10000, 10000, 2)
         add("initial", "Start angle · °", 0, 360, 1, DEG)
         add("clockwise", "Clockwise")
         add("physical.mesh", "Mesh · mm", .1, 5, 2, .001, step=.1)
@@ -160,6 +164,7 @@ class Controls(W.QWidget):
         self._page("Scattering & visibility")
         add = self._add
         add("physical.occlusion", "Self-occlusion")
+        add("physical.weighting", "Perimeter", choices=[(k,k) for k in ("Front","Uniform","Both sides")])
         add("physical.reflectivity", "Reflectivity", 0, 5, 3, step=.1)
         add("physical.roughness", "Rough RMS · mm", 0, 2, 3, .001, step=.01)
         add("physical.correlation", "Correlation · mm", .5, 50, 2, .001)
@@ -195,7 +200,7 @@ class Controls(W.QWidget):
         self.beamwidth = add("physical.beamwidth", "HPBW · °", 0, 360, 3, DEG, step=.01)
         self._note("Tip buttons set azimuth tangent to the swept circle once. Positive angles turn left. HPBW 0° is isotropic. Try 0.5° for a narrow beam experiment.")
         add("physical.baseline", "TX–RX gap · mm", 0, 500, 1, .001)
-        add("physical.carrier", "Carrier · GHz", .5, 100, 6, 1e9, step=.025)
+        add("physical.carrier", "Carrier · GHz", .5, 150, 6, 1e9, step=.025)
         add("physical.carrier_ppm", "Carrier error · ppm", -50000, 50000, 1)
         add("receiver.phase", "Mixer phase · °", 0, 360, 1, DEG)
         add("receiver.iq", "Receiver", choices=[(False, "HB100 · real"), (True, "Ideal I/Q")])
@@ -242,6 +247,7 @@ class Controls(W.QWidget):
         add("duration", "Duration · ms", 1, 5000, 3, .001, step=50)
         add("dsp.size", "FFT size", choices=[(2**i, 2**i) for i in range(7, 15)])
         add("dsp.window", "Window", choices=dsp.WINDOW_NAMES.items())
+        add("dsp.kaiser_beta", "Kaiser β", 0, 30, 2)
         add("dsp.overlap", "Overlap · %", 0, 90, 0, .01, step=5)
         add("dsp.pad", "Zero padding", choices=[(i, f"{i}×") for i in (1, 2, 4, 8)])
         add("dsp.remove_dc", "Remove DC")
@@ -306,12 +312,47 @@ class Controls(W.QWidget):
                 duration.setValue(dual_rate.slow_config(self.config()).duration*1000)
         self.changed.emit(False)
 
+    def load_config(self, config):
+        """Restore a sweep cell without queuing an intermediate simulation.
+
+        Retain SI values beyond the displayed precision until that control
+        changes. This matters particularly for fractional harmonic alignment.
+        """
+        self.base = config
+        with Q.QSignalBlocker(self):
+            self.hold.setCurrentIndex(int(config.rpm is not None))
+            self.slider.setValue(round(config.physical.tooth * 1000))
+            self._tooth()
+            self.original = {}
+            for key, (widget, read) in self.editors.items():
+                parent, _, name = key.rpartition(".")
+                value = getattr(getattr(config, parent) if parent else config, name)
+                if value is None:
+                    continue
+                with Q.QSignalBlocker(widget):
+                    if isinstance(widget, W.QComboBox):
+                        if widget.findData(value) < 0:
+                            widget.addItem(str(value), value)
+                        widget.setCurrentIndex(widget.findData(value))
+                    elif isinstance(widget, W.QCheckBox):
+                        widget.setChecked(value)
+                    else:
+                        number = value / self.units[key]
+                        widget.setRange(min(number, widget.minimum()), max(number, widget.maximum()))
+                        widget.setValue(number)
+                self.original[key] = read(), value
+            self._constraints()
+        self.changed.emit(False)
+
     def config(self):
         fields = {group: {} for group in ("physical", "receiver", "dsp", "detection", "")}
         for key, (_, read) in self.editors.items():
             group, _, name = key.rpartition(".")
-            fields[group][name] = read()
+            displayed, exact = getattr(self, "original", {}).get(key, (None, None))
+            fields[group][name] = exact if read() == displayed else read()
         fields["physical"]["tooth"] = self.slider.value() / 1000
+        if round(self.base.physical.tooth * 1000) == self.slider.value():
+            fields["physical"]["tooth"] = self.base.physical.tooth
         top = fields.pop("")
         if self.hold.currentIndex() == 0:
             top["rpm"] = None

@@ -72,7 +72,8 @@ def _evaluate(p, mesh, angles):
               p.height, float(p.elevation))
     user = complex(p.point_strength * np.exp(1j * p.point_phase))
     result = _integrate(angles, params, geometry, state, centers, corners, user,
-                        p.occlusion and not mesh.convex, mesh.invariant)
+                        p.occlusion and not mesh.convex, mesh.invariant,
+                        ("Front", "Uniform", "Both sides").index(p.weighting))
     return result, state, centers
 
 
@@ -136,7 +137,7 @@ def _mask(vertices, xy, normal, sx, sy, radius, occlusion, front, visible):
 
 
 @njit(cache=True, nogil=True)
-def _integrate(angles, params, geometry, state, centers, corners, user, occlusion, invariant):
+def _integrate(angles, params, geometry, state, centers, corners, user, occlusion, invariant, weighting):
     k, offset, distance, baseline, pointing, width, radius, edge, height, elevation = params
     # Every phase and amplitude uses the slant path to that particular facet.
     z2 = height * height
@@ -159,7 +160,7 @@ def _integrate(angles, params, geometry, state, centers, corners, user, occlusio
         total = 0j
         for i in range(len(xy)):
             fields[i], incident[i] = 0j, 0.
-            if not visible[i]:
+            if not visible[i] and weighting == 0:
                 continue
             dx, dy = xy[i, 0] - tx, xy[i, 1] - ty
             rt = sqrt(dx * dx + dy * dy + z2)
@@ -172,7 +173,9 @@ def _integrate(angles, params, geometry, state, centers, corners, user, occlusio
                 rr = sqrt(dx * dx + dy * dy + z2)
                 ar = antenna(dx, dy, pointing - t, width, height, elevation)
                 # Reciprocal geometric mean reduces to cos(i) in monostatic mode.
-                incidence = sqrt(incidence * -(dx * normal[i, 0] + dy * normal[i, 1]) / rr)
+                incidence = sqrt(abs(incidence * -(dx * normal[i, 0] + dy * normal[i, 1]) / rr))
+            if weighting:
+                incidence = 1. if weighting == 1 else abs(incidence)
             fields[i] = weights[i] * incidence * at * ar * path(k, rt, rr)
             total += fields[i]
 

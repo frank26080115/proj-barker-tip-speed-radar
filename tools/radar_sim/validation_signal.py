@@ -24,9 +24,19 @@ def checks():
         k = np.argmax(s.amplitude)
         dbfs = dsp.values(s, "dBFS", r.full_scale)[0, k]
         power = dsp.values(s, "PSD", r.full_scale)[0].sum() * s.spacing
-        errors.append([abs(s.hz[k] - tone), abs(s.amplitude[k] - peak),
-                       abs(wave.rms - peak / np.sqrt(2)), abs(dbfs - 20 * np.log10(.5)),
-                       abs(power - peak ** 2 / 2)])
+        expected, energy = peak, peak**2/2
+        if window == "kaiser":
+            # Unlike the finite cosine series windows, Kaiser has a small
+            # nonzero image at 2*f even for a bin-centered real sinusoid.
+            # Check against a direct sum and independent NumPy weights.
+            n = DSP().size
+            w = np.kaiser(n+1, DSP().kaiser_beta)[:-1]
+            y = w*wave.samples[:n]
+            expected = 2*abs(np.dot(y,np.exp(-2j*np.pi*tone*wave.time[:n])))/w.sum()
+            energy = np.dot(y,y)/np.dot(w,w)
+        errors.append([abs(s.hz[k] - tone), abs(s.amplitude[k] - expected),
+                       abs(wave.rms - peak / np.sqrt(2)), abs(dbfs - 20 * np.log10(expected/.5)),
+                       abs(power - energy)])
     maxima = np.max(errors, axis=0)
     detail = (f"{len(errors)} windows, max errors: {maxima[0]:.2g} Hz, "
               f"{maxima[1]:.2g} V peak, {maxima[2]:.2g} V RMS, "

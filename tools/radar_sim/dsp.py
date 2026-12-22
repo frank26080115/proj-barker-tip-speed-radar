@@ -11,6 +11,7 @@ from receiver import Waveform
 WINDOW_NAMES = {
     "boxcar": "Rectangular", "hann": "Hann", "hamming": "Hamming",
     "blackman": "Blackman", "blackmanharris": "Blackman-Harris", "flattop": "Flat top",
+    "kaiser": "Kaiser",
 }
 WINDOWS = tuple(WINDOW_NAMES)
 MODES = ("Amplitude", "Power", "dB", "dBFS", "PSD", "Peak dB")
@@ -41,7 +42,12 @@ class Spectrum:
         return power
 
 
-def analyze(wave: Waveform, config: DSP, *, starts=None) -> Spectrum:
+def window(config):
+    shape = ("kaiser", config.kaiser_beta) if config.window == "kaiser" else config.window
+    return signal.get_window(shape, config.size, fftbins=True)
+
+
+def analyze(wave: Waveform, config: DSP, *, starts=None, coefficients=None) -> Spectrum:
     """Keep only complete frames. Zero padding never changes the observation."""
     n = config.size
     if n < 2 or config.pad < 1 or not 0 <= config.overlap < 1:
@@ -58,7 +64,7 @@ def analyze(wave: Waveform, config: DSP, *, starts=None) -> Spectrum:
     if len(starts) * bins > 10_000_000:
         raise ValueError("Spectrogram exceeds 10 million bins. Reduce overlap, padding or duration.")
 
-    win = signal.get_window(config.window, n, fftbins=True)
+    win = window(config)
     gain = win.sum()
     enbw = wave.rate * np.dot(win, win) / gain**2
     if iq:
@@ -77,6 +83,11 @@ def analyze(wave: Waveform, config: DSP, *, starts=None) -> Spectrum:
             transform = fft.fftshift(fft.fft(x * win, n=length), axes=-1)
         else:
             transform = fft.rfft(x * win, n=length)
+        # Keep phase only for the passage FFTs used by coherent fitting.
+        # Store Fourier coefficients before real-tone peak doubling.
+        if coefficients is not None:
+            coefficients[start:start+block] = transform / gain
+        if not iq:
             transform[:, 1:(-1 if length % 2 == 0 else None)] *= 2
         frames[start:start + block] = np.abs(transform) / gain
     times = (wave.time[starts] + wave.time[starts + n - 1]) / 2
@@ -126,6 +137,14 @@ def display_frame(spectrum, quantity, full_scale, log):
     return decibels(y, power=quantity in ("Power", "PSD")) if log else y
 
 
+@dataclass(frozen=True)
+class PassageSettings:
+    periods: float = 2.
+    pad: int = 8
+    subtract: bool = True
+    manual: float = 0.  # Hz, zero follows the measured comb
+
+
 @dataclass
 class PassageWindows:
     spacing: float
@@ -134,9 +153,11 @@ class PassageWindows:
     samples: np.ndarray
     spectrum: Spectrum
     db: np.ndarray
+    coefficients: np.ndarray | None = None
+    settings: PassageSettings | None = None
 
 
-def passage_windows(wave, config, spacing, periods=1., subtract=True):
+def passage_windows(wave, config, spacing, periods=1., subtract=True, *, retain=False):
     """Analyze complete windows at one-third-window intervals across the ADC record."""
     if not spacing or not 0 < spacing < wave.rate / 2:
         raise ValueError("No usable spacing. Set a manual frequency or increase the capture FFT size.")
@@ -163,6 +184,25 @@ def passage_windows(wave, config, spacing, periods=1., subtract=True):
         basis = np.column_stack((cosine, sine, np.ones(len(samples))))
         a, b, _ = np.linalg.lstsq(basis, samples, rcond=None)[0]
         samples = samples - a*cosine - b*sine
-    spectrum = analyze(replace(wave, samples=samples), replace(config, size=n), starts=starts)
+    length = n * config.pad
+    bins = length if np.iscomplexobj(samples) else length//2 + 1
+    if len(starts)*bins > 10_000_000:
+        raise ValueError("Spectrogram exceeds 10 million bins. Reduce padding or duration.")
+    coeff = np.empty((len(starts), bins), complex) if retain else None
+    spectrum = analyze(replace(wave, samples=samples), replace(config, size=n),
+                       starts=starts, coefficients=coeff)
     db = values(spectrum, "dB", 1.)
-    return PassageWindows(spacing, n, starts, samples, spectrum, db)
+    return PassageWindows(spacing, n, starts, samples, spectrum, db, coeff)
+
+
+def passage_capture(result, settings, *, retain=True):
+    """Shared source for Window FFTs, its Bessel view and exported replay."""
+    import harmonics
+    estimate = result.estimates[harmonics.METHOD]
+    spacing = settings.manual or (estimate.hz if estimate.valid else None)
+    if not spacing:
+        raise ValueError(f"{estimate.status}. Enter a manual spacing in Hz, or try a longer capture FFT.")
+    config = replace(result.config.dsp, pad=settings.pad)
+    data = passage_windows(result.wave, config, spacing, settings.periods, settings.subtract, retain=retain)
+    data.settings = settings
+    return data

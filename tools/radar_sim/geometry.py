@@ -45,7 +45,7 @@ def _outline(r, a, b, core, teeth, step):
         breaks.append(acos(a / core))
     if core > b:
         breaks.append(min(half, asin(b / core)))
-    breaks = sorted(set(breaks))
+    breaks = sorted(set(x for x in breaks if x <= half))
     # Build the positive half sector, then mirror. Each primitive is
     # subdivided in arclength, not in polar angle along a straight line.
     parts = []
@@ -142,8 +142,8 @@ def _subdivide(vertices, original, features, step):
 
 def build(p: "Physical") -> Mesh:
     r, b = p.diameter / 2, p.width / 2
-    if not 0 < b <= r / sqrt(2) + 1e-14 or p.teeth not in (1, 2, 4):
-        raise ValueError("Use 1, 2 or 4 teeth and a width up to diameter / sqrt(2)")
+    if p.teeth not in range(1, 7) or not 0 < b <= r * np.sin(pi / max(4, p.teeth)) + 1e-14:
+        raise ValueError("Use 1–6 teeth. Width exceeds the available angular sector or diameter / √2.")
     if not (0 <= p.tooth <= 1 and p.mesh > 0 and p.correlation > 0):
         raise ValueError("Invalid tooth fraction, mesh size or correlation length")
     a = sqrt(r * r - b * b)
@@ -152,7 +152,10 @@ def build(p: "Physical") -> Mesh:
     core = r * (1 - p.tooth) + (p.tooth * b if p.normalized and p.teeth != 1 else 0)
     # With a second perpendicular bar the long side ends at that bar, at
     # the latest. Count only the exposed length along the straight flank.
-    hidden = max(b if p.teeth == 4 else 0., sqrt(max(0., core * core - b * b)))
+    # Adjacent bars intersect at the sector boundary. Material behind
+    # that point is internal, regardless of the disk radius.
+    hidden = max(b / np.tan(pi/p.teeth) if p.teeth >= 3 else 0.,
+                 sqrt(max(0., core * core - b * b)))
     exposed = max(0., a - hidden)
     warnings = []
     step = p.mesh

@@ -91,12 +91,12 @@ def tip_radial_speed(result, times):
     tips = vertices[np.linalg.norm(vertices, axis=1) >= mesh.radius - 1e-12]
     leading = tips[tips[:, 0] >= tips[:, 0].max() - 1e-12]
     a, b = leading[leading[:, 1].argmax()]
-    theta = result.config.initial + result.omega * times
+    theta = result.config.initial + result.omega * times + .5*result.config.acceleration*times**2
     x = a*np.cos(theta) - b*np.sin(theta)
     y = a*np.sin(theta) + b*np.cos(theta)
     dy = y + p.ground_distance
     def leg(dx):
-        return result.omega * (x*dy - y*dx) / np.hypot(np.hypot(dx, dy), p.height)
+        return (result.omega + result.config.acceleration*times) * (x*dy - y*dx) / np.hypot(np.hypot(dx, dy), p.height)
     return (leg(x+p.offset+p.baseline/2) + leg(x+p.offset-p.baseline/2)) / 2
 
 
@@ -167,7 +167,8 @@ def simulate(config=Config()):
     if config.clockwise:
         omega = -omega
     at = interpolator(angles, field, config.interpolation)
-    wave = receiver.acquire(r, config.duration, lambda t: at(config.initial + omega * t))
+    wave = receiver.acquire(r, config.duration, lambda t: at(
+        config.initial + omega * t + .5 * config.acceleration * t**2))
     spectrum = dsp.analyze(wave, d)
     # Keep target geometry, speed, carrier errors and simulated field out of
     # the estimator. Evaluation against truth takes place after estimation.

@@ -1,12 +1,9 @@
 """Explore short-time FFTs locked to an observed repetition frequency."""
-from dataclasses import replace
-
 import numpy as np
 from PySide6 import QtCore as Q, QtWidgets as W
 import pyqtgraph as pg
 
 import dsp
-import harmonics
 from plots import row, combo, plot, image_scale, set_image, SpectrumStyle, TEAL, BLUE, AMBER
 from simulation import axis_scale
 
@@ -17,6 +14,7 @@ class WindowView(W.QWidget):
     def __init__(self, default_periods=1):
         super().__init__()
         self.data = self.result = None
+        self.retain = default_periods == 2
         layout = W.QVBoxLayout(self)
         self.manual = W.QDoubleSpinBox()
         self.manual.setDecimals(3)
@@ -74,19 +72,20 @@ class WindowView(W.QWidget):
             y = self.map.getViewBox().mapSceneToView(event.scenePos()).y()
             self.first.setValue(round(y))
 
+    def snapshot(self):
+        return dsp.PassageSettings(float(self.periods.currentText()), int(self.pad.currentText()),
+                                   self.subtract.isChecked(), self.manual.value())
+
     def task(self, result):
         """Snapshot widget values before dispatching the numerical work."""
-        estimate = result.estimates[harmonics.METHOD]
-        manual = self.manual.value()
-        spacing = manual or (estimate.hz if estimate.valid else None)
-        periods, subtract = float(self.periods.currentText()), self.subtract.isChecked()
-        config = replace(result.config.dsp, pad=int(self.pad.currentText()))
+        settings, retain = self.snapshot(), self.retain
+        cached = self.data if self.result is result else None
+        if cached is not None and cached.settings == settings:
+            return lambda: cached
 
         def run():
-            if not spacing:
-                return f"{estimate.status}. Enter a manual spacing in Hz, or try a longer capture FFT."
             try:
-                return dsp.passage_windows(result.wave, config, spacing, periods, subtract)
+                return dsp.passage_capture(result, settings, retain=retain)
             except ValueError as error:
                 return str(error)
         return run
@@ -103,16 +102,21 @@ class WindowView(W.QWidget):
             self.wave.clear()
             self.fft.clear()
             return
-        self.data = None
-        last = len(data.starts)-2
-        self.first.setRange(1, last)
-        self.slider.setRange(1, last)
-        self.data = data
+        self.remember(result, data)
         source = "Manual" if self.manual.value() else "Measured"
         self.info.setText(f"{source} {data.spacing:.3f} Hz    ·    {len(data.starts)} windows × {data.size} samples"
                           f"    ·    {1000/data.spectrum.spacing:.3f} ms    ·    ⅓ hop    ·    "
                           f"{dsp.WINDOW_NAMES[result.config.dsp.window]}    ·    Native bin {data.spectrum.spacing:.1f} Hz")
         self.draw()
+
+    def remember(self, result, data):
+        """Share the computed capture and navigation bounds without drawing a hidden tab."""
+        self.result = result
+        self.data = None
+        last = len(data.starts)-2
+        self.first.setRange(1, last)
+        self.slider.setRange(1, last)
+        self.data = data
 
     def draw(self):
         d = self.data

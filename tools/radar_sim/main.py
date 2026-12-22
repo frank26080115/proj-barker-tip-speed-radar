@@ -5,6 +5,9 @@ import sys
 
 
 def main():
+    if sys.argv[1:2] and sys.argv[1] in ("bessel-sweep", "bessel-validate", "bessel-replay"):
+        from bessel_cli import main as bessel_main
+        return bessel_main(sys.argv[1:])
     parser = argparse.ArgumentParser(description="Barker CW Doppler simulator")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--validate", action="store_true", help="run all numerical reference cases")

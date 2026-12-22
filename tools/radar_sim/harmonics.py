@@ -33,7 +33,7 @@ def folded(spectrum, frame):
     if not spectrum.iq:
         return frame
     mid = len(frame)//2
-    return np.maximum(frame[mid::-1], np.r_[frame[mid:], 0.])
+    return np.maximum(frame[mid::-1], np.r_[frame[mid:], 0.][:mid+1])
 
 
 def _measure(s, frame, d):

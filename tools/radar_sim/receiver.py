@@ -23,6 +23,7 @@ class Waveform:
     clipping: float        # Fraction of sampled instants outside either rail
     rms: float             # AC RMS in V, including both quadratures if present
     rate: float            # Nominal sample rate used by the instrument
+    analog: np.ndarray | None = None  # Filtered before clipping and quantization
 
 
 def acquire(r: Receiver, duration: float, field_at_time: Callable) -> Waveform:
@@ -49,7 +50,7 @@ def acquire(r: Receiver, duration: float, field_at_time: Callable) -> Waveform:
         samples = volts[:, 0] + 1j * volts[:, 1] if r.iq else volts[:, 0]
     # Reduce cancellation error for large biases and very small AC returns.
     rms = float(np.std(samples - samples[0]))
-    return Waveform(time, field, samples, clipping, rms, r.rate)
+    return Waveform(time, field, samples, clipping, rms, r.rate, analog if r.practical else samples)
 
 
 def _mix(field, r):

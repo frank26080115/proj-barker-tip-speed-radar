@@ -15,6 +15,8 @@ from scrub import Scrubber
 from window_view import WindowView
 from crossing_view import CrossingView
 from chirp_view import ChirpView
+from bessel_view import BesselView, convergence
+from bessel_analysis import export_analysis
 import harmonics
 import dual_rate
 from visualization import TargetView, Diagnostics
@@ -167,6 +169,27 @@ def instrument(config):
     return result, simulation.diagnostics(result)
 
 
+def save_svg(view, path):
+    """Let Qt paint the visible plot with its current zoom, pens and markers.
+
+    This also handles Qt paths whose coordinates pyqtgraph's SVG parser
+    cannot split, including the interactive region and infinite lines.
+    """
+    from PySide6.QtSvg import QSvgGenerator
+    out = QSvgGenerator()
+    out.setFileName(str(path))
+    out.setSize(view.size())
+    out.setViewBox(view.rect())
+    painter = G.QPainter()
+    if not painter.begin(out):
+        return False
+    try:
+        view.render(painter)
+    finally:
+        painter.end()
+    return True
+
+
 class Window(W.QMainWindow):
     def __init__(self):
         super().__init__()
@@ -193,6 +216,7 @@ class Window(W.QMainWindow):
         self.adc.clicked.connect(self.save_adc)
         self.adc.setEnabled(False)
         png = W.QPushButton("Export PNG")
+        png.setToolTip("Save a PNG of the instrument or a plot. Individual plots also support SVG.")
         png.clicked.connect(self.save_png)
         outer.addLayout(row(title, None, self.state, None, self.adc, png))
         self.controls = Controls()
@@ -206,10 +230,23 @@ class Window(W.QMainWindow):
         self.tabs.addTab(self.signals, "Spectrum")
         self.comb = Harmonics()
         self.tabs.addTab(self.comb, "Harmonics")
+        self.bessel = BesselView()
+        self.tabs.addTab(self.bessel, "Bessel Analysis")
+        self.tabs.tabBar().setStyleSheet("QTabBar::tab { padding: 7px 9px; }")
+        self.bessel.changed.connect(lambda: self.update_windows() if self.tabs.currentWidget() is self.bessel else None)
+        self.bessel.sweep.load.connect(self.load_experiment)
+        self.bessel.save.connect(self.save_analysis)
+        self.bessel.tails.run.connect(lambda data: self.submit("convergence", lambda _: convergence(data)))
         self.windows = WindowView()
         self.tabs.addTab(self.windows, "Window FFTs")
         self.double_windows = WindowView(default_periods=2)
         self.tabs.addTab(self.double_windows, "Window FFTs ×2")
+        self.window_bessel = BesselView(self.double_windows)
+        self.tabs.addTab(self.window_bessel, "Bessel Analysis ×2")
+        self.window_bessel.changed.connect(
+            lambda: self.update_windows() if self.tabs.currentWidget() is self.window_bessel else None)
+        self.window_bessel.save.connect(self.save_analysis)
+        self.window_bessel.sweep.load.connect(self.load_experiment)
         self.window_version = 0
         self.windows.changed.connect(self.update_windows)
         self.double_windows.changed.connect(self.update_windows)
@@ -264,6 +301,8 @@ class Window(W.QMainWindow):
         self.readouts = W.QStackedWidget()
         self.readouts.addWidget(lower)
         self.readouts.addWidget(self.dual.panel)
+        self.readouts.addWidget(self.bessel.panel)
+        self.readouts.addWidget(self.window_bessel.panel)
         areas.addWidget(self.readouts, 4)
         panels = W.QHBoxLayout()
         panels.addWidget(self.controls, 3)
@@ -287,6 +326,9 @@ class Window(W.QMainWindow):
         self.dragging = dragging
         self.generation += 1
         self.pending = None
+        if isinstance(self.tabs.currentWidget(), BesselView):
+            self.window_version += 1
+            self.tabs.currentWidget().busy()
         # Throttle continuous drags, debounce final edits. Only keep the
         # newest pending input, even when one expensive run is in flight.
         if not dragging or not self.timer.isActive():
@@ -305,6 +347,23 @@ class Window(W.QMainWindow):
         if self.dragging:
             config = simulation.preview(config)
         self.pending = self.generation, self.dragging, config
+        self._launch()
+
+    def load_experiment(self, config, options):
+        # Use the sweep's exact SI values for this measurement. A rounded
+        # millimetre or a displayed RPM can change the relative mixer phase.
+        with Q.QSignalBlocker(self.controls):
+            self.controls.load_config(config)
+        self.comb.diameter.setValue(config.detection.assumed_diameter * 1000)
+        self.comb.repeats.setCurrentText(str(config.detection.repeats))
+        page = self.window_bessel if options.passage else self.bessel
+        page.load_options(options)
+        self.timer.stop()
+        self.dragging = False
+        self.window_version += 1
+        self.generation += 1
+        self.pending = self.generation, False, config
+        page.busy()
         self._launch()
 
     def _launch(self):
@@ -332,6 +391,8 @@ class Window(W.QMainWindow):
             self.heat.start.setText("Run sweep")
         if name == "validation":
             self.run_tests.setEnabled(True)
+        if name == "convergence":
+            self.bessel.tails.completed(value)
         if error:
             self.message.setText("Last successful view retained.  " + error.strip().splitlines()[-1])
             self.message.setToolTip(error)
@@ -339,6 +400,8 @@ class Window(W.QMainWindow):
                 self.log.setPlainText(error)
             if name == "simulation":
                 self.state.setText("Check settings")
+            if name in ("windows", "simulation") and isinstance(self.tabs.currentWidget(), BesselView):
+                self.tabs.currentWidget().busy(error.strip().splitlines()[-1])
             if self.dual_active and name in ("windows", "simulation"):
                 self.tabs.currentWidget().set_result(self.result, error.strip().splitlines()[-1])
                 self.adc.setEnabled(False)
@@ -397,7 +460,15 @@ class Window(W.QMainWindow):
     def update_windows(self):
         self.window_version += 1
         page = self.tabs.currentWidget()
-        if not self.result or not isinstance(page, (WindowView, CrossingView, ChirpView)) or "windows" in self.jobs:
+        if not self.result or not isinstance(page, (WindowView, CrossingView, ChirpView, BesselView)):
+            return
+        if isinstance(page, BesselView):
+            page.busy()
+            # A coarse drag preview is fine for position feedback. Its
+            # discretization can change the very tails we are investigating.
+            if self.dragging or self.timer.isActive() or "simulation" in self.jobs or page.delay.isActive():
+                return
+        if "windows" in self.jobs:
             return
         version = self.window_version
         task = page.task(self.result)
@@ -413,12 +484,15 @@ class Window(W.QMainWindow):
     def tab_changed(self):
         page = self.tabs.currentWidget()
         dual = page in (self.dual, self.chirp)
+        if isinstance(page, BesselView):
+            self.readouts.setCurrentWidget(page.panel)
+        else:
+            self.readouts.setCurrentIndex(int(dual))
         if dual:
             self.dual.panel.method.setVisible(page is self.dual)
             self.dual.panel.clear("Waiting for harmonic capture…")
         if self.dual_active != dual:
             self.dual_active = dual
-            self.readouts.setCurrentIndex(int(dual))
             self.window_version += 1
             self.timer.stop()
             self.generation += 1
@@ -475,6 +549,8 @@ class Window(W.QMainWindow):
             views.update({"Moving baseline": page.wave, "Residual": page.residual, "Local speeds": page.speeds})
         if page is self.chirp:
             views.update({"Chirp IF": page.wave, "Local waveform fit": page.detail, "Chirp peaks": page.speeds})
+        if isinstance(page, BesselView):
+            views.update(page.charts())
         for name in views:
             menu.addAction(name)
         action = menu.exec(G.QCursor.pos())
@@ -483,9 +559,15 @@ class Window(W.QMainWindow):
             return
         name = action.text()
         view = views[name]
-        path, _ = W.QFileDialog.getSaveFileName(self, "Save " + name, name + ".png", "PNG (*.png)")
+        formats = "PNG (*.png)" + (";;SVG (*.svg)" if isinstance(view, pg.PlotWidget) else "")
+        path, selected = W.QFileDialog.getSaveFileName(self, "Save " + name, name, formats)
         if path:
-            self.message.setText("Saved " + path if view.grab().save(path) else "Could not write PNG.")
+            if not Path(path).suffix:
+                path += ".svg" if selected.startswith("SVG") else ".png"
+            if isinstance(view, pg.PlotWidget) and Path(path).suffix.lower() == ".svg":
+                self.message.setText("Saved " + path if save_svg(view, path) else "Could not write SVG.")
+            else:
+                self.message.setText("Saved " + path if view.grab().save(path) else "Could not write PNG.")
 
     def save_adc(self):
         result = self.result
@@ -510,6 +592,17 @@ class Window(W.QMainWindow):
     def save_sweep(self):
         self._export("sweep", "NumPy archive (*.npz);;CSV (*.csv)", self.heat.sweep.save)
 
+    def save_analysis(self, analysis):
+        if "export" in self.jobs:
+            self.message.setText("Export already in progress.")
+            return
+        path = W.QFileDialog.getExistingDirectory(self, "Save Bessel analysis · CSV and JSON")
+        if path:
+            def write(_):
+                export_analysis(analysis, Path(path))
+                return path
+            self.submit("export", write)
+
     def _export(self, name, formats, save):
         if "export" in self.jobs:
             self.message.setText("Export already in progress.")
@@ -525,6 +618,9 @@ class Window(W.QMainWindow):
 
     def closeEvent(self, event):
         self.timer.stop()
+        for page in (self.bessel,self.window_bessel):
+            page.delay.stop()
+            page.sweep.shutdown()
         self.cancel.set()
         self.pool.waitForDone()
         super().closeEvent(event)

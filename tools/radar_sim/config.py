@@ -37,6 +37,7 @@ class Physical:
     carrier_ppm: float = 0.
     baseline: float = 0.
     elevation: float = 0.  # radians down from horizontal
+    weighting: str = "Front"  # Perimeter ablation, also Uniform and Both sides
 
     @property
     def ground_distance(self):
@@ -81,6 +82,7 @@ class DSP:
     overlap: float = .5
     pad: int = 1
     remove_dc: bool = True
+    kaiser_beta: float = 8.6
 
 
 @dataclass(frozen=True)
@@ -112,3 +114,4 @@ class Config:
     duration: float = .25
     angular: int = 4096
     interpolation: str = "cubic"
+    acceleration: float = 0.  # signed angular acceleration in rad/s²

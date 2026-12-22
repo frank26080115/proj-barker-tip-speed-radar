@@ -8,6 +8,12 @@ How much of the spectrum comes from the tip? Hold the tip at 250 mph, freeze a s
 2. Double-click **setup.bat** once. It creates a local `.venv`, installs the dependencies and runs 13 numerical checks. Installation needs access to the packages. For offline installation, point pip at a compatible wheel directory using `PIP_NO_INDEX=1` and `PIP_FIND_LINKS`.
 3. Double-click **run.bat**. The GUI runs locally with no server, browser, network access or CUDA requirement. Numba may take a few seconds to compile the first time.
 
+### Bessel Analysis
+
+Open **Bessel Analysis → One-Third Rule Sweep** and click **Run sweep** for the full 0–100% tooth experiment. Select **Comparison → Signed error · mph** to compare estimates, or **Waterfall** to see how the harmonics change. Click a case to inspect the edge and fit. **Oracle** supplies the simulated rotation and symmetry. Leave it off for a blind measurement.
+
+The [research report](docs/bessel-report.md) compares the mathematical prediction with the simulated bar, receiver and ADC. See the [interactive guide](docs/bessel-ui.md), [headless experiments and exports](docs/bessel-sweeps.md), [mathematical checks](docs/bessel-math.md) and [fit and embedded benchmarks](docs/bessel-fits.md).
+
 ### First investigation
 
 Click the circular arrow beside a setting to restore its startup value. Hover over the arrow to see the default. Sliders paired with number fields share the field’s reset. Resetting **Start sample** centers the excerpt again, and resetting **Window** in Chirp fit restores automatic selection of the best accepted fit. Existing limits still apply, including the minimum capture duration for the selected FFT.
