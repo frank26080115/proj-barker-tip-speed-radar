@@ -125,21 +125,17 @@ Keep the lightning bolt on as long as USB is plugged in, even after the battery 
 
 # Configuration Screen
 
-![Configure Speed Limit with 123.4 MPH and continuous laser selected](mock-gfx/mock-config.png)
+![Speed limit spinner set to 123.4 MPH](mock-gfx/mock-config.png)
 
 Hold the left button for 5 seconds. As soon as the screen changes I need to be able to let go of that button without immediately exiting the screen I just spent 5 seconds trying to get into. Wait for a positive release and a whole new press.
 
-Across the top, centered, it says "Configure Speed Limit".
+Across the top, centered, it says "Speed Limit". The picture shows the new spinner. The laser control described below belongs to the original dashboard design.
 
 ## Changing the number
 
-The big white number in the middle is the current speed limit. I can save anything from `050.0` through `999.9` in either unit. Here I actually do want the leading zeroes. If I set the limit to 85 MPH I want to see `085.0` because I still need a place to put the plus and minus signs for the hundreds digit.
+Use the [number spinner](number-spinner.md) for the speed limit. Tap the little triangles or drag a digit up and down. If I set the limit to 85 MPH I want to see `085.0` so I can still get at the hundreds digit.
 
-Each digit has its own plus sign above it and minus sign below it. The decimal point stays put and has neither. In the mockup the centers of the 4 columns are roughly X=67, 112, 155 and 242.
-
-Say the number is `123.4` like in the picture. Tap the plus above the 2 and I get `133.4`. Tap the minus below the 4 and I get `133.3`. I propose each digit just rolls around from 9 to 0 and vice versa, so I can change one digit without messing up the other 3.
-
-The minus sign itself is only about 5 pixels high and I'm doing this with my finger. I'd give it the whole width of the digit and the space between the number and the units. Same idea for the plus signs up top.
+I can save anything from `050.0` through `999.9` in either unit. Let me change the digits in any order and check the minimum when I hit Save.
 
 ## Units
 

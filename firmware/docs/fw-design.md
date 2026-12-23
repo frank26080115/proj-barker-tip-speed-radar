@@ -176,6 +176,8 @@ Core 1 takes care of the blinking. Don't wait around for the next blink and don'
 
 ## Configuration
 
+Use the [number spinner](number-spinner.md) for numeric entry. Pass the speed limit in tenths, so 250.0 MPH goes in as 2500. Let the spinner edit 0 through 9999 and only accept 500 through 9999 as a saved speed limit.
+
 The user can pick a speed limit from 50.0 to 999.9 in steps of 0.1, in either MPH or KM/H. Check the minimum on Save and when loading settings. Let me edit individual digits in any order. Changing units leaves all four digits alone.
 
 Default to 250.0 MPH and continuous laser mode if we haven't saved anything yet.
